@@ -470,7 +470,6 @@
     rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een proces kan meerdere rubrieken hebben"@nl ;
         owl:onProperty :rubriek ;
-        owl:someValuesFrom :Rubriek ;
         owl:minCardinality "0"^^xsd:nonNegativeInteger ;
     ] ;
     rdfs:subClassOf [ a owl:Restriction ;
@@ -478,6 +477,20 @@
         owl:onProperty pplan:hasStep ;
         owl:someValuesFrom :Proces ;
         owl:minCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        rdfs:comment "Een proces kan een datum in gebruik vanaf hebben"@nl ;
+        owl:onProperty :inGebruikVanaf ;
+        owl:someValuesFrom xsd:date ;
+        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+        owl:maxCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        rdfs:comment "Een proces kan een datum in gebruik tot hebben"@nl ;
+        owl:onProperty :inGebruikTot ;
+        owl:someValuesFrom xsd:date ;
+        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+        owl:maxCardinality "1"^^xsd:nonNegativeInteger
     ] ;
     rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een proces kan externe identificaties hebben (optioneel)"@nl ;
@@ -554,20 +567,6 @@
                       [ hydra:variable "created" ; hydra:property dct:created ; hydra:required true ]
     ] ;
     rdfs:subClassOf ssn:System, ogc:SpatialObject ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een installatie moet een datum in gebruik vanaf hebben"@nl ;
-        owl:onProperty :inGebruikVanaf ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een installatie kan een datum in gebruik tot hebben"@nl ;
-        owl:onProperty :inGebruikTot ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
     rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een installatie heeft externe identificaties (optioneel)"@nl ;
         owl:onProperty adms:identifier ;
@@ -687,20 +686,6 @@
     ] ;
         ## ----- Systeem restricties ------
     rdfs:subClassOf ssn:System, ogc:SpatialObject ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een emissiepunt moet een datum in gebruik vanaf hebben"@nl ;
-        owl:onProperty :inGebruikVanaf ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een emissiepunt kan een datum in gebruik tot hebben"@nl ;
-        owl:onProperty :inGebruikTot ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
     rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een emissiepunt heeft externe identificaties (optioneel)"@nl ;
         owl:onProperty adms:identifier ;
@@ -866,20 +851,6 @@
     ] ;
     rdfs:subClassOf ssn:System, ogc:SpatialObject ;
     rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een onttrekkingspunt moet een datum in gebruik vanaf hebben"@nl ;
-        owl:onProperty :inGebruikVanaf ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een onttrekkingspunt kan een datum in gebruik tot hebben"@nl ;
-        owl:onProperty :inGebruikTot ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
-    rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een onttrekkingspunt heeft externe identificaties (optioneel)"@nl ;
         owl:onProperty adms:identifier ;
         owl:someValuesFrom adms:Identifier ;
@@ -990,20 +961,6 @@
                       [ hydra:variable "created" ; hydra:property dct:created ; hydra:required true ]
     ] ;
     rdfs:subClassOf ssn:System, ogc:SpatialObject ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een uitwisselpunt moet een datum in gebruik vanaf hebben"@nl ;
-        owl:onProperty :inGebruikVanaf ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een uitwisselpunt kan een datum in gebruik tot hebben"@nl ;
-        owl:onProperty :inGebruikTot ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
     rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een uitwisselpunt heeft externe identificaties (optioneel)"@nl ;
         owl:onProperty adms:identifier ;
@@ -1121,25 +1078,11 @@
     ] ;
     rdfs:subClassOf ssn:System, ogc:SpatialObject ;
     rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een meetpunt moet een datum in gebruik vanaf hebben"@nl ;
-        owl:onProperty :inGebruikVanaf ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
-    rdfs:subClassOf [ a owl:Restriction ;
         # *..* relation with the inverse of ssn:hasSubSystem
         rdfs:comment "Een meetpunt kan filters hebben"@nl ;
         owl:onProperty ssn:hasSubSystem ;
         owl:someValuesFrom :Filter ;
         owl:minCardinality "0"^^xsd:nonNegativeInteger
-    ] ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een meetpunt kan een datum in gebruik tot hebben"@nl ;
-        owl:onProperty :inGebruikTot ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
     ] ;
     rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een meetpunt heeft externe identificaties (optioneel)"@nl ;
@@ -1245,20 +1188,6 @@
     hydra:search [ a hydra:IriTemplate ;
         hydra:template "https://data.mjv.omgeving.vlaanderen.be/id/filter/{uuid}"^^hydra:Rfc6570Template ;
         hydra:mapping [ hydra:variable "uuid" ; hydra:property :localId ; hydra:required true ]
-    ] ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een filter moet een datum in gebruik vanaf hebben"@nl ;
-        owl:onProperty :inGebruikVanaf ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
-    rdfs:subClassOf [ a owl:Restriction ;
-        rdfs:comment "Een filter kan een datum in gebruik tot hebben"@nl ;
-        owl:onProperty :inGebruikTot ;
-        owl:someValuesFrom xsd:date ;
-        owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-        owl:maxCardinality "1"^^xsd:nonNegativeInteger
     ] ;
     rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een systeem heeft externe identificaties (optioneel)"@nl ;
@@ -2033,8 +1962,12 @@ rdfs:subClassOf [ a owl:Restriction ;
     skos:related <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/transport> .
 :hoofdactiviteitProcedure a sosa:Procedure, skos:Concept ;
     rdfs:label "Hoofdactiviteitprocedure"@nl ;
-    rdfs:comment "Een hoofdactiviteitprocedure is de procedure van het hoofdproces dat een exploitatie implementeert; de andere processen zijn er stappen van."@nl ;
+    rdfs:comment "Een hoofdactiviteitprocedure is de procedure van het proces dat de hoofdactivteit van een exploitatie of installatie modelleerd."@nl ;
     skos:related <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit> .
+:nevenactiviteitProcedure a sosa:Procedure, skos:Concept ;
+    rdfs:label "Nevenactiviteitprocedure"@nl ;
+    rdfs:comment "Een nevenactiviteitprocedure is de procedure van het proces dat de nevenactiviteit van een installatie modellereerd."@nl ;
+    skos:related <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/nevenactiviteit> .
 
 # Status types. Deze zijn overgenomen van de codelijsten en worden hier hard gecodeerd als concepten omdat deze business logica bevatten.
 :inGebruik a adms:Status, skos:Concept ;
@@ -2113,14 +2046,45 @@ rdfs:subClassOf [ a owl:Restriction ;
 ] .
 
 [ a owl:Class ;
-    rdfs:comment "Een proces met een hoofdactiviteit type als dct:type moet een exploitatie implementeren"@nl ;
+    rdfs:comment "Een proces met een hoofdactiviteit type als dct:type moet een exploitatie of een GPBV-installatie implementeren"@nl ;
     owl:intersectionOf ( :Proces [ a owl:Restriction ;
         owl:onProperty dct:type ;
-        owl:someValuesFrom <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit>
+        owl:hasValue <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit>
     ] ) ;
 ] rdfs:subClassOf [ a owl:Restriction ;
     owl:onProperty ssn:implementedBy ;
-    owl:someValuesFrom :Exploitatie
+    owl:someValuesFrom [ a owl:Class ;
+        owl:unionOf ( :Exploitatie [ a owl:Class ;
+            owl:intersectionOf ( :Installatie [ a owl:Restriction ;
+                owl:onProperty dct:type ;
+                owl:hasValue <https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv>
+            ] )
+        ] )
+    ]
+] , [ a owl:Restriction ;
+    rdfs:comment "Een hoofdactiviteit kan maximaal één rubriek hebben"@nl ;
+    owl:onProperty :rubriek ;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger
+] .
+
+[ a owl:Class ;
+    rdfs:comment "Een proces met een nevenactiviteit type als dct:type moet een GPBV-installatie implementeren"@nl ;
+    owl:intersectionOf ( :Proces [ a owl:Restriction ;
+        owl:onProperty dct:type ;
+        owl:hasValue <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/nevenactiviteit>
+    ] ) ;
+] rdfs:subClassOf [ a owl:Restriction ;
+    owl:onProperty ssn:implementedBy ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf ( :Installatie [ a owl:Restriction ;
+            owl:onProperty dct:type ;
+            owl:hasValue <https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv>
+        ] )
+    ]
+] , [ a owl:Restriction ;
+    rdfs:comment "Een nevenactiviteit kan maximaal één rubriek hebben"@nl ;
+    owl:onProperty :rubriek ;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger
 ] .
 
 # p-plan does not have an inverse indication for pplan:hasOutputVar
