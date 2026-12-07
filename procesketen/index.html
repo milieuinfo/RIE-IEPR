@@ -1627,7 +1627,10 @@ bovenliggende plan delen.</p>
 <p>Een proces kan zelf weer processen aggregeren. De typische opbouw is drie niveaus diep:</p>
 <div class="mermaid">graph TD
     E["Exploitatie"] --&gt;|implements| HP["Hoofdproces&lt;br/&gt;Vormen en bewerken van vlakglas"]
-    GPBV["Proces GPBV-installatie&lt;br/&gt;type=verwerking"] --&gt;|isStepOfPlan| HP
+    GPBV["Hoofdactiviteit GPBV-installatie&lt;br/&gt;type=hoofdactiviteit"] --&gt;|isStepOfPlan| HP
+    NV["Nevenactiviteit GPBV-installatie&lt;br/&gt;type=nevenactiviteit"] --&gt;|isStepOfPlan| HP
+    GPBV --&gt;|implementedBy| I["GPBV-installatie"]
+    NV --&gt;|implementedBy| I
     ONT["Proces onttrekkingspunt&lt;br/&gt;type=onttrekking"] --&gt;|isStepOfPlan| HP
     D1["Verwerkingsproces deelinstallatie"] --&gt;|isStepOfPlan| GPBV
     D2["Emissieproces schouw"] --&gt;|isStepOfPlan| GPBV
@@ -1640,11 +1643,16 @@ bovenliggende plan delen.</p>
     style D1 fill:#e6f4f5,stroke:#007A87,color:#000
     style D2 fill:#e6f4f5,stroke:#007A87,color:#000
     style D3 fill:#e6f4f5,stroke:#007A87,color:#000</div>
-<p>In het datavoorbeeld <a href="../datavoorbeelden/agc-glass/">AGC Glass Europe</a> hangen er maar
-<strong>twee</strong> processen rechtstreeks onder het hoofdproces; de overige <strong>78</strong> hangen onder het
-proces van de GPBV-installatie. De regel uit <a href="../migratie/#61-elk-systeem-krijgt-een-proces">Migratie §6.1</a>
-— <code>pplan:isStepOfPlan</code> naar het proces van de GPBV-installatie, of naar het hoofdproces als
-er geen GPBV-installatie is — verklaart die verdeling.</p>
+<p>In het datavoorbeeld <a href="../datavoorbeelden/agc-glass/">AGC Glass Europe</a> hebben de
+hoofdactiviteit (rubriek <code>20.3.4.1°b)</code>) en nevenactiviteit (<code>43.3.2°</code>) elk een eigen
+proces met <code>ssn:implementedBy</code> naar <strong>dezelfde GPBV-installatie</strong>. Beide zijn stappen
+van het hoofdproces van de exploitatie. Elk draagt precies één rubriek en eigen
+optionele gebruiksdatums; in het fictieve voorbeeld stopt de nevenactiviteit eerder.
+Extra nevenactiviteiten volgen hetzelfde patroon.</p>
+<p>De deelprocessen blijven onder de hoofdactiviteit van de GPBV-installatie hangen,
+behalve filters die onder hun putproces horen. <code>pplan:isStepOfPlan</code> beschrijft de
+hiërarchie, niet welk systeem het proces implementeert. Maximaal één hoofdactiviteit
+per systeem betekent dus <strong>niet</strong> maximaal één proces per systeem.</p>
 <div class="admonition tip">
 <p class="admonition-title">Gevolg voor query's</p>
 <p>Wie alle processen van een exploitatie wil ophalen, mag <strong>niet</strong> één stap omhoog kijken.
@@ -1669,8 +1677,9 @@ transportproces (§5); de plangrens wordt daardoor overgestoken door het transpo
 <span class="c"># Niveau 2 — het proces van de GPBV-installatie</span>
 <span class="nv">&lt;.../proces/019e9271-146f-7bcc-a28a-c12c48a610fc/...&gt;</span>
     <span class="kt">a</span> <span class="nn">riepr</span><span class="p">:</span><span class="nt">Proces</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces GPBV installatie AGC Glass Mol"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
-    <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Hoofdactiviteit GPBV installatie AGC Glass Mol"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
+    <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit&gt;</span> <span class="p">;</span>
+    <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span> <span class="nv">&lt;.../installatie/BE_VL_000000002_INSTALLATION/...&gt;</span> <span class="p">;</span>
     <span class="nn">pplan</span><span class="p">:</span><span class="nt">isStepOfPlan</span> <span class="nv">&lt;.../proces/019e9271-1455-78f7-94b6-becb88019f89/...&gt;</span> <span class="p">.</span>
 
 <span class="c"># Niveau 2 — het onttrekkingsproces, óók rechtstreeks onder het hoofdproces</span>
@@ -1726,7 +1735,7 @@ transportproces (§5); de plangrens wordt daardoor overgestoken door het transpo
 dan zou je de controleinrichting onder het hoofdproces moeten hangen — en daarmee de
 informatie verliezen dat ze tot de GPBV-installatie behoort.</p>
 <h2 id="4-waarom-dit-geen-uitzondering-is">4. Waarom dit geen uitzondering is</h2>
-<p>Een GPBV-installatie voert een activiteit uit die uit meerdere deelprocessen bestaat
+<p>Een GPBV-installatie voert hoofd- en nevenactiviteiten uit die elk uit meerdere deelprocessen kunnen bestaan
 (verwerking in een stookinstallatie, afgassing, overbrenging, …). Een verbinding loopt
 regelmatig van zo'n deelproces naar een ander deel van de fabriek dat <strong>niet</strong> binnen
 dezelfde activiteit valt.</p>
@@ -1784,8 +1793,9 @@ vóór een lozingspunt in dezelfde leiding ligt — wordt de volgorde rechtstree
 <p class="admonition-title">Transportprocessen in het referentievoorbeeld</p>
 <p>In <code>agc-glass_MJV_01-07-2026.ttl</code> staat tussen elk paar opeenvolgende processen een
 transportproces, zodat het bestand de keten <code>verwerking → transport → verwerking/emissie</code>
-toont. De proceduretypes die erin voorkomen zijn <code>transport</code> (31×), <code>verwerking</code> (21×),
-<code>emissie</code> (12×), <code>meting</code> (10×), <code>onttrekking</code> (6×) en <code>hoofdactiviteit</code> (1×).</p>
+toont. Daarnaast heeft de GPBV-installatie afzonderlijke processen voor de
+hoofdactiviteit en nevenactiviteiten, naast de verwerkings-, emissie-, meet-
+en onttrekkingsprocessen van de deelsystemen.</p>
 </div>
 <h2 id="6-querys-die-met-de-diepte-omgaan">6. Query's die met de diepte omgaan</h2>
 <p>Alle processen van een exploitatie, ongeacht hoe diep genest:</p>
@@ -1887,8 +1897,8 @@ bewust: de keten mag plangrenzen oversteken.</p>
       
         <div class="md-footer-model">
           Datamodel <strong>v1.0.1</strong>
-          &middot; documentatie bijgewerkt op 2026-11-24
-          &middot; ontologie 2026-08-26
+          &middot; documentatie bijgewerkt op 2026-12-07
+          &middot; ontologie 2026-12-07
         </div>
       
       

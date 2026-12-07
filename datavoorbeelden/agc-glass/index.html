@@ -1497,7 +1497,7 @@
 
 
 <h1 id="datavoorbeeld-agc-glass-europe-referentie">Datavoorbeeld: AGC Glass Europe (referentie)</h1>
-<p>Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de gewenste structuur, URI-conventies en commentaarstijl.</p>
+<p>Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de gewenste structuur, URI-conventies en commentaarstijl. De GPBV-installatie implementeert een hoofdactiviteit en een nevenactiviteit, elk met precies één rubriek en eigen optionele gebruiksdatums op het proces, niet op het systeem.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Dit is een <strong>datavoorbeeld</strong>: de data is fictief en dient uitsluitend om het datamodel te illustreren.</p>
@@ -1516,15 +1516,19 @@
 </tr>
 <tr>
 <td>Bron</td>
-<td>handgeschreven (MJV, 01-07-2026)</td>
+<td>handgeschreven (MJV, oorspronkelijk 01-07-2026)</td>
+</tr>
+<tr>
+<td>Versie</td>
+<td>07/12/2026</td>
 </tr>
 <tr>
 <td>Laatst gewijzigd</td>
-<td>2026-12-03 09:15 UTC</td>
+<td>2026-12-07 08:45 UTC</td>
 </tr>
 <tr>
 <td>Grootte</td>
-<td>230 KB</td>
+<td>227 KB</td>
 </tr>
 </tbody>
 </table>
@@ -1532,10 +1536,21 @@
 <div class="highlight"><pre><span></span><code><span class="c">#################################</span>
 <span class="c">##   AGC Glass Europe</span>
 <span class="c">##   Datavoorbeeld - DIT IS GEEN ECHTE DATA</span>
-<span class="c">##   Versie: 01/07/2026</span>
+<span class="c">##   Versie: 07/12/2026</span>
 <span class="c">#################################</span>
 <span class="c">##</span>
 <span class="c">##   CHANGELOG</span>
+<span class="c">##</span>
+<span class="c">##   2026-12-07</span>
+<span class="c">##     - Gebruiksdatums staan optioneel op het proces, niet op het systeem.</span>
+<span class="c">##       Onbekende, gekopieerde en verplichte mockdatums zijn weggelaten.</span>
+<span class="c">##     - De GPBV-installatie implementeert een hoofdactiviteit en een nevenactiviteit,</span>
+<span class="c">##       elk met precies één rubriek en een eigen fictieve gebruiksperiode.</span>
+<span class="c">##       Dit vervangt de vroegere verwerking met twee rubrieken.</span>
+<span class="c">##     - OWL-axioma: maximaal één hoofdactiviteitproces per systeem, zonder</span>
+<span class="c">##       beperking op het aantal nevenactiviteiten.</span>
+<span class="c">##     - Elke hoofd- en nevenactiviteit van een GPBV-installatie heeft precies</span>
+<span class="c">##       één rubriek. inGebruikVanaf en inGebruikTot zijn elk optioneel (0..1).</span>
 <span class="c">##</span>
 <span class="c">##   2026-09-14</span>
 <span class="c">##     - Elke filter heeft nu een eigen proces (riepr:Proces met ssn:implementedBy</span>
@@ -1786,7 +1801,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1970-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: JaarIngebruikname in bron water XML voor apparaatID 699 (technieken starten in 1970)</span>
 <span class="c"># Elke installatie, emissiepunt, ... (systeem) is verbonden met de locatie. Onrechtstreeks lijkt dit overbodig mits je ook de exploitatie -&gt; exploitatielocatie verbinding hebt,</span>
 <span class="c"># maar op deze manier kunnen we een vestiging/locatie later makkelijker verkopen/linken aan een nieuwe exploitatie.</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
@@ -1816,7 +1830,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1989-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 700 (1989, 1998)</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -1837,7 +1850,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2000-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 703 (2000, 2002)</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -1859,7 +1871,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2002-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: JaarIngebruikname in bron water XML voor apparaatID 704 (techniek start in 2002)</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -1879,7 +1890,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2017-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: JaarIngebruikname in bron water XML voor apparaatID 4876 (techniek start in 2017)</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -1901,7 +1911,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145b-75f5-83d9-fe9b0b7e9540</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2029,7 +2038,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145c-7c92-9099-59b4286bc121</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"LP01 Industrieel glasfabriek"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">.</span>
@@ -2042,7 +2050,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145d-7a81-bc94-32c5eae624ad</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"LP02 Industrieel Kempenglas"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">.</span>
@@ -2055,7 +2062,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld onttrekkingspunt 019e9271-145e-7f05-8a58-f670d6672c99</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"LP07 Industrieel Coater"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">.</span>
@@ -2069,7 +2075,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2020-03-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2098,7 +2103,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1980-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2127,7 +2131,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen DatumIngebruikname in brondata</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2156,7 +2159,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2003-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2185,7 +2187,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2001-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2214,7 +2215,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-05-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2243,7 +2243,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2272,7 +2271,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2301,7 +2299,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2022-07-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2333,7 +2330,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Opgenomen oppervlaktewater"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">.</span>
@@ -2348,7 +2344,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2419,7 +2414,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2490,7 +2484,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2561,7 +2554,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2632,7 +2624,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2703,7 +2694,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan de put meetpunt/019e9271-1469-7d16-975e-2b00841913e6 waaronder de filter hangt</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst&gt;</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil&gt;</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
@@ -2726,7 +2716,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan de put meetpunt/019e9271-1469-7d16-975e-2b00841913e6 waaronder de filter hangt</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst&gt;</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil&gt;</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
@@ -2749,7 +2738,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan de put meetpunt/019e9271-1469-7d16-975e-2b00841913e6 waaronder de filter hangt</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst&gt;</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil&gt;</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
@@ -2773,7 +2761,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1463-719b-948f-22a102653d02 waaronder de filter hangt</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst&gt;</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp&gt;</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
@@ -2796,7 +2783,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1464-79bc-843b-87ccd701edea waaronder de filter hangt</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst&gt;</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp&gt;</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
@@ -2819,7 +2805,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1465-72f2-8291-c289676c3ded waaronder de filter hangt</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst&gt;</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp&gt;</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
@@ -2842,7 +2827,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1466-7240-ac66-b7831d1b3623 waaronder de filter hangt</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst&gt;</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp&gt;</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
@@ -2865,7 +2849,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1467-70da-9ee3-84dd0066573f waaronder de filter hangt</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst&gt;</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp&gt;</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
@@ -2911,7 +2894,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145b-75f5-83d9-fe9b0b7e9540</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
         <span class="p">[</span>
             <span class="kt">a</span> <span class="nn">adms</span><span class="p">:</span><span class="nt">Identifier</span> <span class="p">;</span>
@@ -2932,7 +2914,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145c-7c92-9099-59b4286bc121</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2951,7 +2932,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145d-7a81-bc94-32c5eae624ad</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2970,7 +2950,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld onttrekkingspunt 019e9271-145e-7f05-8a58-f670d6672c99</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -2991,7 +2970,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3065,7 +3043,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1463-719b-948f-22a102653d02</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3085,7 +3062,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1464-79bc-843b-87ccd701edea</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3104,7 +3080,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1465-72f2-8291-c289676c3ded</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3123,7 +3098,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1466-7240-ac66-b7831d1b3623</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3142,7 +3116,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1467-70da-9ee3-84dd0066573f</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3162,7 +3135,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1980-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3184,7 +3156,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen DatumIngebruikname in brondata</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
         <span class="p">[</span>
             <span class="kt">a</span> <span class="nn">adms</span><span class="p">:</span><span class="nt">Identifier</span> <span class="p">;</span>
@@ -3204,7 +3175,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen DatumIngebruikname in brondata</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
         <span class="p">[</span>
             <span class="kt">a</span> <span class="nn">adms</span><span class="p">:</span><span class="nt">Identifier</span> <span class="p">;</span>
@@ -3226,7 +3196,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2001-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># verzonnen mockdatum: geen DatumIngebruikname in brondata</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
         <span class="p">[</span>
             <span class="kt">a</span> <span class="nn">adms</span><span class="p">:</span><span class="nt">Identifier</span> <span class="p">;</span>
@@ -3247,7 +3216,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2001-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2001-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3267,7 +3235,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2019-05-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-05-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3288,7 +3255,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2020-03-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2020-03-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3310,7 +3276,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3331,7 +3296,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3352,7 +3316,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2022-07-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2022-07-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3374,7 +3337,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2001-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3395,7 +3357,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2013-04-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3415,7 +3376,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1999-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3434,7 +3394,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2003-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3453,7 +3412,6 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-05-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">sosa</span><span class="p">:</span><span class="nt">isHostedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">identifier</span>
@@ -3476,18 +3434,20 @@
 <span class="c"># Rubrieken hangen op de processen omdat deze afhangen van de installatie voor bepaalde doeleinde (activiteit)</span>
 <span class="c"># m.a.w. eenzelfde installatie kan onder verschillende rubrieken vallen afhankelijk van de activiteit die ermee wordt uitgevoerd.</span>
 
-<span class="c"># Proces voor de GPBV installatie</span>
+<span class="c"># Hoofdactiviteit van de GPBV-installatie; deelprocessen blijven hieronder hangen.</span>
 <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="kt">a</span>
         <span class="nn">riepr</span><span class="p">:</span><span class="nt">Proces</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">isVersionOf</span> <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc&gt;</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces GPBV installatie AGC Glass Mol"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Hoofdactiviteit GPBV installatie AGC Glass Mol"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
-    <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
+    <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/BE_VL_000000002_INSTALLATION/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
     <span class="nn">pplan</span><span class="p">:</span><span class="nt">isStepOfPlan</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-1455-78f7-94b6-becb88019f89/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
+    <span class="c"># Fictieve gebruiksperiode ter illustratie, niet afgeleid uit brondata.</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1980-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">riepr</span><span class="p">:</span><span class="nt">rubriek</span>
         <span class="p">[</span>
             <span class="kt">a</span> <span class="nn">riepr</span><span class="p">:</span><span class="nt">Rubriek</span> <span class="p">;</span>
@@ -3497,8 +3457,21 @@
             <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/rubriektype/vlarem&gt;</span> <span class="p">;</span>
         <span class="c"># De primaire bron is VITO</span>
             <span class="nn">prov</span><span class="p">:</span><span class="nt">hadPrimarySource</span> <span class="nv">&lt;https://URI_TE_BEPALEN_VITO&gt;</span>
-        <span class="p">],</span>
-        <span class="p">[</span>
+        <span class="p">]</span> <span class="p">.</span>
+
+<span class="c"># Nevenactiviteit op dezelfde GPBV-installatie, met een eigen rubriek en gebruiksperiode.</span>
+<span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/proces/019f04c0-7a00-7000-8000-000000000001/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="kt">a</span> <span class="nn">riepr</span><span class="p">:</span><span class="nt">Proces</span> <span class="p">;</span>
+    <span class="nn">dct</span><span class="p">:</span><span class="nt">isVersionOf</span> <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/proces/019f04c0-7a00-7000-8000-000000000001&gt;</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Nevenactiviteit stoken GPBV installatie AGC Glass Mol"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
+    <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/nevenactiviteit&gt;</span> <span class="p">;</span>
+    <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span> <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/BE_VL_000000002_INSTALLATION/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
+    <span class="nn">pplan</span><span class="p">:</span><span class="nt">isStepOfPlan</span> <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-1455-78f7-94b6-becb88019f89/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
+    <span class="c"># Fictieve gebruiksperiode ter illustratie, onafhankelijk van de hoofdactiviteit.</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2001-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikTot</span> <span class="s">"2025-12-31"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">rubriek</span> <span class="p">[</span>
             <span class="kt">a</span> <span class="nn">riepr</span><span class="p">:</span><span class="nt">Rubriek</span> <span class="p">;</span>
             <span class="nn">skos</span><span class="p">:</span><span class="nt">notation</span> <span class="s">"43.3.2°"</span> <span class="p">;</span>
             <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span>
@@ -3516,6 +3489,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces waterzuiveringsinstallatie"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1970-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: JaarIngebruikname in bron water XML voor apparaatID 699 (technieken starten in 1970)</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1456-7a2f-ac4e-8904bab88f37/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3534,6 +3508,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces demi-installatie glasfabriek"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1989-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 700 (1989, 1998)</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1457-7564-86c0-e28e802b8fa2/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3548,6 +3523,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces demi-installatie coater"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2000-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 703 (2000, 2002)</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1458-7b1f-bc81-76e221cdb630/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3562,6 +3538,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces centrifuge"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2017-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: JaarIngebruikname in bron water XML voor apparaatID 4876 (techniek start in 2017)</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-145a-7a7e-b483-954bb6b31bb9/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3579,6 +3556,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces ultrafiltratie"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2002-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span> <span class="c"># afgeleid: JaarIngebruikname in bron water XML voor apparaatID 704 (techniek start in 2002)</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1459-714c-a5bc-ed1889914c81/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3644,6 +3622,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces emissiepunt SCHOUW GLASOVEN"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2020-03-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-b8c6-7096-886c-103c3e21466c/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3656,6 +3635,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces emissiepunt ETSLIJN 1etsafdeling"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1980-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-ba55-72ab-979c-843563bcb58e/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3684,6 +3664,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces emissiepunt SCHOUW NAVERBRANDER"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2003-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-bd81-7695-9a2b-2ded5be22aa0/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3698,6 +3679,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces emissiepunt VACUUMPOMPEN"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2001-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-bf2c-7592-bd64-f5bb8ce8376e/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3712,6 +3694,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces emissiepunt ETSLIJN 2 etsafdeling"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-05-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c0d0-7099-9a43-76e69454dc63/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3726,6 +3709,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces emissiepunt Steam reformer links"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c262-75cb-8019-85ebb5792237/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3740,6 +3724,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces emissiepunt Steam reformer rechts"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c3fe-77db-b321-7d13bfb958de/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3754,6 +3739,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces emissiepunt Steam reformer Hygen 3"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2022-07-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c589-72bc-a42c-b7140527c79f/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3769,6 +3755,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces ETSLIJN 1 etsafdeling"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1980-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac20-56eb-770d-bbb4-a099f0a90061/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3819,6 +3806,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces VACUUMPOMPEN"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2001-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-13eb-716d-a64e-daccacb9eaee/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3833,6 +3821,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces ETSLIJN 2 etsafdeling"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-05-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1581-763d-b48b-262afdcf970b/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3845,6 +3834,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces GLASOVEN"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2020-03-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1702-73bb-81a3-61f3c446dfae/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3857,6 +3847,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces Steam reformer links"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-189b-735e-b875-c17c55aa0f04/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3871,6 +3862,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces Steam reformer rechts"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-12-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1a2d-714b-9951-c87409bbc77e/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3885,6 +3877,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces Steam reformer Hygen 3"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2022-07-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1bc8-70ed-a287-c035b8c37909/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3900,6 +3893,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces ELECTROFILTER"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2001-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb679-42b9-77df-bdc8-47ea9b612a9d/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3914,6 +3908,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces SCR"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2013-04-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-adf1-735c-8bdb-bdf806a3ab25/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3928,6 +3923,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces Wastoren etslijn 1"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1999-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-af83-728f-99cc-fd2689c6f6a6/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3942,6 +3938,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces NAVERBRANDER"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2003-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-b109-76bd-824f-5373fd2495e3/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -3956,6 +3953,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Proces Wastoren etslijn 2"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-01-01T10:00:00Z"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">dateTime</span> <span class="p">;</span>
+    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"2019-05-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking&gt;</span> <span class="p">;</span>
     <span class="nn">ssn</span><span class="p">:</span><span class="nt">implementedBy</span>
         <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-b296-7358-966d-7a491c9fb7db/2026-01-01/2026-01-01T10:00:00Z&gt;</span> <span class="p">;</span>
@@ -5306,8 +5304,8 @@
       
         <div class="md-footer-model">
           Datamodel <strong>v1.0.1</strong>
-          &middot; documentatie bijgewerkt op 2026-11-24
-          &middot; ontologie 2026-08-26
+          &middot; documentatie bijgewerkt op 2026-12-07
+          &middot; ontologie 2026-12-07
         </div>
       
       

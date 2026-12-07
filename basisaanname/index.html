@@ -1713,7 +1713,8 @@
 <li>Elke exploitatie implementeert precies één hoofdproces (<code>ssn:implements</code>)</li>
 <li>Subprocessen zijn gerelateerd via <code>pplan:isStepOfPlan</code></li>
 <li>Emissie-, onttrekkings-, verwerkings- en meetprocessen hangen onder het hoofdproces — niet noodzakelijk <strong>rechtstreeks</strong>: waar er een GPBV-installatie is, hangen ze onder het proces van die installatie, dat op zijn beurt een stap van het hoofdproces is</li>
-<li>Systemen (installaties, emissiepunten, ...) worden geïmplementeerd door processen (<code>ssn:implementedBy</code>)</li>
+<li>Processen worden geïmplementeerd door systemen (installaties, emissiepunten, ...): het proces wijst met <code>ssn:implementedBy</code> naar het systeem</li>
+<li>Een systeem kan meerdere processen implementeren, maar maximaal één met type <code>hoofdactiviteit</code>; bij een GPBV-installatie heeft elke hoofd- of nevenactiviteit precies één rubriek en eigen optionele gebruiksdatums</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="k">@prefix</span><span class="w"> </span><span class="nn">ssn:</span><span class="w">  </span><span class="nv">&lt;http://www.w3.org/ns/ssn/&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">pplan:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/net/p-plan#&gt;</span><span class="w"> </span><span class="p">.</span>
@@ -1855,8 +1856,13 @@
 </tr>
 <tr>
 <td>Hoofdactiviteit</td>
-<td><code>…/procedure-type/hoofdactiviteit</code></td>
-<td><code>riepr:Exploitatie</code></td>
+<td><code>…/proceduretype/hoofdactiviteit</code></td>
+<td><code>riepr:Exploitatie</code> of GPBV-<code>riepr:Installatie</code></td>
+</tr>
+<tr>
+<td>Nevenactiviteit</td>
+<td><code>…/proceduretype/nevenactiviteit</code></td>
+<td>GPBV-<code>riepr:Installatie</code></td>
 </tr>
 <tr>
 <td>Transport</td>
@@ -1866,6 +1872,13 @@
 </tbody>
 </table>
 <p>Dit betekent dat als een proces het type "emissie" heeft, het <strong>per definitie</strong> een emissiepunt moet implementeren. Deze axioma's zijn vastgelegd in de ontologie (<code>riepr.ttl</code>) en garanderen dataconsistentie.</p>
+<p><code>riepr:inGebruikVanaf</code> en <code>riepr:inGebruikTot</code> horen uitsluitend bij het proces
+(elk <code>0..1</code>, <code>xsd:date</code>), niet bij het implementerende systeem. Ontbrekende datums
+zijn toegestaan. De beperking tot één hoofdactiviteit is een gekwalificeerde
+cardinaliteit op de inverse van <code>ssn:implementedBy</code>: nevenactiviteiten en andere
+procestypes worden niet meegeteld. Onder OWL's openwereldsemantiek betekent een
+overschrijding niet automatisch een validatiefout: twee hoofdprocessen kunnen als
+hetzelfde individu worden geïnterpreteerd, tenzij hun onderscheid expliciet vastligt.</p>
 <div class="admonition warning">
 <p class="admonition-title">Afwijking in de ontologie</p>
 <p>Het axioma voor het meetproces verwijst in <code>riepr.ttl</code> naar <code>…/procedure-type/meet</code>, terwijl de codelijst <code>procedure_type</code> en het datavoorbeeld <code>…/procedure-type/meting</code> gebruiken. De <strong>codelijst is leidend</strong>; het axioma moet nog bijgewerkt worden.</p>
@@ -2210,8 +2223,8 @@
       
         <div class="md-footer-model">
           Datamodel <strong>v1.0.1</strong>
-          &middot; documentatie bijgewerkt op 2026-11-24
-          &middot; ontologie 2026-08-26
+          &middot; documentatie bijgewerkt op 2026-12-07
+          &middot; ontologie 2026-12-07
         </div>
       
       

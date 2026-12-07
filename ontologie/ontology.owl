@@ -23,7 +23,7 @@
         <terms:description xml:lang="en">The RIE-IEPR ontology defines a data model for describing industrial processes, installations, emission points, measurement points, devices, observations, operators and operation locations within the context of the RIE-IEPR system.</terms:description>
         <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-26</terms:issued>
         <terms:license rdf:resource="https://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0"/>
-        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-26</terms:modified>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-07</terms:modified>
         <terms:publisher xml:lang="en">Flemish Government - Department of Environment and Spatial Development</terms:publisher>
         <terms:publisher xml:lang="nl">Vlaamse overheid - Departement Omgeving</terms:publisher>
         <terms:title xml:lang="nl">RIE-IEPR Ontologie</terms:title>
@@ -344,6 +344,16 @@
     
 
 
+    <!-- http://www.w3.org/ns/ssn/implementedBy -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/ssn/implementedBy"/>
+    <rdf:Description>
+        <owl:inverseOf rdf:resource="http://www.w3.org/ns/ssn/implementedBy"/>
+    </rdf:Description>
+    
+
+
     <!-- http://www.w3.org/ns/ssn/inDeployment -->
 
 
@@ -529,8 +539,9 @@
 
 
     <owl:DatatypeProperty rdf:about="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot">
+        <rdfs:domain rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
-        <rdfs:comment xml:lang="nl">De niet-functionele datum waarop een entiteit buiten gebruik is gesteld.</rdfs:comment>
+        <rdfs:comment xml:lang="nl">De optionele datum waarop het gebruik voor dit proces is gestopt, niet de buitengebruikstellingsdatum van het implementerende systeem.</rdfs:comment>
         <rdfs:label xml:lang="nl">in gebruik tot</rdfs:label>
     </owl:DatatypeProperty>
     
@@ -540,8 +551,9 @@
 
 
     <owl:DatatypeProperty rdf:about="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf">
+        <rdfs:domain rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
-        <rdfs:comment xml:lang="nl">De niet-functionele datum waarop een entiteit in gebruik is genomen.</rdfs:comment>
+        <rdfs:comment xml:lang="nl">De optionele datum waarop het gebruik voor dit proces is gestart, niet de ingebruiknamedatum van het implementerende systeem.</rdfs:comment>
         <rdfs:label xml:lang="nl">in gebruik vanaf</rdfs:label>
     </owl:DatatypeProperty>
     
@@ -878,14 +890,14 @@
         <rdfs:subClassOf rdf:resource="https://data.vlaanderen.be/ns/dossier#Stuk"/>
         <rdfs:comment xml:lang="nl">Een aangifte is een document dat wordt ingediend bij de overheid.</rdfs:comment>
         <rdfs:label xml:lang="nl">Aangifte</rdfs:label>
-        <core:search rdf:nodeID="genid4"/>
+        <core:search rdf:nodeID="genid5"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid4">
+    <rdf:Description rdf:nodeID="genid5">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid5"/>
+        <core:mapping rdf:nodeID="genid6"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/aangifte/{vlaanderenId}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid5">
+    <rdf:Description rdf:nodeID="genid6">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#vlaanderenId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>vlaanderenId</core:variable>
@@ -900,14 +912,14 @@
         <rdfs:subClassOf rdf:resource="https://data.vlaanderen.be/ns/dossier#Stuk"/>
         <rdfs:comment xml:lang="nl">Een aangiftebundel is een verzameling van aangiften die samen worden ingediend bij de overheid door een enkele exploitant.</rdfs:comment>
         <rdfs:label xml:lang="nl">Aangiftebundel</rdfs:label>
-        <core:search rdf:nodeID="genid6"/>
+        <core:search rdf:nodeID="genid7"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid6">
+    <rdf:Description rdf:nodeID="genid7">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid7"/>
+        <core:mapping rdf:nodeID="genid8"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/aangifte/{vlaanderenId}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid7">
+    <rdf:Description rdf:nodeID="genid8">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#vlaanderenId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>vlaanderenId</core:variable>
@@ -922,20 +934,20 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/oa#Annotation"/>
         <rdfs:comment xml:lang="nl">Contactpersoon zijn de gegevens van een persoon die optreedt als contact binnen een bepaalde functie voor een exploitant.</rdfs:comment>
         <rdfs:label xml:lang="nl">Contactpersoon</rdfs:label>
-        <core:search rdf:nodeID="genid8"/>
+        <core:search rdf:nodeID="genid9"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid8">
+    <rdf:Description rdf:nodeID="genid9">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid9"/>
         <core:mapping rdf:nodeID="genid10"/>
+        <core:mapping rdf:nodeID="genid11"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/contactpersoon/{uuid}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid9">
+    <rdf:Description rdf:nodeID="genid10">
         <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>issued</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid10">
+    <rdf:Description rdf:nodeID="genid11">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
@@ -951,32 +963,32 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
         <rdfs:comment xml:lang="nl">Een emissie is een specifieke gebeurtenis dat betrekking heeft op het uitstoten of lozen van stoffen aan emissiepunten over of op een bepaalde periode of momentopname.</rdfs:comment>
         <rdfs:label xml:lang="nl">Emissie</rdfs:label>
-        <core:search rdf:nodeID="genid11"/>
+        <core:search rdf:nodeID="genid12"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid11">
+    <rdf:Description rdf:nodeID="genid12">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid12"/>
         <core:mapping rdf:nodeID="genid13"/>
         <core:mapping rdf:nodeID="genid14"/>
         <core:mapping rdf:nodeID="genid15"/>
+        <core:mapping rdf:nodeID="genid16"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/emissie/{jaar}/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid12">
+    <rdf:Description rdf:nodeID="genid13">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>jaar</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid13">
+    <rdf:Description rdf:nodeID="genid14">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid14">
+    <rdf:Description rdf:nodeID="genid15">
         <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>issued</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid15">
+    <rdf:Description rdf:nodeID="genid16">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>created</core:variable>
@@ -992,41 +1004,41 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:comment xml:lang="nl">Een emissiepunt is een specifiek punt waar stoffen de installatie verlaten en in de omgeving worden uitgestoten.</rdfs:comment>
         <rdfs:label xml:lang="nl">Emissiepunt</rdfs:label>
-        <skos:example rdf:nodeID="genid16"/>
-        <core:search rdf:nodeID="genid18"/>
+        <skos:example rdf:nodeID="genid17"/>
+        <core:search rdf:nodeID="genid19"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid16">
+    <rdf:Description rdf:nodeID="genid17">
         <rdf:type rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt"/>
         <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-01-01</terms:issued>
         <terms:valid rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2030-12-31</terms:valid>
-        <geosparql:hasGeometry rdf:nodeID="genid17"/>
+        <geosparql:hasGeometry rdf:nodeID="genid18"/>
         <rdfs:label xml:lang="nl">Schouw 1 Cementfabriek Antwerpen</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid18">
+    <rdf:Description rdf:nodeID="genid19">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid19"/>
         <core:mapping rdf:nodeID="genid20"/>
         <core:mapping rdf:nodeID="genid21"/>
+        <core:mapping rdf:nodeID="genid22"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid17">
+    <rdf:Description rdf:nodeID="genid18">
         <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
         <geosparql:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POINT(4.4025 51.2194)</geosparql:asWKT>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid19">
-        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>created</core:variable>
-    </rdf:Description>
     <rdf:Description rdf:nodeID="genid20">
+        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>issued</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid21">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid21">
-        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
+    <rdf:Description rdf:nodeID="genid22">
+        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>issued</core:variable>
+        <core:variable>created</core:variable>
     </rdf:Description>
     
 
@@ -1038,14 +1050,14 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Agent"/>
         <rdfs:comment xml:lang="nl">Een exploitant is een entiteit die een milieuimpact heeft.</rdfs:comment>
         <rdfs:label xml:lang="nl">Exploitant</rdfs:label>
-        <core:search rdf:nodeID="genid22"/>
+        <core:search rdf:nodeID="genid23"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid22">
+    <rdf:Description rdf:nodeID="genid23">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid23"/>
+        <core:mapping rdf:nodeID="genid24"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/exploitant/{ondernemingsnummer}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid23">
+    <rdf:Description rdf:nodeID="genid24">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>ondernemingsnummer</core:variable>
@@ -1060,26 +1072,26 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/Deployment"/>
         <rdfs:comment xml:lang="nl">Een exploitatie is de uitrol van middelen door een exploitant op een exploitatielocatie leidend tot een milieueffect.</rdfs:comment>
         <rdfs:label xml:lang="nl">Exploitatie</rdfs:label>
-        <core:search rdf:nodeID="genid24"/>
+        <core:search rdf:nodeID="genid25"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid24">
+    <rdf:Description rdf:nodeID="genid25">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid25"/>
         <core:mapping rdf:nodeID="genid26"/>
         <core:mapping rdf:nodeID="genid27"/>
+        <core:mapping rdf:nodeID="genid28"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/exploitatie/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid25">
+    <rdf:Description rdf:nodeID="genid26">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>created</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid26">
+    <rdf:Description rdf:nodeID="genid27">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid27">
+    <rdf:Description rdf:nodeID="genid28">
         <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>issued</core:variable>
@@ -1096,29 +1108,24 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Platform"/>
         <rdfs:comment xml:lang="nl">Een exploitatielocatie is een specifieke geografische locatie waar een exploitant zijn processen uitvoert.</rdfs:comment>
         <rdfs:label xml:lang="nl">Exploitatielocatie</rdfs:label>
-        <skos:example rdf:nodeID="genid28"/>
-        <core:search rdf:nodeID="genid30"/>
+        <skos:example rdf:nodeID="genid29"/>
+        <core:search rdf:nodeID="genid31"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid28">
+    <rdf:Description rdf:nodeID="genid29">
         <rdf:type rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie"/>
         <rdfs:label xml:lang="nl">Cementfabriek Antwerpen</rdfs:label>
-        <prov:hadPrimarySource rdf:nodeID="genid29"/>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid30">
-        <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid31"/>
-        <core:mapping rdf:nodeID="genid32"/>
-        <core:mapping rdf:nodeID="genid33"/>
-        <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/{uuid}/{issued}/{created}</core:template>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid29">
-        <rdf:type rdf:resource="http://www.w3.org/ns/org#Site"/>
-        <rdfs:label xml:lang="nl">VKBO Vestiging Cementfabriek</rdfs:label>
+        <prov:hadPrimarySource rdf:nodeID="genid30"/>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid31">
-        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>uuid</core:variable>
+        <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
+        <core:mapping rdf:nodeID="genid32"/>
+        <core:mapping rdf:nodeID="genid33"/>
+        <core:mapping rdf:nodeID="genid34"/>
+        <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/{uuid}/{issued}/{created}</core:template>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid30">
+        <rdf:type rdf:resource="http://www.w3.org/ns/org#Site"/>
+        <rdfs:label xml:lang="nl">VKBO Vestiging Cementfabriek</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid32">
         <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
@@ -1126,6 +1133,11 @@
         <core:variable>issued</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid33">
+        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>uuid</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid34">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>created</core:variable>
@@ -1152,40 +1164,40 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:comment xml:lang="nl">Een filter is een specifiek systeem dat wordt gebruikt om de kwaliteit van de uitstoot te verbeteren door het verwijderen of verminderen van schadelijke stoffen.</rdfs:comment>
         <rdfs:label xml:lang="nl">Filter</rdfs:label>
-        <core:search rdf:nodeID="genid34"/>
-        <core:search rdf:nodeID="genid36"/>
+        <core:search rdf:nodeID="genid35"/>
+        <core:search rdf:nodeID="genid37"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid34">
+    <rdf:Description rdf:nodeID="genid35">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid35"/>
+        <core:mapping rdf:nodeID="genid36"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/filter/{uuid}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid36">
+    <rdf:Description rdf:nodeID="genid37">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid37"/>
         <core:mapping rdf:nodeID="genid38"/>
         <core:mapping rdf:nodeID="genid39"/>
+        <core:mapping rdf:nodeID="genid40"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/filter/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid35">
+    <rdf:Description rdf:nodeID="genid36">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid37">
+    <rdf:Description rdf:nodeID="genid38">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>created</core:variable>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid38">
-        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>uuid</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid39">
         <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>issued</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid40">
+        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>uuid</core:variable>
     </rdf:Description>
     
 
@@ -1198,10 +1210,10 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:comment xml:lang="nl">Een installatie is infrastructuur of een verzameling van infrastructuur op een bepaalde locatie die een specifieke functie vervult.</rdfs:comment>
         <rdfs:label xml:lang="nl">Installatie</rdfs:label>
-        <skos:example rdf:nodeID="genid40"/>
-        <core:search rdf:nodeID="genid41"/>
+        <skos:example rdf:nodeID="genid41"/>
+        <core:search rdf:nodeID="genid42"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid40">
+    <rdf:Description rdf:nodeID="genid41">
         <rdf:type rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie"/>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-01-01T00:00:00</terms:created>
         <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-01-01</terms:issued>
@@ -1209,17 +1221,12 @@
         <rdfs:label xml:lang="nl">Cementfabriek Antwerpen Installatie 1</rdfs:label>
         <adms:status rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#in_gebruik"/>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid41">
+    <rdf:Description rdf:nodeID="genid42">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid42"/>
         <core:mapping rdf:nodeID="genid43"/>
         <core:mapping rdf:nodeID="genid44"/>
+        <core:mapping rdf:nodeID="genid45"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/installatie/{uuid}/{issued}/{created}</core:template>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid42">
-        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>issued</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid43">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
@@ -1230,6 +1237,11 @@
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid45">
+        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>issued</core:variable>
     </rdf:Description>
     
 
@@ -1242,32 +1254,27 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:comment xml:lang="nl">Een meetpunt is een specifiek punt waar metingen worden uitgevoerd om de kwaliteit van de uitstoot of de omgeving te controleren.</rdfs:comment>
         <rdfs:label xml:lang="nl">Meetpunt</rdfs:label>
-        <skos:example rdf:nodeID="genid45"/>
-        <core:search rdf:nodeID="genid47"/>
+        <skos:example rdf:nodeID="genid46"/>
+        <core:search rdf:nodeID="genid48"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid45">
+    <rdf:Description rdf:nodeID="genid46">
         <rdf:type rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt"/>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-01-01T00:00:00</terms:created>
         <terms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-01-01</terms:issued>
         <terms:valid rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2030-12-31</terms:valid>
-        <geosparql:hasGeometry rdf:nodeID="genid46"/>
+        <geosparql:hasGeometry rdf:nodeID="genid47"/>
         <rdfs:label xml:lang="nl">Meetpunt Luchtkwaliteit Schouw 1</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid47">
+    <rdf:Description rdf:nodeID="genid48">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid48"/>
         <core:mapping rdf:nodeID="genid49"/>
         <core:mapping rdf:nodeID="genid50"/>
+        <core:mapping rdf:nodeID="genid51"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/meetpunt/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid46">
+    <rdf:Description rdf:nodeID="genid47">
         <rdf:type rdf:resource="http://www.opengis.net/ont/geosparql#Geometry"/>
         <geosparql:asWKT rdf:datatype="http://www.opengis.net/ont/geosparql#wktLiteral">POINT(4.4026 51.2195)</geosparql:asWKT>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid48">
-        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>issued</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid49">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
@@ -1275,6 +1282,11 @@
         <core:variable>created</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid50">
+        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>issued</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid51">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
@@ -1289,19 +1301,14 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Sample"/>
         <rdfs:comment xml:lang="nl">Een monster is een deel van een onderzochte materie dat door een monstername wordt verkregen.</rdfs:comment>
         <rdfs:label xml:lang="nl">Monster</rdfs:label>
-        <core:search rdf:nodeID="genid51"/>
+        <core:search rdf:nodeID="genid52"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid51">
+    <rdf:Description rdf:nodeID="genid52">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid52"/>
         <core:mapping rdf:nodeID="genid53"/>
         <core:mapping rdf:nodeID="genid54"/>
+        <core:mapping rdf:nodeID="genid55"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/monster/{uuid}/{issued}/{created}</core:template>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid52">
-        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>uuid</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid53">
         <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
@@ -1309,6 +1316,11 @@
         <core:variable>issued</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid54">
+        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>uuid</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid55">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>created</core:variable>
@@ -1323,29 +1335,29 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
         <rdfs:comment xml:lang="nl">Een observatie is een waarneming of meting uitgevoerd op een emissie of onttrekking.</rdfs:comment>
         <rdfs:label xml:lang="nl">Observatie</rdfs:label>
-        <core:search rdf:nodeID="genid55"/>
+        <core:search rdf:nodeID="genid56"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid55">
+    <rdf:Description rdf:nodeID="genid56">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid56"/>
         <core:mapping rdf:nodeID="genid57"/>
         <core:mapping rdf:nodeID="genid58"/>
+        <core:mapping rdf:nodeID="genid59"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/observatie/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid56">
-        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>created</core:variable>
-    </rdf:Description>
     <rdf:Description rdf:nodeID="genid57">
+        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>issued</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid58">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid58">
-        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
+    <rdf:Description rdf:nodeID="genid59">
+        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>issued</core:variable>
+        <core:variable>created</core:variable>
     </rdf:Description>
     
 
@@ -1357,33 +1369,33 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservationCollection"/>
         <rdfs:comment xml:lang="nl">Een observatieverzameling is een verzameling van waarnemingen of metingen uitgevoerd op een emissie of onttrekking over een bepaalde periode of op een bepaald moment.</rdfs:comment>
         <rdfs:label xml:lang="nl">Observatieverzameling</rdfs:label>
-        <core:search rdf:nodeID="genid59"/>
+        <core:search rdf:nodeID="genid60"/>
         <riepr:gedeeldeContext rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
         <riepr:gedeeldeContext rdf:resource="http://www.w3.org/ns/sosa/phenomenonTime"/>
         <riepr:gedeeldeContext rdf:resource="http://www.w3.org/ns/sosa/resultTime"/>
         <riepr:gedeeldeContext rdf:resource="http://www.w3.org/ns/sosa/usedProcedure"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid59">
+    <rdf:Description rdf:nodeID="genid60">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid60"/>
         <core:mapping rdf:nodeID="genid61"/>
         <core:mapping rdf:nodeID="genid62"/>
+        <core:mapping rdf:nodeID="genid63"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/observatieverzameling/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid60">
+    <rdf:Description rdf:nodeID="genid61">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid61">
-        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>issued</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid62">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>created</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid63">
+        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>issued</core:variable>
     </rdf:Description>
     
 
@@ -1396,35 +1408,35 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
         <rdfs:comment xml:lang="nl">Een onttrekking is een specifiek onttrekkingsevent dat betrekking heeft op het winnen of bemonsteren van grondstoffen aan onttrekkingspunten over of op een bepaalde periode of momentopname.</rdfs:comment>
         <rdfs:label xml:lang="nl">Onttrekking</rdfs:label>
-        <core:search rdf:nodeID="genid63"/>
+        <core:search rdf:nodeID="genid64"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid63">
+    <rdf:Description rdf:nodeID="genid64">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid64"/>
         <core:mapping rdf:nodeID="genid65"/>
         <core:mapping rdf:nodeID="genid66"/>
         <core:mapping rdf:nodeID="genid67"/>
+        <core:mapping rdf:nodeID="genid68"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/onttrekking/{jaar}/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid64">
+    <rdf:Description rdf:nodeID="genid65">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>created</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid65">
+    <rdf:Description rdf:nodeID="genid66">
+        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>jaar</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid67">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid66">
+    <rdf:Description rdf:nodeID="genid68">
         <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>issued</core:variable>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid67">
-        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>jaar</core:variable>
     </rdf:Description>
     
 
@@ -1437,34 +1449,34 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:comment xml:lang="nl">Een onttrekkingspunt is een punt waar grondstoffen worden gewonnen of bemonsterd (onttrekking).</rdfs:comment>
         <rdfs:label xml:lang="nl">Onttrekkingspunt</rdfs:label>
-        <skos:example rdf:nodeID="genid68"/>
-        <core:search rdf:nodeID="genid69"/>
+        <skos:example rdf:nodeID="genid69"/>
+        <core:search rdf:nodeID="genid70"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid68">
+    <rdf:Description rdf:nodeID="genid69">
         <rdf:type rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt"/>
         <rdfs:label xml:lang="nl">Onttrekking 1</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid69">
+    <rdf:Description rdf:nodeID="genid70">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid70"/>
         <core:mapping rdf:nodeID="genid71"/>
         <core:mapping rdf:nodeID="genid72"/>
+        <core:mapping rdf:nodeID="genid73"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/onttrekkingspunt/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid70">
-        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>issued</core:variable>
-    </rdf:Description>
     <rdf:Description rdf:nodeID="genid71">
+        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>uuid</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid72">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>created</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid72">
-        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
+    <rdf:Description rdf:nodeID="genid73">
+        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>uuid</core:variable>
+        <core:variable>issued</core:variable>
     </rdf:Description>
     
 
@@ -1487,31 +1499,26 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="nl">Een (milieu)proces is een door de gebruiker in te vullen industrieel proces op een bepaalde locatie bestaande uit meerdere procedurestappen die het proces beschrijven. Een proces kan hiërarchisch opgebouwd zijn als een plan met substappen.</rdfs:comment>
         <rdfs:label xml:lang="nl">Proces</rdfs:label>
-        <skos:example rdf:nodeID="genid77"/>
         <skos:example rdf:nodeID="genid78"/>
-        <core:search rdf:nodeID="genid79"/>
+        <skos:example rdf:nodeID="genid79"/>
+        <core:search rdf:nodeID="genid80"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid77">
+    <rdf:Description rdf:nodeID="genid78">
         <rdf:type rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces"/>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-01-15T10:00:00</terms:created>
         <rdfs:label xml:lang="nl">Productie van cement in een fabriek te Antwerpen</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid78">
+    <rdf:Description rdf:nodeID="genid79">
         <rdf:type rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces"/>
         <terms:type rdf:resource="https://data.riepr.omgeving.vlaanderen.be/id/concept/verwerkingsprocedure"/>
         <rdfs:label xml:lang="nl">Verwerking van grondstoffen</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid79">
+    <rdf:Description rdf:nodeID="genid80">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid80"/>
         <core:mapping rdf:nodeID="genid81"/>
         <core:mapping rdf:nodeID="genid82"/>
+        <core:mapping rdf:nodeID="genid83"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/proces/{uuid}/{issued}/{created}</core:template>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid80">
-        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>created</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid81">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
@@ -1523,6 +1530,11 @@
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>issued</core:variable>
     </rdf:Description>
+    <rdf:Description rdf:nodeID="genid83">
+        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>created</core:variable>
+    </rdf:Description>
     
 
 
@@ -1533,24 +1545,24 @@
         <rdfs:subClassOf rdf:resource="http://purl.org/net/p-plan#Variable"/>
         <rdfs:comment xml:lang="nl">Een procesvariabele is een variabel gegeven die als input of output van een proces dient.</rdfs:comment>
         <rdfs:label xml:lang="nl">Procesvariabele</rdfs:label>
-        <skos:example rdf:nodeID="genid83"/>
-        <core:search rdf:nodeID="genid85"/>
+        <skos:example rdf:nodeID="genid84"/>
+        <core:search rdf:nodeID="genid86"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid83">
+    <rdf:Description rdf:nodeID="genid84">
         <rdf:type rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele"/>
-        <terms:type rdf:nodeID="genid84"/>
+        <terms:type rdf:nodeID="genid85"/>
         <rdfs:label xml:lang="nl">Meel</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid85">
+    <rdf:Description rdf:nodeID="genid86">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid86"/>
+        <core:mapping rdf:nodeID="genid87"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/procesvariabele/{uuid}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid84">
+    <rdf:Description rdf:nodeID="genid85">
         <rdf:type rdf:resource="http://www.w3.org/ns/prov#Entity"/>
         <rdfs:label xml:lang="nl">Stof</rdfs:label>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid86">
+    <rdf:Description rdf:nodeID="genid87">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
@@ -1566,29 +1578,29 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Result"/>
         <rdfs:comment xml:lang="nl">Een resultaat is het resultaat record van een observatie.</rdfs:comment>
         <rdfs:label xml:lang="nl">Resultaat</rdfs:label>
-        <core:search rdf:nodeID="genid87"/>
+        <core:search rdf:nodeID="genid88"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid87">
+    <rdf:Description rdf:nodeID="genid88">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid88"/>
         <core:mapping rdf:nodeID="genid89"/>
         <core:mapping rdf:nodeID="genid90"/>
+        <core:mapping rdf:nodeID="genid91"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/resultaat/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid88">
+    <rdf:Description rdf:nodeID="genid89">
+        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>uuid</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid90">
         <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>issued</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid89">
+    <rdf:Description rdf:nodeID="genid91">
         <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>created</core:variable>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID="genid90">
-        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>uuid</core:variable>
     </rdf:Description>
     
 
@@ -1600,26 +1612,21 @@
         <rdfs:subClassOf rdf:resource="http://purl.org/linked-data/cube#DataSet"/>
         <rdfs:comment xml:lang="nl">Een RDF Cube-dataset voor een bronrapportversie, verslagjaar en DSD. De bronobservatie maakt deel uit van de dimensiesleutel.</rdfs:comment>
         <rdfs:label xml:lang="nl">Resultatendataset</rdfs:label>
-        <core:search rdf:nodeID="genid91"/>
+        <core:search rdf:nodeID="genid92"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid91">
+    <rdf:Description rdf:nodeID="genid92">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid92"/>
         <core:mapping rdf:nodeID="genid93"/>
         <core:mapping rdf:nodeID="genid94"/>
         <core:mapping rdf:nodeID="genid95"/>
         <core:mapping rdf:nodeID="genid96"/>
+        <core:mapping rdf:nodeID="genid97"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/resultatendataset/{jaar}/{rapport}/{dsd}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid92">
-        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>issued</core:variable>
-    </rdf:Description>
     <rdf:Description rdf:nodeID="genid93">
-        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
+        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>created</core:variable>
+        <core:variable>jaar</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid94">
         <core:property rdf:resource="http://purl.org/dc/terms/source"/>
@@ -1632,9 +1639,14 @@
         <core:variable>dsd</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid96">
-        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar"/>
+        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>jaar</core:variable>
+        <core:variable>issued</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid97">
+        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>created</core:variable>
     </rdf:Description>
     
 
@@ -1646,14 +1658,14 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:comment xml:lang="nl">Een rubriek is een specifieke classificatie die wordt gebruikt om activiteiten te categoriseren volgens de regelgeving.</rdfs:comment>
         <rdfs:label xml:lang="nl">Rubriek</rdfs:label>
-        <core:search rdf:nodeID="genid97"/>
+        <core:search rdf:nodeID="genid98"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid97">
+    <rdf:Description rdf:nodeID="genid98">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid98"/>
+        <core:mapping rdf:nodeID="genid99"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/rubriek/{uuid}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid98">
+    <rdf:Description rdf:nodeID="genid99">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
@@ -1668,14 +1680,14 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/Property"/>
         <rdfs:comment xml:lang="nl">Een systeemeigenschap is een specifieke eigenschap van een systeem, zoals de hoogte van de schouw.</rdfs:comment>
         <rdfs:label xml:lang="nl">Systeemeigenschap</rdfs:label>
-        <core:search rdf:nodeID="genid99"/>
+        <core:search rdf:nodeID="genid100"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid99">
+    <rdf:Description rdf:nodeID="genid100">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid100"/>
+        <core:mapping rdf:nodeID="genid101"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/systeemeigenschap/{uuid}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid100">
+    <rdf:Description rdf:nodeID="genid101">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>uuid</core:variable>
@@ -1710,29 +1722,29 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/System"/>
         <rdfs:comment xml:lang="nl">Een uitwisselpunt is een bi-directioneel punt waar stoffen (m.n. grondwater) kunnen worden onttrokken of geïnjecteerd.</rdfs:comment>
         <rdfs:label xml:lang="nl">Uitwisselpunt</rdfs:label>
-        <core:search rdf:nodeID="genid104"/>
+        <core:search rdf:nodeID="genid105"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid104">
+    <rdf:Description rdf:nodeID="genid105">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid105"/>
         <core:mapping rdf:nodeID="genid106"/>
         <core:mapping rdf:nodeID="genid107"/>
+        <core:mapping rdf:nodeID="genid108"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/uitwisselpunt/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid105">
-        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>uuid</core:variable>
-    </rdf:Description>
     <rdf:Description rdf:nodeID="genid106">
+        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>created</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid107">
         <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
         <core:variable>issued</core:variable>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid107">
-        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
+    <rdf:Description rdf:nodeID="genid108">
+        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>created</core:variable>
+        <core:variable>uuid</core:variable>
     </rdf:Description>
     
 
@@ -1745,25 +1757,20 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
         <rdfs:comment xml:lang="nl">Een verbruik is een specifieke gebeurtenis dat betrekking heeft op het verbruiken van stoffen aan verbruikspunten over of op een bepaalde periode of momentopname.</rdfs:comment>
         <rdfs:label xml:lang="nl">Verbruik</rdfs:label>
-        <core:search rdf:nodeID="genid108"/>
+        <core:search rdf:nodeID="genid109"/>
     </owl:Class>
-    <rdf:Description rdf:nodeID="genid108">
+    <rdf:Description rdf:nodeID="genid109">
         <rdf:type rdf:resource="http://www.w3.org/ns/hydra/core#IriTemplate"/>
-        <core:mapping rdf:nodeID="genid109"/>
         <core:mapping rdf:nodeID="genid110"/>
         <core:mapping rdf:nodeID="genid111"/>
         <core:mapping rdf:nodeID="genid112"/>
+        <core:mapping rdf:nodeID="genid113"/>
         <core:template rdf:datatype="http://www.w3.org/ns/hydra/core#Rfc6570Template">https://data.mjv.omgeving.vlaanderen.be/id/verbruik/{jaar}/{uuid}/{issued}/{created}</core:template>
     </rdf:Description>
-    <rdf:Description rdf:nodeID="genid109">
-        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
-        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>uuid</core:variable>
-    </rdf:Description>
     <rdf:Description rdf:nodeID="genid110">
-        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
+        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>issued</core:variable>
+        <core:variable>created</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid111">
         <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar"/>
@@ -1771,9 +1778,14 @@
         <core:variable>jaar</core:variable>
     </rdf:Description>
     <rdf:Description rdf:nodeID="genid112">
-        <core:property rdf:resource="http://purl.org/dc/terms/created"/>
+        <core:property rdf:resource="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId"/>
         <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
-        <core:variable>created</core:variable>
+        <core:variable>uuid</core:variable>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID="genid113">
+        <core:property rdf:resource="http://purl.org/dc/terms/issued"/>
+        <core:required rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</core:required>
+        <core:variable>issued</core:variable>
     </rdf:Description>
     
 
@@ -2167,28 +2179,31 @@
         <shacl:inversePath rdf:resource="http://www.w3.org/ns/sosa/hasResult"/>
     </rdf:Description>
     <rdf:Description>
-        <rdfs:comment xml:lang="nl">Een proces met een nevenactiviteit type als dct:type moet een GPBV-installatie implementeren</rdfs:comment>
-    </rdf:Description>
-    <rdf:Description>
-        <rdfs:comment xml:lang="nl">Proces kan een plan op zichzelf zijn (multi step)</rdfs:comment>
-    </rdf:Description>
-    <rdf:Description>
-        <rdfs:comment xml:lang="nl">Een proces met een verwerkingsprocedure type als dct:type moet een installatie implementeren</rdfs:comment>
-    </rdf:Description>
-    <rdf:Description>
-        <rdfs:comment xml:lang="nl">Een proces met een onttrekking procedure type als dct:type moet grondstoffen winnen of bemonsteren aan een onttrekkingspunt</rdfs:comment>
+        <rdfs:comment xml:lang="nl">Een hoofd- of nevenactiviteit van een GPBV-installatie heeft precies één rubriek.</rdfs:comment>
     </rdf:Description>
     <rdf:Description>
         <rdfs:comment xml:lang="nl">Een proces met een emissie procedure type als dct:type moet stoffen uitstoten of lozen aan een emissiepunt</rdfs:comment>
     </rdf:Description>
     <rdf:Description>
-        <rdfs:comment xml:lang="nl">Een proces met een hoofdactiviteit type als dct:type moet een exploitatie of een GPBV-installatie implementeren</rdfs:comment>
+        <rdfs:comment xml:lang="nl">Een proces met een onttrekking procedure type als dct:type moet grondstoffen winnen of bemonsteren aan een onttrekkingspunt</rdfs:comment>
+    </rdf:Description>
+    <rdf:Description>
+        <rdfs:comment xml:lang="nl">Een proces met een verwerkingsprocedure type als dct:type moet een installatie implementeren</rdfs:comment>
+    </rdf:Description>
+    <rdf:Description>
+        <rdfs:comment xml:lang="nl">Een proces met een meetprocedure type als dct:type moet een meetpunt implementeren</rdfs:comment>
     </rdf:Description>
     <rdf:Description>
         <rdfs:comment xml:lang="nl">Een proces met een uitwisselprocedure type als dct:type moet een uitwisselpunt implementeren</rdfs:comment>
     </rdf:Description>
     <rdf:Description>
-        <rdfs:comment xml:lang="nl">Een proces met een meetprocedure type als dct:type moet een meetpunt implementeren</rdfs:comment>
+        <rdfs:comment xml:lang="nl">Een proces met een hoofdactiviteit type als dct:type moet een exploitatie of een GPBV-installatie implementeren</rdfs:comment>
+    </rdf:Description>
+    <rdf:Description>
+        <rdfs:comment xml:lang="nl">Een proces met een nevenactiviteit type als dct:type moet een GPBV-installatie implementeren</rdfs:comment>
+    </rdf:Description>
+    <rdf:Description>
+        <rdfs:comment xml:lang="nl">Proces kan een plan op zichzelf zijn (multi step)</rdfs:comment>
     </rdf:Description>
     
 

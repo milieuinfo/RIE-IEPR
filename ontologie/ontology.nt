@@ -5,7 +5,7 @@
 <file:///workspace/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl> <http://purl.org/dc/terms/description> "The RIE-IEPR ontology defines a data model for describing industrial processes, installations, emission points, measurement points, devices, observations, operators and operation locations within the context of the RIE-IEPR system."@en .
 <file:///workspace/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl> <http://purl.org/dc/terms/issued> "2026-08-26"^^<http://www.w3.org/2001/XMLSchema#date> .
 <file:///workspace/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl> <http://purl.org/dc/terms/license> <https://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0> .
-<file:///workspace/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl> <http://purl.org/dc/terms/modified> "2026-08-26"^^<http://www.w3.org/2001/XMLSchema#date> .
+<file:///workspace/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl> <http://purl.org/dc/terms/modified> "2026-12-07"^^<http://www.w3.org/2001/XMLSchema#date> .
 <file:///workspace/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl> <http://purl.org/dc/terms/publisher> "Flemish Government - Department of Environment and Spatial Development"@en .
 <file:///workspace/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl> <http://purl.org/dc/terms/publisher> "Vlaamse overheid - Departement Omgeving"@nl .
 <file:///workspace/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl> <http://purl.org/dc/terms/title> "RIE-IEPR Ontologie"@nl .
@@ -166,6 +166,10 @@ _:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/19
 <http://www.w3.org/ns/ssn/hasSubSystem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 _:genid3 <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/ns/ssn/hasSubSystem> .
 # 
+# http://www.w3.org/ns/ssn/implementedBy
+<http://www.w3.org/ns/ssn/implementedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+_:genid4 <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/ns/ssn/implementedBy> .
+# 
 # http://www.w3.org/ns/ssn/inDeployment
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte
@@ -275,14 +279,16 @@ _:genid3 <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/ns/ssn/has
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot> <http://www.w3.org/2000/01/rdf-schema#domain> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#date> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot> <http://www.w3.org/2000/01/rdf-schema#comment> "De niet-functionele datum waarop een entiteit buiten gebruik is gesteld."@nl .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot> <http://www.w3.org/2000/01/rdf-schema#comment> "De optionele datum waarop het gebruik voor dit proces is gestopt, niet de buitengebruikstellingsdatum van het implementerende systeem."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot> <http://www.w3.org/2000/01/rdf-schema#label> "in gebruik tot"@nl .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#date> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf> <http://www.w3.org/2000/01/rdf-schema#comment> "De niet-functionele datum waarop een entiteit in gebruik is genomen."@nl .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf> <http://www.w3.org/2000/01/rdf-schema#comment> "De optionele datum waarop het gebruik voor dit proces is gestart, niet de ingebruiknamedatum van het implementerende systeem."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf> <http://www.w3.org/2000/01/rdf-schema#label> "in gebruik vanaf"@nl .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inspireId
@@ -432,43 +438,43 @@ _:genid3 <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/ns/ssn/has
 <https://data.vlaanderen.be/ns/dossier#Stuk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangifte> <http://www.w3.org/2000/01/rdf-schema#comment> "Een aangifte is een document dat wordt ingediend bij de overheid."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangifte> <http://www.w3.org/2000/01/rdf-schema#label> "Aangifte"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangifte> <http://www.w3.org/ns/hydra/core#search> _:genid4 .
-_:genid4 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/aangifte/{vlaanderenId}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid4 <http://www.w3.org/ns/hydra/core#mapping> _:genid5 .
-_:genid5 <http://www.w3.org/ns/hydra/core#variable> "vlaanderenId" .
-_:genid5 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid5 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#vlaanderenId> .
-_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangifte> <http://www.w3.org/ns/hydra/core#search> _:genid5 .
+_:genid5 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/aangifte/{vlaanderenId}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid5 <http://www.w3.org/ns/hydra/core#mapping> _:genid6 .
+_:genid6 <http://www.w3.org/ns/hydra/core#variable> "vlaanderenId" .
+_:genid6 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid6 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#vlaanderenId> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangiftebundel
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangiftebundel> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangiftebundel> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://data.vlaanderen.be/ns/dossier#Stuk> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangiftebundel> <http://www.w3.org/2000/01/rdf-schema#comment> "Een aangiftebundel is een verzameling van aangiften die samen worden ingediend bij de overheid door een enkele exploitant."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangiftebundel> <http://www.w3.org/2000/01/rdf-schema#label> "Aangiftebundel"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangiftebundel> <http://www.w3.org/ns/hydra/core#search> _:genid6 .
-_:genid6 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/aangifte/{vlaanderenId}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid6 <http://www.w3.org/ns/hydra/core#mapping> _:genid7 .
-_:genid7 <http://www.w3.org/ns/hydra/core#variable> "vlaanderenId" .
-_:genid7 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid7 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#vlaanderenId> .
-_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangiftebundel> <http://www.w3.org/ns/hydra/core#search> _:genid7 .
+_:genid7 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/aangifte/{vlaanderenId}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid7 <http://www.w3.org/ns/hydra/core#mapping> _:genid8 .
+_:genid8 <http://www.w3.org/ns/hydra/core#variable> "vlaanderenId" .
+_:genid8 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid8 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#vlaanderenId> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Contactpersoon
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Contactpersoon> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Contactpersoon> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/oa#Annotation> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Contactpersoon> <http://www.w3.org/2000/01/rdf-schema#comment> "Contactpersoon zijn de gegevens van een persoon die optreedt als contact binnen een bepaalde functie voor een exploitant."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Contactpersoon> <http://www.w3.org/2000/01/rdf-schema#label> "Contactpersoon"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Contactpersoon> <http://www.w3.org/ns/hydra/core#search> _:genid8 .
-_:genid8 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/contactpersoon/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid8 <http://www.w3.org/ns/hydra/core#mapping> _:genid10 .
-_:genid10 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Contactpersoon> <http://www.w3.org/ns/hydra/core#search> _:genid9 .
+_:genid9 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/contactpersoon/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid9 <http://www.w3.org/ns/hydra/core#mapping> _:genid11 .
+_:genid11 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid11 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid11 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid9 <http://www.w3.org/ns/hydra/core#mapping> _:genid10 .
+_:genid10 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid10 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid10 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid8 <http://www.w3.org/ns/hydra/core#mapping> _:genid9 .
-_:genid9 <http://www.w3.org/ns/hydra/core#variable> "issued" .
-_:genid9 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid9 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid10 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -476,25 +482,25 @@ _:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/sosa/FeatureOfInterest> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie> <http://www.w3.org/2000/01/rdf-schema#comment> "Een emissie is een specifieke gebeurtenis dat betrekking heeft op het uitstoten of lozen van stoffen aan emissiepunten over of op een bepaalde periode of momentopname."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie> <http://www.w3.org/2000/01/rdf-schema#label> "Emissie"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie> <http://www.w3.org/ns/hydra/core#search> _:genid11 .
-_:genid11 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/emissie/{jaar}/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid11 <http://www.w3.org/ns/hydra/core#mapping> _:genid15 .
-_:genid15 <http://www.w3.org/ns/hydra/core#variable> "created" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie> <http://www.w3.org/ns/hydra/core#search> _:genid12 .
+_:genid12 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/emissie/{jaar}/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid12 <http://www.w3.org/ns/hydra/core#mapping> _:genid16 .
+_:genid16 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid16 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid16 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid12 <http://www.w3.org/ns/hydra/core#mapping> _:genid15 .
+_:genid15 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid15 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid15 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid11 <http://www.w3.org/ns/hydra/core#mapping> _:genid14 .
-_:genid14 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid15 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid12 <http://www.w3.org/ns/hydra/core#mapping> _:genid14 .
+_:genid14 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid14 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid14 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid11 <http://www.w3.org/ns/hydra/core#mapping> _:genid13 .
-_:genid13 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid14 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid12 <http://www.w3.org/ns/hydra/core#mapping> _:genid13 .
+_:genid13 <http://www.w3.org/ns/hydra/core#variable> "jaar" .
 _:genid13 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid13 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid11 <http://www.w3.org/ns/hydra/core#mapping> _:genid12 .
-_:genid12 <http://www.w3.org/ns/hydra/core#variable> "jaar" .
-_:genid12 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid12 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar> .
-_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid13 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -502,63 +508,63 @@ _:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/n
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/ssn/System> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> <http://www.w3.org/2000/01/rdf-schema#comment> "Een emissiepunt is een specifiek punt waar stoffen de installatie verlaten en in de omgeving worden uitgestoten."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> <http://www.w3.org/2000/01/rdf-schema#label> "Emissiepunt"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> <http://www.w3.org/2004/02/skos/core#example> _:genid16 .
-_:genid16 <http://www.w3.org/2000/01/rdf-schema#label> "Schouw 1 Cementfabriek Antwerpen"@nl .
-_:genid16 <http://www.opengis.net/ont/geosparql#hasGeometry> _:genid17 .
-_:genid17 <http://www.opengis.net/ont/geosparql#asWKT> "POINT(4.4025 51.2194)"^^<http://www.opengis.net/ont/geosparql#wktLiteral> .
-_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.opengis.net/ont/geosparql#Geometry> .
-_:genid16 <http://purl.org/dc/terms/valid> "2030-12-31"^^<http://www.w3.org/2001/XMLSchema#date> .
-_:genid16 <http://purl.org/dc/terms/issued> "2020-01-01"^^<http://www.w3.org/2001/XMLSchema#date> .
-_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> <http://www.w3.org/ns/hydra/core#search> _:genid18 .
-_:genid18 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid18 <http://www.w3.org/ns/hydra/core#mapping> _:genid21 .
-_:genid21 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> <http://www.w3.org/2004/02/skos/core#example> _:genid17 .
+_:genid17 <http://www.w3.org/2000/01/rdf-schema#label> "Schouw 1 Cementfabriek Antwerpen"@nl .
+_:genid17 <http://www.opengis.net/ont/geosparql#hasGeometry> _:genid18 .
+_:genid18 <http://www.opengis.net/ont/geosparql#asWKT> "POINT(4.4025 51.2194)"^^<http://www.opengis.net/ont/geosparql#wktLiteral> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.opengis.net/ont/geosparql#Geometry> .
+_:genid17 <http://purl.org/dc/terms/valid> "2030-12-31"^^<http://www.w3.org/2001/XMLSchema#date> .
+_:genid17 <http://purl.org/dc/terms/issued> "2020-01-01"^^<http://www.w3.org/2001/XMLSchema#date> .
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> <http://www.w3.org/ns/hydra/core#search> _:genid19 .
+_:genid19 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid19 <http://www.w3.org/ns/hydra/core#mapping> _:genid22 .
+_:genid22 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid22 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid22 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid19 <http://www.w3.org/ns/hydra/core#mapping> _:genid21 .
+_:genid21 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid21 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid21 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid18 <http://www.w3.org/ns/hydra/core#mapping> _:genid20 .
-_:genid20 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid21 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid19 <http://www.w3.org/ns/hydra/core#mapping> _:genid20 .
+_:genid20 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid20 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid20 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid18 <http://www.w3.org/ns/hydra/core#mapping> _:genid19 .
-_:genid19 <http://www.w3.org/ns/hydra/core#variable> "created" .
-_:genid19 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid19 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid20 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitant
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitant> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Agent> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitant> <http://www.w3.org/2000/01/rdf-schema#comment> "Een exploitant is een entiteit die een milieuimpact heeft."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitant> <http://www.w3.org/2000/01/rdf-schema#label> "Exploitant"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitant> <http://www.w3.org/ns/hydra/core#search> _:genid22 .
-_:genid22 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/exploitant/{ondernemingsnummer}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid22 <http://www.w3.org/ns/hydra/core#mapping> _:genid23 .
-_:genid23 <http://www.w3.org/ns/hydra/core#variable> "ondernemingsnummer" .
-_:genid23 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid23 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitant> <http://www.w3.org/ns/hydra/core#search> _:genid23 .
+_:genid23 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/exploitant/{ondernemingsnummer}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid23 <http://www.w3.org/ns/hydra/core#mapping> _:genid24 .
+_:genid24 <http://www.w3.org/ns/hydra/core#variable> "ondernemingsnummer" .
+_:genid24 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid24 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid23 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatie
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatie> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatie> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/ssn/Deployment> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatie> <http://www.w3.org/2000/01/rdf-schema#comment> "Een exploitatie is de uitrol van middelen door een exploitant op een exploitatielocatie leidend tot een milieueffect."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatie> <http://www.w3.org/2000/01/rdf-schema#label> "Exploitatie"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatie> <http://www.w3.org/ns/hydra/core#search> _:genid24 .
-_:genid24 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/exploitatie/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid24 <http://www.w3.org/ns/hydra/core#mapping> _:genid27 .
-_:genid27 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatie> <http://www.w3.org/ns/hydra/core#search> _:genid25 .
+_:genid25 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/exploitatie/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid25 <http://www.w3.org/ns/hydra/core#mapping> _:genid28 .
+_:genid28 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid28 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid28 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid25 <http://www.w3.org/ns/hydra/core#mapping> _:genid27 .
+_:genid27 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid27 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid27 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid24 <http://www.w3.org/ns/hydra/core#mapping> _:genid26 .
-_:genid26 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid27 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid25 <http://www.w3.org/ns/hydra/core#mapping> _:genid26 .
+_:genid26 <http://www.w3.org/ns/hydra/core#variable> "created" .
 _:genid26 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid26 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid24 <http://www.w3.org/ns/hydra/core#mapping> _:genid25 .
-_:genid25 <http://www.w3.org/ns/hydra/core#variable> "created" .
-_:genid25 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid25 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid26 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid25 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -567,27 +573,27 @@ _:genid24 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/n
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/sosa/Platform> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> <http://www.w3.org/2000/01/rdf-schema#comment> "Een exploitatielocatie is een specifieke geografische locatie waar een exploitant zijn processen uitvoert."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> <http://www.w3.org/2000/01/rdf-schema#label> "Exploitatielocatie"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> <http://www.w3.org/2004/02/skos/core#example> _:genid28 .
-_:genid28 <http://www.w3.org/ns/prov#hadPrimarySource> _:genid29 .
-_:genid29 <http://www.w3.org/2000/01/rdf-schema#label> "VKBO Vestiging Cementfabriek"@nl .
-_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/org#Site> .
-_:genid28 <http://www.w3.org/2000/01/rdf-schema#label> "Cementfabriek Antwerpen"@nl .
-_:genid28 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> <http://www.w3.org/ns/hydra/core#search> _:genid30 .
-_:genid30 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid30 <http://www.w3.org/ns/hydra/core#mapping> _:genid33 .
-_:genid33 <http://www.w3.org/ns/hydra/core#variable> "created" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> <http://www.w3.org/2004/02/skos/core#example> _:genid29 .
+_:genid29 <http://www.w3.org/ns/prov#hadPrimarySource> _:genid30 .
+_:genid30 <http://www.w3.org/2000/01/rdf-schema#label> "VKBO Vestiging Cementfabriek"@nl .
+_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/org#Site> .
+_:genid29 <http://www.w3.org/2000/01/rdf-schema#label> "Cementfabriek Antwerpen"@nl .
+_:genid29 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie> <http://www.w3.org/ns/hydra/core#search> _:genid31 .
+_:genid31 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid31 <http://www.w3.org/ns/hydra/core#mapping> _:genid34 .
+_:genid34 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid34 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid34 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid31 <http://www.w3.org/ns/hydra/core#mapping> _:genid33 .
+_:genid33 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid33 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid33 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid30 <http://www.w3.org/ns/hydra/core#mapping> _:genid32 .
+_:genid33 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid31 <http://www.w3.org/ns/hydra/core#mapping> _:genid32 .
 _:genid32 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid32 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid32 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid30 <http://www.w3.org/ns/hydra/core#mapping> _:genid31 .
-_:genid31 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
-_:genid31 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid31 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatietoestandstuk
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatietoestandstuk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -601,28 +607,28 @@ _:genid30 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/n
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Filter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/ssn/System> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Filter> <http://www.w3.org/2000/01/rdf-schema#comment> "Een filter is een specifiek systeem dat wordt gebruikt om de kwaliteit van de uitstoot te verbeteren door het verwijderen of verminderen van schadelijke stoffen."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Filter> <http://www.w3.org/2000/01/rdf-schema#label> "Filter"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Filter> <http://www.w3.org/ns/hydra/core#search> _:genid34 .
-_:genid34 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/filter/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid34 <http://www.w3.org/ns/hydra/core#mapping> _:genid35 .
-_:genid35 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
-_:genid35 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid35 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid34 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Filter> <http://www.w3.org/ns/hydra/core#search> _:genid36 .
-_:genid36 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/filter/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid36 <http://www.w3.org/ns/hydra/core#mapping> _:genid39 .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Filter> <http://www.w3.org/ns/hydra/core#search> _:genid35 .
+_:genid35 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/filter/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid35 <http://www.w3.org/ns/hydra/core#mapping> _:genid36 .
+_:genid36 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid36 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid36 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid35 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Filter> <http://www.w3.org/ns/hydra/core#search> _:genid37 .
+_:genid37 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/filter/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid37 <http://www.w3.org/ns/hydra/core#mapping> _:genid40 .
+_:genid40 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid40 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid40 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid37 <http://www.w3.org/ns/hydra/core#mapping> _:genid39 .
 _:genid39 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid39 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid39 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid36 <http://www.w3.org/ns/hydra/core#mapping> _:genid38 .
-_:genid38 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid37 <http://www.w3.org/ns/hydra/core#mapping> _:genid38 .
+_:genid38 <http://www.w3.org/ns/hydra/core#variable> "created" .
 _:genid38 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid38 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid36 <http://www.w3.org/ns/hydra/core#mapping> _:genid37 .
-_:genid37 <http://www.w3.org/ns/hydra/core#variable> "created" .
-_:genid37 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid37 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid38 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid37 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -630,28 +636,28 @@ _:genid36 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/n
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/ssn/System> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> <http://www.w3.org/2000/01/rdf-schema#comment> "Een installatie is infrastructuur of een verzameling van infrastructuur op een bepaalde locatie die een specifieke functie vervult."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> <http://www.w3.org/2000/01/rdf-schema#label> "Installatie"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> <http://www.w3.org/2004/02/skos/core#example> _:genid40 .
-_:genid40 <http://www.w3.org/ns/adms#status> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#in_gebruik> .
-_:genid40 <http://www.w3.org/2000/01/rdf-schema#label> "Cementfabriek Antwerpen Installatie 1"@nl .
-_:genid40 <http://purl.org/dc/terms/valid> "2030-12-31"^^<http://www.w3.org/2001/XMLSchema#date> .
-_:genid40 <http://purl.org/dc/terms/issued> "2020-01-01"^^<http://www.w3.org/2001/XMLSchema#date> .
-_:genid40 <http://purl.org/dc/terms/created> "2020-01-01T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-_:genid40 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> <http://www.w3.org/ns/hydra/core#search> _:genid41 .
-_:genid41 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/installatie/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid41 <http://www.w3.org/ns/hydra/core#mapping> _:genid44 .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> <http://www.w3.org/2004/02/skos/core#example> _:genid41 .
+_:genid41 <http://www.w3.org/ns/adms#status> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#in_gebruik> .
+_:genid41 <http://www.w3.org/2000/01/rdf-schema#label> "Cementfabriek Antwerpen Installatie 1"@nl .
+_:genid41 <http://purl.org/dc/terms/valid> "2030-12-31"^^<http://www.w3.org/2001/XMLSchema#date> .
+_:genid41 <http://purl.org/dc/terms/issued> "2020-01-01"^^<http://www.w3.org/2001/XMLSchema#date> .
+_:genid41 <http://purl.org/dc/terms/created> "2020-01-01T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:genid41 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie> <http://www.w3.org/ns/hydra/core#search> _:genid42 .
+_:genid42 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/installatie/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid42 <http://www.w3.org/ns/hydra/core#mapping> _:genid45 .
+_:genid45 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid45 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid45 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid42 <http://www.w3.org/ns/hydra/core#mapping> _:genid44 .
 _:genid44 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid44 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid44 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid41 <http://www.w3.org/ns/hydra/core#mapping> _:genid43 .
+_:genid42 <http://www.w3.org/ns/hydra/core#mapping> _:genid43 .
 _:genid43 <http://www.w3.org/ns/hydra/core#variable> "created" .
 _:genid43 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid43 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid41 <http://www.w3.org/ns/hydra/core#mapping> _:genid42 .
-_:genid42 <http://www.w3.org/ns/hydra/core#variable> "issued" .
-_:genid42 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid42 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid41 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid42 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -659,93 +665,93 @@ _:genid41 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/n
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/ssn/System> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> <http://www.w3.org/2000/01/rdf-schema#comment> "Een meetpunt is een specifiek punt waar metingen worden uitgevoerd om de kwaliteit van de uitstoot of de omgeving te controleren."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> <http://www.w3.org/2000/01/rdf-schema#label> "Meetpunt"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> <http://www.w3.org/2004/02/skos/core#example> _:genid45 .
-_:genid45 <http://www.w3.org/2000/01/rdf-schema#label> "Meetpunt Luchtkwaliteit Schouw 1"@nl .
-_:genid45 <http://www.opengis.net/ont/geosparql#hasGeometry> _:genid46 .
-_:genid46 <http://www.opengis.net/ont/geosparql#asWKT> "POINT(4.4026 51.2195)"^^<http://www.opengis.net/ont/geosparql#wktLiteral> .
-_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.opengis.net/ont/geosparql#Geometry> .
-_:genid45 <http://purl.org/dc/terms/valid> "2030-12-31"^^<http://www.w3.org/2001/XMLSchema#date> .
-_:genid45 <http://purl.org/dc/terms/issued> "2020-01-01"^^<http://www.w3.org/2001/XMLSchema#date> .
-_:genid45 <http://purl.org/dc/terms/created> "2020-01-01T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-_:genid45 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> <http://www.w3.org/ns/hydra/core#search> _:genid47 .
-_:genid47 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/meetpunt/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid47 <http://www.w3.org/ns/hydra/core#mapping> _:genid50 .
-_:genid50 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> <http://www.w3.org/2004/02/skos/core#example> _:genid46 .
+_:genid46 <http://www.w3.org/2000/01/rdf-schema#label> "Meetpunt Luchtkwaliteit Schouw 1"@nl .
+_:genid46 <http://www.opengis.net/ont/geosparql#hasGeometry> _:genid47 .
+_:genid47 <http://www.opengis.net/ont/geosparql#asWKT> "POINT(4.4026 51.2195)"^^<http://www.opengis.net/ont/geosparql#wktLiteral> .
+_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.opengis.net/ont/geosparql#Geometry> .
+_:genid46 <http://purl.org/dc/terms/valid> "2030-12-31"^^<http://www.w3.org/2001/XMLSchema#date> .
+_:genid46 <http://purl.org/dc/terms/issued> "2020-01-01"^^<http://www.w3.org/2001/XMLSchema#date> .
+_:genid46 <http://purl.org/dc/terms/created> "2020-01-01T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+_:genid46 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt> <http://www.w3.org/ns/hydra/core#search> _:genid48 .
+_:genid48 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/meetpunt/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid48 <http://www.w3.org/ns/hydra/core#mapping> _:genid51 .
+_:genid51 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid51 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid51 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid48 <http://www.w3.org/ns/hydra/core#mapping> _:genid50 .
+_:genid50 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid50 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid50 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid47 <http://www.w3.org/ns/hydra/core#mapping> _:genid49 .
+_:genid50 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid48 <http://www.w3.org/ns/hydra/core#mapping> _:genid49 .
 _:genid49 <http://www.w3.org/ns/hydra/core#variable> "created" .
 _:genid49 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid49 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid47 <http://www.w3.org/ns/hydra/core#mapping> _:genid48 .
-_:genid48 <http://www.w3.org/ns/hydra/core#variable> "issued" .
-_:genid48 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid48 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid47 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid48 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Monster
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Monster> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Monster> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/sosa/Sample> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Monster> <http://www.w3.org/2000/01/rdf-schema#comment> "Een monster is een deel van een onderzochte materie dat door een monstername wordt verkregen."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Monster> <http://www.w3.org/2000/01/rdf-schema#label> "Monster"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Monster> <http://www.w3.org/ns/hydra/core#search> _:genid51 .
-_:genid51 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/monster/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid51 <http://www.w3.org/ns/hydra/core#mapping> _:genid54 .
-_:genid54 <http://www.w3.org/ns/hydra/core#variable> "created" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Monster> <http://www.w3.org/ns/hydra/core#search> _:genid52 .
+_:genid52 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/monster/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid52 <http://www.w3.org/ns/hydra/core#mapping> _:genid55 .
+_:genid55 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid55 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid55 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid52 <http://www.w3.org/ns/hydra/core#mapping> _:genid54 .
+_:genid54 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid54 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid54 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid51 <http://www.w3.org/ns/hydra/core#mapping> _:genid53 .
+_:genid54 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid52 <http://www.w3.org/ns/hydra/core#mapping> _:genid53 .
 _:genid53 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid53 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid53 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid51 <http://www.w3.org/ns/hydra/core#mapping> _:genid52 .
-_:genid52 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
-_:genid52 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid52 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid51 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid52 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/sosa/Observation> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie> <http://www.w3.org/2000/01/rdf-schema#comment> "Een observatie is een waarneming of meting uitgevoerd op een emissie of onttrekking."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie> <http://www.w3.org/2000/01/rdf-schema#label> "Observatie"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie> <http://www.w3.org/ns/hydra/core#search> _:genid55 .
-_:genid55 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/observatie/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid55 <http://www.w3.org/ns/hydra/core#mapping> _:genid58 .
-_:genid58 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie> <http://www.w3.org/ns/hydra/core#search> _:genid56 .
+_:genid56 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/observatie/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid56 <http://www.w3.org/ns/hydra/core#mapping> _:genid59 .
+_:genid59 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid59 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid59 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid56 <http://www.w3.org/ns/hydra/core#mapping> _:genid58 .
+_:genid58 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid58 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid58 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid55 <http://www.w3.org/ns/hydra/core#mapping> _:genid57 .
-_:genid57 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid58 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid56 <http://www.w3.org/ns/hydra/core#mapping> _:genid57 .
+_:genid57 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid57 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid57 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid55 <http://www.w3.org/ns/hydra/core#mapping> _:genid56 .
-_:genid56 <http://www.w3.org/ns/hydra/core#variable> "created" .
-_:genid56 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid56 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid55 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid57 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid56 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/sosa/ObservationCollection> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling> <http://www.w3.org/2000/01/rdf-schema#comment> "Een observatieverzameling is een verzameling van waarnemingen of metingen uitgevoerd op een emissie of onttrekking over een bepaalde periode of op een bepaald moment."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling> <http://www.w3.org/2000/01/rdf-schema#label> "Observatieverzameling"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling> <http://www.w3.org/ns/hydra/core#search> _:genid59 .
-_:genid59 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/observatieverzameling/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid59 <http://www.w3.org/ns/hydra/core#mapping> _:genid62 .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling> <http://www.w3.org/ns/hydra/core#search> _:genid60 .
+_:genid60 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/observatieverzameling/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid60 <http://www.w3.org/ns/hydra/core#mapping> _:genid63 .
+_:genid63 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid63 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid63 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid60 <http://www.w3.org/ns/hydra/core#mapping> _:genid62 .
 _:genid62 <http://www.w3.org/ns/hydra/core#variable> "created" .
 _:genid62 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid62 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid59 <http://www.w3.org/ns/hydra/core#mapping> _:genid61 .
-_:genid61 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid60 <http://www.w3.org/ns/hydra/core#mapping> _:genid61 .
+_:genid61 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid61 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid61 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid59 <http://www.w3.org/ns/hydra/core#mapping> _:genid60 .
-_:genid60 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
-_:genid60 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid60 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid59 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid61 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid60 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#gedeeldeContext> <http://www.w3.org/ns/sosa/hasFeatureOfInterest> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#gedeeldeContext> <http://www.w3.org/ns/sosa/phenomenonTime> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#gedeeldeContext> <http://www.w3.org/ns/sosa/resultTime> .
@@ -757,25 +763,25 @@ _:genid59 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/n
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekking> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/sosa/FeatureOfInterest> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekking> <http://www.w3.org/2000/01/rdf-schema#comment> "Een onttrekking is een specifiek onttrekkingsevent dat betrekking heeft op het winnen of bemonsteren van grondstoffen aan onttrekkingspunten over of op een bepaalde periode of momentopname."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekking> <http://www.w3.org/2000/01/rdf-schema#label> "Onttrekking"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekking> <http://www.w3.org/ns/hydra/core#search> _:genid63 .
-_:genid63 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/onttrekking/{jaar}/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid63 <http://www.w3.org/ns/hydra/core#mapping> _:genid67 .
-_:genid67 <http://www.w3.org/ns/hydra/core#variable> "jaar" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekking> <http://www.w3.org/ns/hydra/core#search> _:genid64 .
+_:genid64 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/onttrekking/{jaar}/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid64 <http://www.w3.org/ns/hydra/core#mapping> _:genid68 .
+_:genid68 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid68 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid68 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid64 <http://www.w3.org/ns/hydra/core#mapping> _:genid67 .
+_:genid67 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid67 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid67 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar> .
-_:genid63 <http://www.w3.org/ns/hydra/core#mapping> _:genid66 .
-_:genid66 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid67 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid64 <http://www.w3.org/ns/hydra/core#mapping> _:genid66 .
+_:genid66 <http://www.w3.org/ns/hydra/core#variable> "jaar" .
 _:genid66 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid66 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid63 <http://www.w3.org/ns/hydra/core#mapping> _:genid65 .
-_:genid65 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid66 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar> .
+_:genid64 <http://www.w3.org/ns/hydra/core#mapping> _:genid65 .
+_:genid65 <http://www.w3.org/ns/hydra/core#variable> "created" .
 _:genid65 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid65 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid63 <http://www.w3.org/ns/hydra/core#mapping> _:genid64 .
-_:genid64 <http://www.w3.org/ns/hydra/core#variable> "created" .
-_:genid64 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid64 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid63 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid65 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid64 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -783,86 +789,86 @@ _:genid63 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/n
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/ssn/System> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> <http://www.w3.org/2000/01/rdf-schema#comment> "Een onttrekkingspunt is een punt waar grondstoffen worden gewonnen of bemonsterd (onttrekking)."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> <http://www.w3.org/2000/01/rdf-schema#label> "Onttrekkingspunt"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> <http://www.w3.org/2004/02/skos/core#example> _:genid68 .
-_:genid68 <http://www.w3.org/2000/01/rdf-schema#label> "Onttrekking 1"@nl .
-_:genid68 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> <http://www.w3.org/ns/hydra/core#search> _:genid69 .
-_:genid69 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/onttrekkingspunt/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid69 <http://www.w3.org/ns/hydra/core#mapping> _:genid72 .
-_:genid72 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> <http://www.w3.org/2004/02/skos/core#example> _:genid69 .
+_:genid69 <http://www.w3.org/2000/01/rdf-schema#label> "Onttrekking 1"@nl .
+_:genid69 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> <http://www.w3.org/ns/hydra/core#search> _:genid70 .
+_:genid70 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/onttrekkingspunt/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid70 <http://www.w3.org/ns/hydra/core#mapping> _:genid73 .
+_:genid73 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid73 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid73 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid70 <http://www.w3.org/ns/hydra/core#mapping> _:genid72 .
+_:genid72 <http://www.w3.org/ns/hydra/core#variable> "created" .
 _:genid72 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid72 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid69 <http://www.w3.org/ns/hydra/core#mapping> _:genid71 .
-_:genid71 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid72 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid70 <http://www.w3.org/ns/hydra/core#mapping> _:genid71 .
+_:genid71 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid71 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid71 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid69 <http://www.w3.org/ns/hydra/core#mapping> _:genid70 .
-_:genid70 <http://www.w3.org/ns/hydra/core#variable> "issued" .
-_:genid70 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid70 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid69 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid71 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid70 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid73 .
-_:genid73 <http://www.w3.org/2002/07/owl#unionOf> _:genid76 .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid74 .
+_:genid74 <http://www.w3.org/2002/07/owl#unionOf> _:genid77 .
+_:genid77 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid76 .
 _:genid76 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid75 .
-_:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid74 .
-_:genid74 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid74 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://purl.org/net/p-plan#Step> .
-_:genid74 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://purl.org/net/p-plan#Plan> .
+_:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://purl.org/net/p-plan#Step> .
 _:genid75 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid76 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://purl.org/net/p-plan#MultiStep> .
+_:genid76 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://purl.org/net/p-plan#Plan> .
 _:genid76 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid73 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:genid77 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://purl.org/net/p-plan#MultiStep> .
+_:genid77 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid74 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/net/p-plan#Plan> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/net/p-plan#Step> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/sosa/Procedure> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2000/01/rdf-schema#comment> "Een (milieu)proces is een door de gebruiker in te vullen industrieel proces op een bepaalde locatie bestaande uit meerdere procedurestappen die het proces beschrijven. Een proces kan hiërarchisch opgebouwd zijn als een plan met substappen."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2000/01/rdf-schema#label> "Proces"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2004/02/skos/core#example> _:genid77 .
-_:genid77 <http://www.w3.org/2000/01/rdf-schema#label> "Productie van cement in een fabriek te Antwerpen"@nl .
-_:genid77 <http://purl.org/dc/terms/created> "2024-01-15T10:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-_:genid77 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2004/02/skos/core#example> _:genid78 .
-_:genid78 <http://www.w3.org/2000/01/rdf-schema#label> "Verwerking van grondstoffen"@nl .
-_:genid78 <http://purl.org/dc/terms/type> <https://data.riepr.omgeving.vlaanderen.be/id/concept/verwerkingsprocedure> .
+_:genid78 <http://www.w3.org/2000/01/rdf-schema#label> "Productie van cement in een fabriek te Antwerpen"@nl .
+_:genid78 <http://purl.org/dc/terms/created> "2024-01-15T10:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
 _:genid78 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/ns/hydra/core#search> _:genid79 .
-_:genid79 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/proces/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid79 <http://www.w3.org/ns/hydra/core#mapping> _:genid82 .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/2004/02/skos/core#example> _:genid79 .
+_:genid79 <http://www.w3.org/2000/01/rdf-schema#label> "Verwerking van grondstoffen"@nl .
+_:genid79 <http://purl.org/dc/terms/type> <https://data.riepr.omgeving.vlaanderen.be/id/concept/verwerkingsprocedure> .
+_:genid79 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces> <http://www.w3.org/ns/hydra/core#search> _:genid80 .
+_:genid80 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/proces/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid80 <http://www.w3.org/ns/hydra/core#mapping> _:genid83 .
+_:genid83 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid83 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid83 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid80 <http://www.w3.org/ns/hydra/core#mapping> _:genid82 .
 _:genid82 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid82 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid82 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid79 <http://www.w3.org/ns/hydra/core#mapping> _:genid81 .
+_:genid80 <http://www.w3.org/ns/hydra/core#mapping> _:genid81 .
 _:genid81 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid81 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid81 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid79 <http://www.w3.org/ns/hydra/core#mapping> _:genid80 .
-_:genid80 <http://www.w3.org/ns/hydra/core#variable> "created" .
-_:genid80 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid80 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid79 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid80 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/net/p-plan#Variable> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> <http://www.w3.org/2000/01/rdf-schema#comment> "Een procesvariabele is een variabel gegeven die als input of output van een proces dient."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> <http://www.w3.org/2000/01/rdf-schema#label> "Procesvariabele"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> <http://www.w3.org/2004/02/skos/core#example> _:genid83 .
-_:genid83 <http://www.w3.org/2000/01/rdf-schema#label> "Meel"@nl .
-_:genid83 <http://purl.org/dc/terms/type> _:genid84 .
-_:genid84 <http://www.w3.org/2000/01/rdf-schema#label> "Stof"@nl .
-_:genid84 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .
-_:genid83 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> <http://www.w3.org/ns/hydra/core#search> _:genid85 .
-_:genid85 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/procesvariabele/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid85 <http://www.w3.org/ns/hydra/core#mapping> _:genid86 .
-_:genid86 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
-_:genid86 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid86 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> <http://www.w3.org/2004/02/skos/core#example> _:genid84 .
+_:genid84 <http://www.w3.org/2000/01/rdf-schema#label> "Meel"@nl .
+_:genid84 <http://purl.org/dc/terms/type> _:genid85 .
+_:genid85 <http://www.w3.org/2000/01/rdf-schema#label> "Stof"@nl .
+_:genid85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/prov#Entity> .
+_:genid84 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele> <http://www.w3.org/ns/hydra/core#search> _:genid86 .
+_:genid86 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/procesvariabele/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid86 <http://www.w3.org/ns/hydra/core#mapping> _:genid87 .
+_:genid87 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid87 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid87 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid86 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -870,76 +876,76 @@ _:genid85 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/n
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/sosa/Result> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat> <http://www.w3.org/2000/01/rdf-schema#comment> "Een resultaat is het resultaat record van een observatie."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat> <http://www.w3.org/2000/01/rdf-schema#label> "Resultaat"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat> <http://www.w3.org/ns/hydra/core#search> _:genid87 .
-_:genid87 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/resultaat/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid87 <http://www.w3.org/ns/hydra/core#mapping> _:genid90 .
-_:genid90 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat> <http://www.w3.org/ns/hydra/core#search> _:genid88 .
+_:genid88 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/resultaat/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid88 <http://www.w3.org/ns/hydra/core#mapping> _:genid91 .
+_:genid91 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid91 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid91 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid88 <http://www.w3.org/ns/hydra/core#mapping> _:genid90 .
+_:genid90 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid90 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid90 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid87 <http://www.w3.org/ns/hydra/core#mapping> _:genid89 .
-_:genid89 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid90 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid88 <http://www.w3.org/ns/hydra/core#mapping> _:genid89 .
+_:genid89 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid89 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid89 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid87 <http://www.w3.org/ns/hydra/core#mapping> _:genid88 .
-_:genid88 <http://www.w3.org/ns/hydra/core#variable> "issued" .
-_:genid88 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid88 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid87 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid89 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid88 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/linked-data/cube#DataSet> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset> <http://www.w3.org/2000/01/rdf-schema#comment> "Een RDF Cube-dataset voor een bronrapportversie, verslagjaar en DSD. De bronobservatie maakt deel uit van de dimensiesleutel."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset> <http://www.w3.org/2000/01/rdf-schema#label> "Resultatendataset"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset> <http://www.w3.org/ns/hydra/core#search> _:genid91 .
-_:genid91 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/resultatendataset/{jaar}/{rapport}/{dsd}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid91 <http://www.w3.org/ns/hydra/core#mapping> _:genid96 .
-_:genid96 <http://www.w3.org/ns/hydra/core#variable> "jaar" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset> <http://www.w3.org/ns/hydra/core#search> _:genid92 .
+_:genid92 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/resultatendataset/{jaar}/{rapport}/{dsd}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid92 <http://www.w3.org/ns/hydra/core#mapping> _:genid97 .
+_:genid97 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid97 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid97 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid92 <http://www.w3.org/ns/hydra/core#mapping> _:genid96 .
+_:genid96 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid96 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid96 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar> .
-_:genid91 <http://www.w3.org/ns/hydra/core#mapping> _:genid95 .
+_:genid96 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid92 <http://www.w3.org/ns/hydra/core#mapping> _:genid95 .
 _:genid95 <http://www.w3.org/ns/hydra/core#variable> "dsd" .
 _:genid95 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid95 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/linked-data/cube#structure> .
-_:genid91 <http://www.w3.org/ns/hydra/core#mapping> _:genid94 .
+_:genid92 <http://www.w3.org/ns/hydra/core#mapping> _:genid94 .
 _:genid94 <http://www.w3.org/ns/hydra/core#variable> "rapport" .
 _:genid94 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid94 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/source> .
-_:genid91 <http://www.w3.org/ns/hydra/core#mapping> _:genid93 .
-_:genid93 <http://www.w3.org/ns/hydra/core#variable> "created" .
+_:genid92 <http://www.w3.org/ns/hydra/core#mapping> _:genid93 .
+_:genid93 <http://www.w3.org/ns/hydra/core#variable> "jaar" .
 _:genid93 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid93 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid91 <http://www.w3.org/ns/hydra/core#mapping> _:genid92 .
-_:genid92 <http://www.w3.org/ns/hydra/core#variable> "issued" .
-_:genid92 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid92 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid91 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid93 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar> .
+_:genid92 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2004/02/skos/core#Concept> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek> <http://www.w3.org/2000/01/rdf-schema#comment> "Een rubriek is een specifieke classificatie die wordt gebruikt om activiteiten te categoriseren volgens de regelgeving."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek> <http://www.w3.org/2000/01/rdf-schema#label> "Rubriek"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek> <http://www.w3.org/ns/hydra/core#search> _:genid97 .
-_:genid97 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/rubriek/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid97 <http://www.w3.org/ns/hydra/core#mapping> _:genid98 .
-_:genid98 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
-_:genid98 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid98 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid97 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek> <http://www.w3.org/ns/hydra/core#search> _:genid98 .
+_:genid98 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/rubriek/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid98 <http://www.w3.org/ns/hydra/core#mapping> _:genid99 .
+_:genid99 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid99 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid99 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid98 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Systeemeigenschap
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Systeemeigenschap> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Systeemeigenschap> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/ssn/Property> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Systeemeigenschap> <http://www.w3.org/2000/01/rdf-schema#comment> "Een systeemeigenschap is een specifieke eigenschap van een systeem, zoals de hoogte van de schouw."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Systeemeigenschap> <http://www.w3.org/2000/01/rdf-schema#label> "Systeemeigenschap"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Systeemeigenschap> <http://www.w3.org/ns/hydra/core#search> _:genid99 .
-_:genid99 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/systeemeigenschap/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid99 <http://www.w3.org/ns/hydra/core#mapping> _:genid100 .
-_:genid100 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
-_:genid100 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid100 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid99 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Systeemeigenschap> <http://www.w3.org/ns/hydra/core#search> _:genid100 .
+_:genid100 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/systeemeigenschap/{uuid}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid100 <http://www.w3.org/ns/hydra/core#mapping> _:genid101 .
+_:genid101 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid101 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid101 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid100 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitvoerder
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitvoerder> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -949,34 +955,34 @@ _:genid99 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/n
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid101 .
-_:genid101 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-_:genid101 <http://www.w3.org/2002/07/owl#intersectionOf> _:genid103 .
-_:genid103 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid102 .
-_:genid102 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
-_:genid102 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> .
-_:genid102 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
-_:genid103 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt> <http://www.w3.org/2002/07/owl#equivalentClass> _:genid102 .
+_:genid102 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+_:genid102 <http://www.w3.org/2002/07/owl#intersectionOf> _:genid104 .
+_:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid103 .
+_:genid103 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid103 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt> .
 _:genid103 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt> .
+_:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.opengis.net/ont/geosparql#SpatialObject> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/ssn/System> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt> <http://www.w3.org/2000/01/rdf-schema#comment> "Een uitwisselpunt is een bi-directioneel punt waar stoffen (m.n. grondwater) kunnen worden onttrokken of geïnjecteerd."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt> <http://www.w3.org/2000/01/rdf-schema#label> "Uitwisselpunt"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt> <http://www.w3.org/ns/hydra/core#search> _:genid104 .
-_:genid104 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/uitwisselpunt/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid104 <http://www.w3.org/ns/hydra/core#mapping> _:genid107 .
-_:genid107 <http://www.w3.org/ns/hydra/core#variable> "created" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt> <http://www.w3.org/ns/hydra/core#search> _:genid105 .
+_:genid105 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/uitwisselpunt/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid105 <http://www.w3.org/ns/hydra/core#mapping> _:genid108 .
+_:genid108 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
+_:genid108 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid108 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid105 <http://www.w3.org/ns/hydra/core#mapping> _:genid107 .
+_:genid107 <http://www.w3.org/ns/hydra/core#variable> "issued" .
 _:genid107 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid107 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid104 <http://www.w3.org/ns/hydra/core#mapping> _:genid106 .
-_:genid106 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid107 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid105 <http://www.w3.org/ns/hydra/core#mapping> _:genid106 .
+_:genid106 <http://www.w3.org/ns/hydra/core#variable> "created" .
 _:genid106 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid106 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid104 <http://www.w3.org/ns/hydra/core#mapping> _:genid105 .
-_:genid105 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
-_:genid105 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid105 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid106 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid105 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -984,25 +990,25 @@ _:genid104 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/sosa/FeatureOfInterest> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik> <http://www.w3.org/2000/01/rdf-schema#comment> "Een verbruik is een specifieke gebeurtenis dat betrekking heeft op het verbruiken van stoffen aan verbruikspunten over of op een bepaalde periode of momentopname."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik> <http://www.w3.org/2000/01/rdf-schema#label> "Verbruik"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik> <http://www.w3.org/ns/hydra/core#search> _:genid108 .
-_:genid108 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/verbruik/{jaar}/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
-_:genid108 <http://www.w3.org/ns/hydra/core#mapping> _:genid112 .
-_:genid112 <http://www.w3.org/ns/hydra/core#variable> "created" .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik> <http://www.w3.org/ns/hydra/core#search> _:genid109 .
+_:genid109 <http://www.w3.org/ns/hydra/core#template> "https://data.mjv.omgeving.vlaanderen.be/id/verbruik/{jaar}/{uuid}/{issued}/{created}"^^<http://www.w3.org/ns/hydra/core#Rfc6570Template> .
+_:genid109 <http://www.w3.org/ns/hydra/core#mapping> _:genid113 .
+_:genid113 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid113 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid113 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
+_:genid109 <http://www.w3.org/ns/hydra/core#mapping> _:genid112 .
+_:genid112 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
 _:genid112 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid112 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
-_:genid108 <http://www.w3.org/ns/hydra/core#mapping> _:genid111 .
+_:genid112 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
+_:genid109 <http://www.w3.org/ns/hydra/core#mapping> _:genid111 .
 _:genid111 <http://www.w3.org/ns/hydra/core#variable> "jaar" .
 _:genid111 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
 _:genid111 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar> .
-_:genid108 <http://www.w3.org/ns/hydra/core#mapping> _:genid110 .
-_:genid110 <http://www.w3.org/ns/hydra/core#variable> "issued" .
+_:genid109 <http://www.w3.org/ns/hydra/core#mapping> _:genid110 .
+_:genid110 <http://www.w3.org/ns/hydra/core#variable> "created" .
 _:genid110 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid110 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/issued> .
-_:genid108 <http://www.w3.org/ns/hydra/core#mapping> _:genid109 .
-_:genid109 <http://www.w3.org/ns/hydra/core#variable> "uuid" .
-_:genid109 <http://www.w3.org/ns/hydra/core#required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-_:genid109 <http://www.w3.org/ns/hydra/core#property> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId> .
-_:genid108 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
+_:genid110 <http://www.w3.org/ns/hydra/core#property> <http://purl.org/dc/terms/created> .
+_:genid109 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/hydra/core#IriTemplate> .
 # 
 # https://data.vlaanderen.be/ns/dossier#Stuk
 # 
@@ -1203,17 +1209,18 @@ _:genid108 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://data.riepr.omgeving.vlaanderen.be/ns/vocab#volumeVoorMeting> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
 <https://data.riepr.omgeving.vlaanderen.be/ns/vocab#volumeVoorMeting> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/linked-data/cube#AttributeProperty> .
 # 
-_:genid113 <http://www.w3.org/ns/shacl#inversePath> <http://www.w3.org/ns/sosa/hasResult> .
 _:genid114 <http://www.w3.org/ns/shacl#inversePath> <http://www.w3.org/ns/sosa/hasResult> .
 _:genid115 <http://www.w3.org/ns/shacl#inversePath> <http://www.w3.org/ns/sosa/hasResult> .
-_:genid116 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een nevenactiviteit type als dct:type moet een GPBV-installatie implementeren"@nl .
-_:genid117 <http://www.w3.org/2000/01/rdf-schema#comment> "Proces kan een plan op zichzelf zijn (multi step)"@nl .
-_:genid118 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een verwerkingsprocedure type als dct:type moet een installatie implementeren"@nl .
+_:genid116 <http://www.w3.org/ns/shacl#inversePath> <http://www.w3.org/ns/sosa/hasResult> .
+_:genid117 <http://www.w3.org/2000/01/rdf-schema#comment> "Een hoofd- of nevenactiviteit van een GPBV-installatie heeft precies één rubriek."@nl .
+_:genid118 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een emissie procedure type als dct:type moet stoffen uitstoten of lozen aan een emissiepunt"@nl .
 _:genid119 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een onttrekking procedure type als dct:type moet grondstoffen winnen of bemonsteren aan een onttrekkingspunt"@nl .
-_:genid120 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een emissie procedure type als dct:type moet stoffen uitstoten of lozen aan een emissiepunt"@nl .
-_:genid121 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een hoofdactiviteit type als dct:type moet een exploitatie of een GPBV-installatie implementeren"@nl .
+_:genid120 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een verwerkingsprocedure type als dct:type moet een installatie implementeren"@nl .
+_:genid121 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een meetprocedure type als dct:type moet een meetpunt implementeren"@nl .
 _:genid122 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een uitwisselprocedure type als dct:type moet een uitwisselpunt implementeren"@nl .
-_:genid123 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een meetprocedure type als dct:type moet een meetpunt implementeren"@nl .
+_:genid123 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een hoofdactiviteit type als dct:type moet een exploitatie of een GPBV-installatie implementeren"@nl .
+_:genid124 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een nevenactiviteit type als dct:type moet een GPBV-installatie implementeren"@nl .
+_:genid125 <http://www.w3.org/2000/01/rdf-schema#comment> "Proces kan een plan op zichzelf zijn (multi step)"@nl .
 # 
 # 
 # #################################################################
@@ -1225,24 +1232,24 @@ _:genid123 <http://www.w3.org/2000/01/rdf-schema#comment> "Een proces met een me
 # 
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#bronObservatie> <http://www.w3.org/2000/01/rdf-schema#comment> "De afzonderlijke meetgebeurtenis waarvan dit resultaat afkomstig is; onderscheidt ook herhaalde metingen."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#bronObservatie> <http://www.w3.org/2000/01/rdf-schema#label> "Bronobservatie"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#bronObservatie> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid124 .
-_:genid124 <http://www.w3.org/ns/shacl#inversePath> <http://www.w3.org/ns/sosa/hasResult> .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#bronObservatie> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid126 .
+_:genid126 <http://www.w3.org/ns/shacl#inversePath> <http://www.w3.org/ns/sosa/hasResult> .
 # 
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#meetmoment> <http://www.w3.org/2000/01/rdf-schema#comment> "Het opgegeven resultaattijdstip van de bronobservatie of haar homogene verzameling; ontbrekende tijdstippen worden niet ingevuld."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#meetmoment> <http://www.w3.org/2000/01/rdf-schema#label> "Meetmoment"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#meetmoment> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid125 .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#meetmoment> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid127 .
 # 
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#meetperiode> <http://www.w3.org/2000/01/rdf-schema#label> "Meetperiode"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#meetperiode> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid126 .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#meetperiode> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid128 .
 # 
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#notatietype> <http://www.w3.org/2000/01/rdf-schema#comment> "Het datatype-IRI van een skos:notation typed literal, opgeslagen als URI-string zodat het datatype en de notatie-waarde afzonderlijk bewaard worden."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#notatietype> <http://www.w3.org/2000/01/rdf-schema#label> "Notatietype"@nl .
 # 
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#referentieObject> <http://www.w3.org/2000/01/rdf-schema#comment> "Het werkelijke kenmerk van belang van de bronobservatie, niet noodzakelijk het geselecteerde fysieke systeem."@nl .
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#referentieObject> <http://www.w3.org/2000/01/rdf-schema#label> "Referentieobject"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#referentieObject> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid127 .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#referentieObject> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid129 .
 # 
 <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#verslagjaar> <http://www.w3.org/2000/01/rdf-schema#label> "Verslagjaar"@nl .
-<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#verslagjaar> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid128 .
+<https://data.riepr.omgeving.vlaanderen.be/ns/riepr#verslagjaar> <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#contextPad> _:genid130 .
 # 
 # Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

@@ -921,6 +921,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#meerdere-activiteiten-op-een-gpbv-installatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meerdere activiteiten op één GPBV-installatie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#installatie-eigenschappen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1779,18 +1790,6 @@
 <td>Status (<code>in_dienst</code>, <code>ontmanteld</code>, …)</td>
 </tr>
 <tr>
-<td><code>riepr:inGebruikVanaf</code></td>
-<td>date</td>
-<td>1..1</td>
-<td>Datum waarop het systeem operationeel werd</td>
-</tr>
-<tr>
-<td><code>riepr:inGebruikTot</code></td>
-<td>date</td>
-<td>0..1</td>
-<td>Datum waarop het systeem buiten gebruik werd gesteld</td>
-</tr>
-<tr>
 <td><code>ssn:hasProperty</code></td>
 <td>Systeemeigenschap</td>
 <td>0..n</td>
@@ -1823,6 +1822,11 @@
 </tbody>
 </table>
 <p>Alle systemen zijn subklassen van <code>ssn:System</code> en <code>ogc:SpatialObject</code>.</p>
+<p><code>riepr:inGebruikVanaf</code> en <code>riepr:inGebruikTot</code> staan <strong>niet op het systeem</strong>, maar op
+het <code>riepr:Proces</code> dat via <code>ssn:implementedBy</code> naar het systeem verwijst. Beide zijn
+optioneel (<code>xsd:date</code>, elk <code>0..1</code>). Ze beschrijven het gebruik voor die activiteit,
+niet de geldigheid van een systeemversie (<code>dct:issued</code>/<code>dct:valid</code>). Onbekende datums
+blijven weg; er is geen mockdatum nodig.</p>
 <div class="admonition note">
 <p class="admonition-title">Twee nuances</p>
 <ul>
@@ -1847,8 +1851,7 @@
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"waterzuiveringsinstallatie"</span><span class="o">@</span><span class="ge">nl</span> <span class="p">;</span>
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/waterzuivering&gt;</span> <span class="p">;</span>
     <span class="nn">adms</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst&gt;</span> <span class="p">;</span>
-    <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
-    <span class="nn">riepr</span><span class="p">:</span><span class="nt">inGebruikVanaf</span> <span class="s">"1970-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">.</span>
+    <span class="nn">dct</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2026-01-01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">.</span>
 
 <span class="c"># GPBV-installatie</span>
 <span class="nv">&lt;https://data.mjv.omgeving.vlaanderen.be/id/installatie/BE_VL_000000002_INSTALLATION/2026-01-01/2026-01-01T10:00:00Z&gt;</span>
@@ -1858,6 +1861,17 @@
     <span class="nn">dct</span><span class="p">:</span><span class="nt">type</span> <span class="nv">&lt;https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv&gt;</span> <span class="p">.</span>
 </code></pre></div>
 <p><strong>Opmerking:</strong> GPBV-installaties gebruiken een andere identifier (GPBV-identificator) in plaats van een UUID.</p>
+<h3 id="meerdere-activiteiten-op-een-gpbv-installatie">Meerdere activiteiten op één GPBV-installatie</h3>
+<p>Een GPBV-installatie implementeert een proces van type <code>proceduretype/hoofdactiviteit</code>
+en kan meerdere processen van type <code>proceduretype/nevenactiviteit</code> implementeren.
+Elk van die processen heeft precies één <code>riepr:rubriek</code> en eigen optionele
+<code>riepr:inGebruikVanaf</code>/<code>riepr:inGebruikTot</code>. Een nevenactiviteit kan dus stoppen
+terwijl de hoofdactiviteit en het systeem zelf blijven bestaan.</p>
+<p>Het OWL-axioma beperkt per systeem alleen het aantal <strong>hoofdactiviteitprocessen</strong> tot
+maximaal één, niet het totale aantal processen. Dat staat los van het hoofdproces
+van de exploitatie: dat verwijst met <code>ssn:implementedBy</code> naar de exploitatie, niet
+naar de GPBV-installatie. Zie het <a href="../datavoorbeelden/agc-glass/">AGC Glass-voorbeeld</a>
+en de <a href="../procesketen/#2-de-hiërarchie-is-niet-plat">proceshiërarchie</a>.</p>
 <h3 id="installatie-eigenschappen">Installatie-eigenschappen</h3>
 <p>Installaties kunnen verschillende eigenschappen hebben, zoals:</p>
 <div class="highlight"><pre><span></span><code><span class="c"># Verwijderingsrendement (met parameter als concept)</span>
@@ -2225,8 +2239,8 @@ SPARQL-query die per emissiepunt de bijhorende bronnen oplevert.</p>
       
         <div class="md-footer-model">
           Datamodel <strong>v1.0.1</strong>
-          &middot; documentatie bijgewerkt op 2026-11-24
-          &middot; ontologie 2026-08-26
+          &middot; documentatie bijgewerkt op 2026-12-07
+          &middot; ontologie 2026-12-07
         </div>
       
       

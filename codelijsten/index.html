@@ -1677,13 +1677,18 @@ riepr-procedure-type:transport,skos:Concept,conceptscheme:procedure_type,concept
 <li><code>onttrekking</code> – proces geïmplementeerd door een onttrekkingspunt</li>
 <li><code>uitwissel</code> – proces geïmplementeerd door een uitwisselpunt</li>
 <li><code>meting</code> – proces geïmplementeerd door een meetpunt</li>
+<li><code>hoofdactiviteit</code> – hoofdproces van een exploitatie of hoofdactiviteit van een GPBV-installatie</li>
+<li><code>nevenactiviteit</code> – afzonderlijke nevenactiviteit van een GPBV-installatie; per installatie zijn meerdere van deze processen mogelijk</li>
 </ul>
+<p>Per systeem is maximaal één hoofdactiviteitproces toegestaan. Elke hoofd- of
+nevenactiviteit van een GPBV-installatie draagt precies één rubriek en eigen
+optionele gebruiksdatums op het proces, niet op de installatie.</p>
 <p>Transportprocessen worden gebruikt om de keten tussen bron en sink expliciet te maken. In het datamodel is een proces tegelijk een <code>pplan:Plan</code>, <code>pplan:Step</code> en <code>sosa:Procedure</code>. De typering komt uit de codelijst <code>procedure_type</code> via <code>dct:type</code>.</p>
 <p>In het datamodel geldt:</p>
 <ul>
 <li>Elk proces is een stap in een hoger plan: <code>pplan:isStepOfPlan</code></li>
 <li>De volgorde van stappen wordt vastgelegd met <code>pplan:isPrecededBy</code>: <em>stap X wordt voorafgegaan door stap Y</em></li>
-<li>Een proces kan een systeem implementeren: <code>ssn:implementedBy</code> / <code>ssn:implements</code></li>
+<li>Een systeem kan een of meer processen implementeren: het proces verwijst naar het systeem via <code>ssn:implementedBy</code>, het systeem naar het proces via <code>ssn:implements</code></li>
 </ul>
 <p>Voor transport geldt het volgende. <code>pplan:isPrecededBy</code> wijst <strong>tegen de stroomrichting in</strong>: <code>X isPrecededBy Y</code> betekent dat Y vóór X komt (zie ook <a href="../migratie/#62-hoe-u-pplanisprecededby-leest">Migratie §6.2</a>).</p>
 <p>Stroomrichting:</p>
@@ -1901,8 +1906,8 @@ npm<span class="w"> </span>run<span class="w"> </span>deploy
       
         <div class="md-footer-model">
           Datamodel <strong>v1.0.1</strong>
-          &middot; documentatie bijgewerkt op 2026-11-24
-          &middot; ontologie 2026-08-26
+          &middot; documentatie bijgewerkt op 2026-12-07
+          &middot; ontologie 2026-12-07
         </div>
       
       
