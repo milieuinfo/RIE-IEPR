@@ -1,6 +1,6 @@
 # Datavoorbeeld: AGC Glass Europe (referentie)
 
-Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de gewenste structuur, URI-conventies en commentaarstijl.
+Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de gewenste structuur, URI-conventies en commentaarstijl. De GPBV-installatie implementeert een hoofdactiviteit en een nevenactiviteit, elk met precies één rubriek en eigen optionele gebruiksdatums op het proces, niet op het systeem.
 
 !!! note
     Dit is een **datavoorbeeld**: de data is fictief en dient uitsluitend om het datamodel te illustreren.
@@ -8,9 +8,10 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
 | | |
 |---|---|
 | Bestand | `documentatie/datamodel/datavoorbeelden/agc-glass_MJV_01-07-2026.ttl` |
-| Bron | handgeschreven (MJV, 01-07-2026) |
-| Laatst gewijzigd | 2026-09-14 14:06 UTC |
-| Grootte | 222 KB |
+| Bron | handgeschreven (MJV, oorspronkelijk 01-07-2026) |
+| Versie | 07/12/2026 |
+| Laatst gewijzigd | 2026-12-07 |
+| Grootte | 218 KB |
 
 ## TTL
 
@@ -18,10 +19,21 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
 #################################
 ##   AGC Glass Europe
 ##   Datavoorbeeld - DIT IS GEEN ECHTE DATA
-##   Versie: 01/07/2026
+##   Versie: 07/12/2026
 #################################
 ##
 ##   CHANGELOG
+##
+##   2026-12-07
+##     - Gebruiksdatums staan optioneel op het proces, niet op het systeem.
+##       Onbekende, gekopieerde en verplichte mockdatums zijn weggelaten.
+##     - De GPBV-installatie implementeert een hoofdactiviteit en een nevenactiviteit,
+##       elk met precies één rubriek en een eigen fictieve gebruiksperiode.
+##       Dit vervangt de vroegere verwerking met twee rubrieken.
+##     - OWL-axioma: maximaal één hoofdactiviteitproces per systeem, zonder
+##       beperking op het aantal nevenactiviteiten.
+##     - Elke hoofd- en nevenactiviteit van een GPBV-installatie heeft precies
+##       één rubriek. inGebruikVanaf en inGebruikTot zijn elk optioneel (0..1).
 ##
 ##   2026-09-14
 ##     - Elke filter heeft nu een eigen proces (riepr:Proces met ssn:implementedBy
@@ -242,7 +254,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1970-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 699 (technieken starten in 1970)
     # Elke installatie, emissiepunt, ... (systeem) is verbonden met de locatie. Onrechtstreeks lijkt dit overbodig mits je ook de exploitatie -> exploitatielocatie verbinding hebt,
     # maar op deze manier kunnen we een vestiging/locatie later makkelijker verkopen/linken aan een nieuwe exploitatie.
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -260,7 +271,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1989-01-01"^^xsd:date ; # afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 700 (1989, 1998)
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -275,7 +285,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2000-01-01"^^xsd:date ; # afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 703 (2000, 2002)
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -291,7 +300,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2002-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 704 (techniek start in 2002)
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -307,7 +315,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2017-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 4876 (techniek start in 2017)
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -325,7 +332,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145b-75f5-83d9-fe9b0b7e9540
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "DOMG" ;
@@ -400,7 +406,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145c-7c92-9099-59b4286bc121
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     rdfs:label "LP01 Industrieel glasfabriek"@nl .
 
@@ -411,7 +416,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145d-7a81-bc94-32c5eae624ad
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     rdfs:label "LP02 Industrieel Kempenglas"@nl .
 
@@ -422,7 +426,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld onttrekkingspunt 019e9271-145e-7f05-8a58-f670d6672c99
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     rdfs:label "LP07 Industrieel Coater"@nl .
 
@@ -434,7 +437,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2020-03-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -454,7 +456,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -474,7 +475,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen DatumIngebruikname in brondata
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -494,7 +494,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2003-01-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -514,7 +513,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -534,7 +532,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -554,7 +551,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -574,7 +570,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -594,7 +589,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2022-07-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -617,7 +611,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     rdfs:label "Opgenomen oppervlaktewater"@nl .
 
@@ -630,7 +623,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -677,7 +669,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -724,7 +715,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -771,7 +761,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -818,7 +807,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -865,7 +853,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan de put meetpunt/019e9271-1469-7d16-975e-2b00841913e6 waaronder de filter hangt
     adms:status <https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst> ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil> ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -881,7 +868,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan de put meetpunt/019e9271-1469-7d16-975e-2b00841913e6 waaronder de filter hangt
     adms:status <https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst> ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil> ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -897,7 +883,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan de put meetpunt/019e9271-1469-7d16-975e-2b00841913e6 waaronder de filter hangt
     adms:status <https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst> ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil> ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -914,7 +899,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1463-719b-948f-22a102653d02 waaronder de filter hangt
     adms:status <https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst> ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp> ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -930,7 +914,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1464-79bc-843b-87ccd701edea waaronder de filter hangt
     adms:status <https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst> ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp> ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -946,7 +929,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1465-72f2-8291-c289676c3ded waaronder de filter hangt
     adms:status <https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst> ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp> ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -962,7 +944,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1466-7240-ac66-b7831d1b3623 waaronder de filter hangt
     adms:status <https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst> ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp> ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -978,7 +959,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan de put uitwisselpunt/019e9271-1467-70da-9ee3-84dd0066573f waaronder de filter hangt
     adms:status <https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst> ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp> ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1009,7 +989,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145b-75f5-83d9-fe9b0b7e9540
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
         skos:notation "2400006"^^vmm:lozingspuntCode
@@ -1026,7 +1005,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145c-7c92-9099-59b4286bc121
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1041,7 +1019,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145d-7a81-bc94-32c5eae624ad
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1056,7 +1033,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld onttrekkingspunt 019e9271-145e-7f05-8a58-f670d6672c99
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1073,7 +1049,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1121,7 +1096,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1463-719b-948f-22a102653d02
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1137,7 +1111,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1464-79bc-843b-87ccd701edea
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1152,7 +1125,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1465-72f2-8291-c289676c3ded
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1167,7 +1139,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1466-7240-ac66-b7831d1b3623
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1182,7 +1153,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1467-70da-9ee3-84dd0066573f
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1198,7 +1168,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1215,7 +1184,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen DatumIngebruikname in brondata
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
         skos:notation "13239"^^vmm:activiteitId
@@ -1231,7 +1199,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen DatumIngebruikname in brondata
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
         skos:notation "2003-01-01"^^vmm:activiteitId
@@ -1248,7 +1215,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2001-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen DatumIngebruikname in brondata
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
         skos:notation "13240"^^vmm:activiteitId
@@ -1265,7 +1231,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2001-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1281,7 +1246,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2019-05-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1297,7 +1261,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2020-03-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2020-03-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1314,7 +1277,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2019-12-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1331,7 +1293,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2019-12-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1348,7 +1309,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2022-07-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2022-07-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1366,7 +1326,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1382,7 +1341,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2013-04-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1398,7 +1356,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1999-01-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1413,7 +1370,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2003-01-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1428,7 +1384,6 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     sosa:isHostedBy <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier [ a adms:Identifier ;
         adms:schemaAgency "VMM" ;
@@ -1448,15 +1403,17 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
 # Rubrieken hangen op de processen omdat deze afhangen van de installatie voor bepaalde doeleinde (activiteit)
 # m.a.w. eenzelfde installatie kan onder verschillende rubrieken vallen afhankelijk van de activiteit die ermee wordt uitgevoerd.
 
-# Proces voor de GPBV installatie
+# Hoofdactiviteit van de GPBV-installatie; deelprocessen blijven hieronder hangen.
 <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> a riepr:Proces ;
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc> ;
-    rdfs:label "Proces GPBV installatie AGC Glass Mol"@nl ;
+    rdfs:label "Hoofdactiviteit GPBV installatie AGC Glass Mol"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
+    dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/BE_VL_000000002_INSTALLATION/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-1455-78f7-94b6-becb88019f89/2026-01-01/2026-01-01T10:00:00Z> ;
+    # Fictieve gebruiksperiode ter illustratie, niet afgeleid uit brondata.
+    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     riepr:rubriek [
         a riepr:Rubriek ;
         skos:notation "20.3.4.1°b)" ;
@@ -1465,7 +1422,21 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
         dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/rubriektype/vlarem> ;
         # De primaire bron is VITO
         prov:hadPrimarySource <https://URI_TE_BEPALEN_VITO>
-    ], [
+    ] .
+
+# Nevenactiviteit op dezelfde GPBV-installatie, met een eigen rubriek en gebruiksperiode.
+<https://data.mjv.omgeving.vlaanderen.be/id/proces/019f04c0-7a00-7000-8000-000000000001/2026-01-01/2026-01-01T10:00:00Z> a riepr:Proces ;
+    dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019f04c0-7a00-7000-8000-000000000001> ;
+    rdfs:label "Nevenactiviteit stoken GPBV installatie AGC Glass Mol"@nl ;
+    dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/nevenactiviteit> ;
+    ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/BE_VL_000000002_INSTALLATION/2026-01-01/2026-01-01T10:00:00Z> ;
+    pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-1455-78f7-94b6-becb88019f89/2026-01-01/2026-01-01T10:00:00Z> ;
+    # Fictieve gebruiksperiode ter illustratie, onafhankelijk van de hoofdactiviteit.
+    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
+    riepr:inGebruikTot "2025-12-31"^^xsd:date ;
+    riepr:rubriek [
         a riepr:Rubriek ;
         skos:notation "43.3.2°" ;
         skos:definition "Het stoken in installaties inclusief stationaire motoren en gasturbines, met een totaal nominaal thermisch ingangsvermogen van 75,465 MW, omvattend stookinstallaties van 26.515 kW, een glasoven van 48.000 kW en inwendige motoren van 2x 375 kW en 1x 200 kW."@nl ;
@@ -1481,6 +1452,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces waterzuiveringsinstallatie"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1970-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 699 (technieken starten in 1970)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1456-7a2f-ac4e-8904bab88f37/2026-01-01/2026-01-01T10:00:00Z> ;
     # Standaard verbonden met het hoofdproces, maar in praktijk hierarchisch onder te brengen onder het proces van de GPBV installatie
@@ -1495,6 +1467,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces demi-installatie glasfabriek"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1989-01-01"^^xsd:date ; # afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 700 (1989, 1998)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1457-7564-86c0-e28e802b8fa2/2026-01-01/2026-01-01T10:00:00Z> ;
     # Standaard verbonden met het hoofdproces, maar in praktijk hierarchisch onder te brengen onder het proces van de GPBV installatie
@@ -1506,6 +1479,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces demi-installatie coater"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2000-01-01"^^xsd:date ; # afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 703 (2000, 2002)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1458-7b1f-bc81-76e221cdb630/2026-01-01/2026-01-01T10:00:00Z> ;
     # Standaard verbonden met het hoofdproces, maar in praktijk hierarchisch onder te brengen onder het proces van de GPBV installatie
@@ -1517,6 +1491,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces centrifuge"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2017-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 4876 (techniek start in 2017)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-145a-7a7e-b483-954bb6b31bb9/2026-01-01/2026-01-01T10:00:00Z> ;
     # Standaard verbonden met het hoofdproces, maar in praktijk hierarchisch onder te brengen onder het proces van de GPBV installatie
@@ -1530,6 +1505,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces ultrafiltratie"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2002-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 704 (techniek start in 2002)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1459-714c-a5bc-ed1889914c81/2026-01-01/2026-01-01T10:00:00Z> ;
     # Standaard verbonden met het hoofdproces, maar in praktijk hierarchisch onder te brengen onder het proces van de GPBV installatie
@@ -1580,6 +1556,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces emissiepunt SCHOUW GLASOVEN"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2020-03-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-b8c6-7096-886c-103c3e21466c/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> .
@@ -1589,6 +1566,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces emissiepunt ETSLIJN 1etsafdeling"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-ba55-72ab-979c-843563bcb58e/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1609,6 +1587,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces emissiepunt SCHOUW NAVERBRANDER"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2003-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-bd81-7695-9a2b-2ded5be22aa0/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1619,6 +1598,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces emissiepunt VACUUMPOMPEN"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-bf2c-7592-bd64-f5bb8ce8376e/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1629,6 +1609,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces emissiepunt ETSLIJN 2 etsafdeling"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c0d0-7099-9a43-76e69454dc63/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1639,6 +1620,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces emissiepunt Steam reformer links"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c262-75cb-8019-85ebb5792237/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1649,6 +1631,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces emissiepunt Steam reformer rechts"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c3fe-77db-b321-7d13bfb958de/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1659,6 +1642,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces emissiepunt Steam reformer Hygen 3"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2022-07-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c589-72bc-a42c-b7140527c79f/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1670,6 +1654,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces ETSLIJN 1 etsafdeling"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac20-56eb-770d-bbb4-a099f0a90061/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> .
@@ -1707,6 +1692,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces VACUUMPOMPEN"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-13eb-716d-a64e-daccacb9eaee/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1717,6 +1703,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces ETSLIJN 2 etsafdeling"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1581-763d-b48b-262afdcf970b/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> .
@@ -1726,6 +1713,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces GLASOVEN"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2020-03-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1702-73bb-81a3-61f3c446dfae/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> .
@@ -1735,6 +1723,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces Steam reformer links"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-189b-735e-b875-c17c55aa0f04/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1745,6 +1734,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces Steam reformer rechts"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1a2d-714b-9951-c87409bbc77e/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1755,6 +1745,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces Steam reformer Hygen 3"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2022-07-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1bc8-70ed-a287-c035b8c37909/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1766,6 +1757,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces ELECTROFILTER"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb679-42b9-77df-bdc8-47ea9b612a9d/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1776,6 +1768,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces SCR"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2013-04-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-adf1-735c-8bdb-bdf806a3ab25/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1786,6 +1779,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces Wastoren etslijn 1"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1999-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-af83-728f-99cc-fd2689c6f6a6/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1796,6 +1790,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces NAVERBRANDER"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2003-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-b109-76bd-824f-5373fd2495e3/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1806,6 +1801,7 @@ Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de ge
     rdfs:label "Proces Wastoren etslijn 2"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-b296-7358-966d-7a491c9fb7db/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> ;

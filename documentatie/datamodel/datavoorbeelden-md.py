@@ -27,9 +27,12 @@ PAGINAS = [
         "titel": "AGC Glass Europe (referentie)",
         "inleiding": (
             "Handgeschreven referentie-voorbeeld van de MJV, gebruikt als voorbeeld van de "
-            "gewenste structuur, URI-conventies en commentaarstijl."
+            "gewenste structuur, URI-conventies en commentaarstijl. De GPBV-installatie "
+            "implementeert een hoofdactiviteit en een nevenactiviteit, elk met precies één "
+            "rubriek en eigen optionele gebruiksdatums op het proces, niet op het systeem."
         ),
-        "bron": "handgeschreven (MJV, 01-07-2026)",
+        "bron": "handgeschreven (MJV, oorspronkelijk 01-07-2026)",
+        "versie": "07/12/2026",
         "generator": None,
         "placeholder": None,
     },
@@ -52,6 +55,7 @@ def schrijf_pagina(spec: dict) -> bool:
         "|---|---|",
         f"| Bestand | `{documentatie_rel(ttl_path)}` |",
         f"| Bron | {spec['bron']} |",
+        f"| Versie | {spec['versie']} |",
     ]
     if spec["generator"]:
         metadatum.append(f"| Generator | {spec['generator']} |")

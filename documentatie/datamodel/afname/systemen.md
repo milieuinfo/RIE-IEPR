@@ -18,8 +18,6 @@ Installaties, emissiepunten, onttrekkingspunten, meetpunten en filters zijn alle
 | `dct:created` | dateTime | 1..1 | Aanmaakdatum |
 | `dct:modified` | dateTime | 1..1 | Laatste wijziging |
 | `adms:status` | skos:Concept | 1..1 | Status (`in_dienst`, `ontmanteld`, …) |
-| `riepr:inGebruikVanaf` | date | 1..1 | Datum waarop het systeem operationeel werd |
-| `riepr:inGebruikTot` | date | 0..1 | Datum waarop het systeem buiten gebruik werd gesteld |
 | `ssn:hasProperty` | Systeemeigenschap | 0..n | Eigenschappen van het systeem |
 | `ogc:hasGeometry` | ogc:Geometry | 0..1 | Geometrie, waar de bron coördinaten levert |
 | `riepr:aangifte` | riepr:Aangifte | 0..1 | De aangifte waaraan dit systeem gerelateerd is |
@@ -27,6 +25,12 @@ Installaties, emissiepunten, onttrekkingspunten, meetpunten en filters zijn alle
 | `sosa:isHostedBy` | Exploitatielocatie | — | Locatie waar het systeem gehost wordt (zie §9) |
 
 Alle systemen zijn subklassen van `ssn:System` en `ogc:SpatialObject`.
+
+`riepr:inGebruikVanaf` en `riepr:inGebruikTot` staan **niet op het systeem**, maar op
+het `riepr:Proces` dat via `ssn:implementedBy` naar het systeem verwijst. Beide zijn
+optioneel (`xsd:date`, elk `0..1`). Ze beschrijven het gebruik voor die activiteit,
+niet de geldigheid van een systeemversie (`dct:issued`/`dct:valid`). Onbekende datums
+blijven weg; er is geen mockdatum nodig.
 
 !!! note "Twee nuances"
     - `riepr:Filter` kent in de ontologie **geen** `ssn:hasProperty`-restrictie, terwijl de bron wél filtereigenschappen levert en de codelijst `filter_eigenschappen` die concepten inmiddels bevat. Het datavoorbeeld hangt de eigenschappen dus wél op de filter; het axioma in `riepr.ttl` moet nog bijgewerkt worden.
@@ -52,8 +56,7 @@ Een **installatie** is een stuk infrastructuur met een specifieke functie. Het t
     rdfs:label "waterzuiveringsinstallatie"@nl ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/waterzuivering> ;
     adms:status <https://data.omgeving.vlaanderen.be/id/concept/riepr/status/in_dienst> ;
-    dct:issued "2026-01-01"^^xsd:date ;
-    riepr:inGebruikVanaf "1970-01-01"^^xsd:date .
+    dct:issued "2026-01-01"^^xsd:date .
 
 # GPBV-installatie
 <https://data.mjv.omgeving.vlaanderen.be/id/installatie/BE_VL_000000002_INSTALLATION/2026-01-01/2026-01-01T10:00:00Z>
@@ -64,6 +67,20 @@ Een **installatie** is een stuk infrastructuur met een specifieke functie. Het t
 ```
 
 **Opmerking:** GPBV-installaties gebruiken een andere identifier (GPBV-identificator) in plaats van een UUID.
+
+### Meerdere activiteiten op één GPBV-installatie
+
+Een GPBV-installatie implementeert een proces van type `proceduretype/hoofdactiviteit`
+en kan meerdere processen van type `proceduretype/nevenactiviteit` implementeren.
+Elk van die processen heeft precies één `riepr:rubriek` en eigen optionele
+`riepr:inGebruikVanaf`/`riepr:inGebruikTot`. Een nevenactiviteit kan dus stoppen
+terwijl de hoofdactiviteit en het systeem zelf blijven bestaan.
+
+Het OWL-axioma beperkt per systeem alleen het aantal **hoofdactiviteitprocessen** tot
+maximaal één, niet het totale aantal processen. Dat staat los van het hoofdproces
+van de exploitatie: dat verwijst met `ssn:implementedBy` naar de exploitatie, niet
+naar de GPBV-installatie. Zie het [AGC Glass-voorbeeld](./datavoorbeelden/agc-glass.md)
+en de [proceshiërarchie](./procesketen.md#2-de-hiërarchie-is-niet-plat).
 
 ### Installatie-eigenschappen
 

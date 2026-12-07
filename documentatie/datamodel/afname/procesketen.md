@@ -40,7 +40,10 @@ Een proces kan zelf weer processen aggregeren. De typische opbouw is drie niveau
 ```mermaid
 graph TD
     E["Exploitatie"] -->|implements| HP["Hoofdproces<br/>Vormen en bewerken van vlakglas"]
-    GPBV["Proces GPBV-installatie<br/>type=verwerking"] -->|isStepOfPlan| HP
+    GPBV["Hoofdactiviteit GPBV-installatie<br/>type=hoofdactiviteit"] -->|isStepOfPlan| HP
+    NV["Nevenactiviteit GPBV-installatie<br/>type=nevenactiviteit"] -->|isStepOfPlan| HP
+    GPBV -->|implementedBy| I["GPBV-installatie"]
+    NV -->|implementedBy| I
     ONT["Proces onttrekkingspunt<br/>type=onttrekking"] -->|isStepOfPlan| HP
     D1["Verwerkingsproces deelinstallatie"] -->|isStepOfPlan| GPBV
     D2["Emissieproces schouw"] -->|isStepOfPlan| GPBV
@@ -55,11 +58,17 @@ graph TD
     style D3 fill:#e6f4f5,stroke:#007A87,color:#000
 ```
 
-In het datavoorbeeld [AGC Glass Europe](./datavoorbeelden/agc-glass.md) hangen er maar
-**twee** processen rechtstreeks onder het hoofdproces; de overige **78** hangen onder het
-proces van de GPBV-installatie. De regel uit [Migratie §6.1](./migratie.md#61-elk-systeem-krijgt-een-proces)
-— `pplan:isStepOfPlan` naar het proces van de GPBV-installatie, of naar het hoofdproces als
-er geen GPBV-installatie is — verklaart die verdeling.
+In het datavoorbeeld [AGC Glass Europe](./datavoorbeelden/agc-glass.md) hebben de
+hoofdactiviteit (rubriek `20.3.4.1°b)`) en nevenactiviteit (`43.3.2°`) elk een eigen
+proces met `ssn:implementedBy` naar **dezelfde GPBV-installatie**. Beide zijn stappen
+van het hoofdproces van de exploitatie. Elk draagt precies één rubriek en eigen
+optionele gebruiksdatums; in het fictieve voorbeeld stopt de nevenactiviteit eerder.
+Extra nevenactiviteiten volgen hetzelfde patroon.
+
+De deelprocessen blijven onder de hoofdactiviteit van de GPBV-installatie hangen,
+behalve filters die onder hun putproces horen. `pplan:isStepOfPlan` beschrijft de
+hiërarchie, niet welk systeem het proces implementeert. Maximaal één hoofdactiviteit
+per systeem betekent dus **niet** maximaal één proces per systeem.
 
 !!! tip "Gevolg voor query's"
     Wie alle processen van een exploitatie wil ophalen, mag **niet** één stap omhoog kijken.
@@ -87,8 +96,9 @@ transportproces (§5); de plangrens wordt daardoor overgestoken door het transpo
 # Niveau 2 — het proces van de GPBV-installatie
 <.../proces/019e9271-146f-7bcc-a28a-c12c48a610fc/...>
     a riepr:Proces ;
-    rdfs:label "Proces GPBV installatie AGC Glass Mol"@nl ;
-    dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
+    rdfs:label "Hoofdactiviteit GPBV installatie AGC Glass Mol"@nl ;
+    dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit> ;
+    ssn:implementedBy <.../installatie/BE_VL_000000002_INSTALLATION/...> ;
     pplan:isStepOfPlan <.../proces/019e9271-1455-78f7-94b6-becb88019f89/...> .
 
 # Niveau 2 — het onttrekkingsproces, óók rechtstreeks onder het hoofdproces
@@ -151,7 +161,7 @@ informatie verliezen dat ze tot de GPBV-installatie behoort.
 
 ## 4. Waarom dit geen uitzondering is
 
-Een GPBV-installatie voert een activiteit uit die uit meerdere deelprocessen bestaat
+Een GPBV-installatie voert hoofd- en nevenactiviteiten uit die elk uit meerdere deelprocessen kunnen bestaan
 (verwerking in een stookinstallatie, afgassing, overbrenging, …). Een verbinding loopt
 regelmatig van zo'n deelproces naar een ander deel van de fabriek dat **niet** binnen
 dezelfde activiteit valt.
@@ -223,8 +233,9 @@ vóór een lozingspunt in dezelfde leiding ligt — wordt de volgorde rechtstree
 !!! note "Transportprocessen in het referentievoorbeeld"
     In `agc-glass_MJV_01-07-2026.ttl` staat tussen elk paar opeenvolgende processen een
     transportproces, zodat het bestand de keten `verwerking → transport → verwerking/emissie`
-    toont. De proceduretypes die erin voorkomen zijn `transport` (31×), `verwerking` (21×),
-    `emissie` (12×), `meting` (10×), `onttrekking` (6×) en `hoofdactiviteit` (1×).
+    toont. Daarnaast heeft de GPBV-installatie afzonderlijke processen voor de
+    hoofdactiviteit en nevenactiviteiten, naast de verwerkings-, emissie-, meet-
+    en onttrekkingsprocessen van de deelsystemen.
 
 ## 6. Query's die met de diepte omgaan
 

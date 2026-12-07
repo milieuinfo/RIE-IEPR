@@ -8,5 +8,5 @@ uitsluitend om het datamodel te verhelderen.
 
 | Voorbeeld | Toont | Bron |
 |---|---|---|
-| [AGC Glass Europe (referentie)](agc-glass.md) | de volledige structuur, URI-conventies en commentaarstijl | handgeschreven door de MJV |
+| [AGC Glass Europe (referentie)](agc-glass.md) | de volledige structuur, met hoofd- en nevenactiviteiten op één GPBV-installatie, elk met één rubriek en eigen optionele gebruiksdatums | handgeschreven door de MJV |
 | [Crematorium](crematorium.md) | hoe **meerdere bronnen op één emissiepunt** uitkomen | `src/main/input/activiteit/05-ai-crematorium.ttl` en `documentatie/applicatie/DATASTRUCTUUR.md` (*Use case 1: Crematorium*) |

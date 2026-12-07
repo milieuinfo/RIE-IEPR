@@ -204,11 +204,11 @@ Elk bronobject wordt afgebeeld op een klasse uit het RIE-IEPR-datamodel (zie [Sy
 
 4. **Locatie.** Elk systeem (installatie, emissiepunt, onttrekkingspunt, uitwisselpunt, meetpunt) wordt verbonden met de exploitatielocatie via `sosa:isHostedBy`. Dat is redundant met de omweg exploitatie → exploitatielocatie, maar maakt het later mogelijk een vestiging aan een andere exploitatie te koppelen zonder het systeem te wijzigen.
 
-5. **Ingebruiknamedatum.** `riepr:inGebruikVanaf` wordt afgeleid uit de brondata:
+5. **Gebruiksdatums op het proces.** `riepr:inGebruikVanaf` en `riepr:inGebruikTot` zijn optioneel (elk `0..1`) en staan op het proces dat met `ssn:implementedBy` naar het systeem verwijst, nooit op het systeem zelf. Een betrouwbare startdatum wordt afgeleid uit de brondata:
    * lucht: `DatumIngebruikname` van de activiteit of het zuiveringsapparaat;
    * water: `JaarIngebruikname` per techniek — bij meerdere technieken het **minimum**, omgezet naar 1 januari van dat jaar;
-   * afgeleide meetpunten: gelijkgezet aan het systeem waaraan ze hangen.
-   Ontbreekt een ondubbelzinnige datum, dan wordt een mockdatum gebruikt en met een commentaar gemarkeerd.
+   * afgeleide meetprocessen: alleen overgenomen als de bron die gebruiksperiode ondersteunt.
+   Ontbreekt een ondubbelzinnige datum, dan blijft de property weg; geen mockdatum en geen automatische overname van een ander systeem of proces. Hoofd- en nevenactiviteiten van een GPBV-installatie hebben elk hun eigen gebruiksperiode.
 
 6. **Geometrie.** Coördinaten uit de bron (`XCoordinaat`/`YCoordinaat` bij emissiepunten, `LambertcoordinaatX`/`Y` bij grondwaterputten) worden `ogc:hasGeometry` met een `ogc:Point` in WKT en CRS `EPSG:31370`. Lozingspunten en filters hebben geen coördinaten in de bron en krijgen dus geen geometrie.
 
@@ -288,7 +288,7 @@ Er zijn drie herkomsten van meetpunten, met elk een eigen type:
 | `Debietmeter` (via de pompfilter naar de pompput) | `meetpunt_type:debietmeter` | `"Meetinrichting " + putnaam` — de bron heeft geen naamveld |
 | afgeleid bij een lozingspunt of opnamepunt | `meetpunt_type:controleinrichting` | `"Controleinrichting " + naam van het punt` |
 
-De **controleinrichting** bestaat niet in de bron: ze wordt tijdens de migratie aangemaakt omdat het datamodel de meting als een apart systeem met een eigen proces modelleert. Ze erft `riepr:inGebruikVanaf` en de VMM-identificator van het punt waaraan ze hangt. De codelijst omschrijft een controleinrichting als *"een meetpunt voorafgaand een lozingspunt of na een opnamepunt"* — die twee richtingen zijn niet inwisselbaar, zie §6.
+De **controleinrichting** bestaat niet in de bron: ze wordt tijdens de migratie aangemaakt omdat het datamodel de meting als een apart systeem met een eigen proces modelleert. Ze erft de VMM-identificator van het punt waaraan ze hangt. Een eventuele gebruiksdatum hoort op haar meetproces en wordt alleen ingevuld als ze bekend is (§4). De codelijst omschrijft een controleinrichting als *"een meetpunt voorafgaand een lozingspunt of na een opnamepunt"* — die twee richtingen zijn niet inwisselbaar, zie §6.
 
 Een **peilput** krijgt daarnaast diepte- en referentiepunteigenschappen (`meetpunt_eigenschappen:diepte`, `referentiepunt`, `referentiepunt_naam`, `referentiepunt_diepte`).
 
@@ -323,13 +323,14 @@ Alle numerieke en gecodeerde eigenschappen uit de brondata (hoogte, diameter, di
 | Systeem | `procedure_type` |
 |---|---|
 | installatie | `verwerking` |
+| GPBV-installatie | één `hoofdactiviteit` en eventueel meerdere `nevenactiviteit`-processen, elk met precies één rubriek |
 | emissiepunt (incl. lozingspunt) | `emissie` |
 | onttrekkingspunt (opnamepunt, pompput) | `onttrekking` |
 | uitwisselpunt | `uitwissel` |
 | meetpunt (controleinrichting, debietmeter, peilput) | `meting` |
 | filter (peilfilter, pompfilter) | proceduretype van de bovenliggende put — zie hieronder |
 
-* Het proces is een stap in het plan van de exploitatie: `pplan:isStepOfPlan` naar het proces van de GPBV-installatie, of — als er geen GPBV-installatie is — naar het hoofdproces van de exploitatie.
+* Het proces is een stap in het plan van de exploitatie: `pplan:isStepOfPlan` naar het passende activiteitproces van de GPBV-installatie, of — als er geen GPBV-installatie is — naar het hoofdproces van de exploitatie. De hoofd- en nevenactiviteiten van de GPBV-installatie zijn zelf stappen van het hoofdproces van de exploitatie; in het AGC-voorbeeld blijven de bestaande deelprocessen onder de GPBV-hoofdactiviteit hangen.
 * **Uitzondering voor subsystemen.** Een filter treedt nooit zelfstandig op: het hangt via `ssn:hasSubSystem` onder een put. Het proces van de filter is daarom een stap in het proces van díe put, niet in het hoofdproces van de exploitatie. Een pompfilter wordt dus een stap in het **onttrekkingsproces** van de pompput, een peilfilter een stap in het **meetproces** van de peilput. De systeemhiërarchie (`ssn:hasSubSystem`) en de proceshiërarchie (`pplan:isStepOfPlan`) lopen zo parallel.
 * `procedure_type` kent (nog) geen filter-specifiek concept. Zolang dat er niet is, neemt het proces van de filter het proceduretype van de bovenliggende put over (`onttrekking` bij een pompput, `meting` bij een peilput). Of filters een eigen proceduretype verdienen, is nog te beslissen.
 * De scheiding tussen systeem en proces zorgt ervoor dat wijzigingen aan verbindingen (bv. een installatie die naar een andere zuiveringsinstallatie gaat) geen wijziging aan het systeem zelf vereisen.
@@ -464,7 +465,7 @@ VMM- en VITO-codes uit de bron worden tijdens de migratie vertaald naar concepte
 | `MeetputType = transfer` | `uitwisselpunt_type` | `uitwisselpunt` |
 | `Type = PEIL`, `Debietmeter`, afgeleide controle | `meetpunt_type` | `peilput`, `debietmeter`, `controleinrichting` |
 | `Peilfilter` / `Pompfilter` | `filter_type` | `peil`, `pomp` (ook: `injectie`, `omkeerbaar`) |
-| proces van een systeem | `procedure_type` | `verwerking`, `emissie`, `onttrekking`, `uitwissel`, `meting`, `transport`, `hoofdactiviteit` |
+| proces van een systeem | `procedure_type` | `verwerking`, `emissie`, `onttrekking`, `uitwissel`, `meting`, `transport`, `hoofdactiviteit`, `nevenactiviteit` |
 | geldende status | `status_type` | `in_dienst` (verder: `tijdelijk_uit_dienst`, `definitief_uit_dienst`, `ontmanteld`, …) |
 | rubriek | `rubriek_type` | `vlarem` |
 | `Lozingsplaats` | `emissiepunt_eigenschappen` | `lozingspunt-lozingsplaats` + selectiemogelijkheden `oppervlaktewater`, `riool`, `grondwater` |
@@ -482,11 +483,11 @@ Het volledige referentievoorbeeld staat in `documentatie/datamodel/datavoorbeeld
 * **Vertrekpunt CBB**: exploitatie, exploitant en exploitatielocatie zijn opgebouwd rond CBB-exploitatie `01787986000160`; het CBB-nummer staat als `adms:identifier` (`^^vmm:cbbNummer`) op de exploitatie.
 * **Type-afleiding installatie**: `XML Water + Apparaat + "Zuivering"` → `installatie_type:waterzuivering`.
 * **Ingebruiknamedatum**: afgeleid uit `JaarIngebruikname` per techniek (bv. minimum van 1989 en 1998 → `1989-01-01`).
-* **Lozingspunten**: `MeetputType = lozend` → `emissiepunt_type:lozingspunt`, met een controleinrichting `"Controleinrichting " + naam` waarvan `inGebruikVanaf` gelijkgezet is aan het lozingspunt.
+* **Lozingspunten**: `MeetputType = lozend` → `emissiepunt_type:lozingspunt`, met een controleinrichting `"Controleinrichting " + naam`. Gebruiksdatums horen op de bijbehorende processen en blijven weg als ze onbekend zijn.
 * **Onttrekkingspunten**: `MeetputType = oppompend` (water) en `Type = GRONDWATERWINNING` (grondwater); per grondwaterput een meetpunt op basis van de putnaam.
 * **Grondwaterputten**: volledige set VMM-identifiers bewaard (`onttrekkingspuntCode`, `putID`, `putKey`, `watnr`, `vergunningID`, …); de peilput (`Type = PEIL`) is een meetpunt.
 * **GPBV-installatie**: identificator uit het GPBV-register (`BE_VL_000000002_INSTALLATION`), met alle overige systemen als `ssn:hasSubSystem`.
-* **Processen**: elk systeem heeft een proces met `pplan:isStepOfPlan` naar het GPBV-proces; filters vormen de uitzondering en hangen onder het proces van hun put (§6.1). Het hoofdproces draagt de rubrieken.
+* **Processen**: de GPBV-installatie heeft een hoofdactiviteit en nevenactiviteiten, elk met één rubriek en eigen optionele gebruiksdatums. Deelprocessen hangen in het voorbeeld onder de GPBV-hoofdactiviteit; filters hangen onder het proces van hun put (§6.1).
 * **Codelijstconform**: elk `dct:type` en elke eigenschapstypering in het voorbeeld verwijst naar een concept dat in [milieuinfo/codelijst-rie-iepr](https://github.com/milieuinfo/codelijst-rie-iepr) bestaat.
 * **Ketenrichting**: het emissieproces van een lozingspunt is `isPrecededBy` het meetproces; bij een onttrekkingspunt is het **meetproces** `isPrecededBy` het onttrekkingsproces. De omkering uit §6.3/§6.4 is in het voorbeeld correct toegepast.
 * **Interpretaties**: aannames die niet uit de brondata volgen, zijn in het voorbeeld gemarkeerd met `[EIGEN INTERPRETATIE]` (bv. de volgorde van installaties in de keten).

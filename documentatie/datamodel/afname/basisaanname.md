@@ -12,7 +12,8 @@ Processen vormen het organisatieprincipe van het hele datamodel. **Alles hangt a
 - Elke exploitatie implementeert precies één hoofdproces (`ssn:implements`)
 - Subprocessen zijn gerelateerd via `pplan:isStepOfPlan`
 - Emissie-, onttrekkings-, verwerkings- en meetprocessen hangen onder het hoofdproces — niet noodzakelijk **rechtstreeks**: waar er een GPBV-installatie is, hangen ze onder het proces van die installatie, dat op zijn beurt een stap van het hoofdproces is
-- Systemen (installaties, emissiepunten, ...) worden geïmplementeerd door processen (`ssn:implementedBy`)
+- Processen worden geïmplementeerd door systemen (installaties, emissiepunten, ...): het proces wijst met `ssn:implementedBy` naar het systeem
+- Een systeem kan meerdere processen implementeren, maar maximaal één met type `hoofdactiviteit`; bij een GPBV-installatie heeft elke hoofd- of nevenactiviteit precies één rubriek en eigen optionele gebruiksdatums
 
 ```turtle
 @prefix ssn:  <http://www.w3.org/ns/ssn/> .
@@ -105,10 +106,19 @@ Het model bevat **OWL-axioma's** die een proces van een bepaald type verplichten
 | Onttrekking | `…/procedure-type/onttrekking` | `riepr:Onttrekkingspunt` |
 | Uitwissel | `…/procedure-type/uitwissel` | `riepr:Uitwisselpunt` |
 | Meting | `…/procedure-type/meting` | `riepr:Meetpunt` |
-| Hoofdactiviteit | `…/procedure-type/hoofdactiviteit` | `riepr:Exploitatie` |
+| Hoofdactiviteit | `…/proceduretype/hoofdactiviteit` | `riepr:Exploitatie` of GPBV-`riepr:Installatie` |
+| Nevenactiviteit | `…/proceduretype/nevenactiviteit` | GPBV-`riepr:Installatie` |
 | Transport | `…/procedure-type/transport` | — (geen axioma; verbindt twee processen) |
 
 Dit betekent dat als een proces het type "emissie" heeft, het **per definitie** een emissiepunt moet implementeren. Deze axioma's zijn vastgelegd in de ontologie (`riepr.ttl`) en garanderen dataconsistentie.
+
+`riepr:inGebruikVanaf` en `riepr:inGebruikTot` horen uitsluitend bij het proces
+(elk `0..1`, `xsd:date`), niet bij het implementerende systeem. Ontbrekende datums
+zijn toegestaan. De beperking tot één hoofdactiviteit is een gekwalificeerde
+cardinaliteit op de inverse van `ssn:implementedBy`: nevenactiviteiten en andere
+procestypes worden niet meegeteld. Onder OWL's openwereldsemantiek betekent een
+overschrijding niet automatisch een validatiefout: twee hoofdprocessen kunnen als
+hetzelfde individu worden geïnterpreteerd, tenzij hun onderscheid expliciet vastligt.
 
 !!! warning "Afwijking in de ontologie"
     Het axioma voor het meetproces verwijst in `riepr.ttl` naar `…/procedure-type/meet`, terwijl de codelijst `procedure_type` en het datavoorbeeld `…/procedure-type/meting` gebruiken. De **codelijst is leidend**; het axioma moet nog bijgewerkt worden.

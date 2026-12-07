@@ -46,7 +46,7 @@
     dct:description "The RIE-IEPR ontology defines a data model for describing industrial processes, installations, emission points, measurement points, devices, observations, operators and operation locations within the context of the RIE-IEPR system."@en ;
     dct:license <https://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0> ;
     dct:issued "2026-08-26"^^xsd:date ;
-    dct:modified "2026-08-26"^^xsd:date ;
+    dct:modified "2026-12-07"^^xsd:date ;
     owl:versionInfo "1.0.1" ;
     vann:preferredNamespacePrefix "riepr" ;
     vann:preferredNamespaceUri "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#" ;
@@ -481,14 +481,14 @@
     rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een proces kan een datum in gebruik vanaf hebben"@nl ;
         owl:onProperty :inGebruikVanaf ;
-        owl:someValuesFrom xsd:date ;
+        owl:allValuesFrom xsd:date ;
         owl:minCardinality "0"^^xsd:nonNegativeInteger ;
         owl:maxCardinality "1"^^xsd:nonNegativeInteger
     ] ;
     rdfs:subClassOf [ a owl:Restriction ;
         rdfs:comment "Een proces kan een datum in gebruik tot hebben"@nl ;
         owl:onProperty :inGebruikTot ;
-        owl:someValuesFrom xsd:date ;
+        owl:allValuesFrom xsd:date ;
         owl:minCardinality "0"^^xsd:nonNegativeInteger ;
         owl:maxCardinality "1"^^xsd:nonNegativeInteger
     ] ;
@@ -1869,12 +1869,14 @@ vocab:volumeVoorMeting a qb:AttributeProperty .
 
 :inGebruikVanaf a owl:DatatypeProperty ;
     rdfs:label "in gebruik vanaf"@nl ;
-    rdfs:comment "De niet-functionele datum waarop een entiteit in gebruik is genomen."@nl ;
+    rdfs:comment "De optionele datum waarop het gebruik voor dit proces is gestart, niet de ingebruiknamedatum van het implementerende systeem."@nl ;
+    rdfs:domain :Proces ;
     rdfs:range xsd:date .
 
 :inGebruikTot a owl:DatatypeProperty ;
     rdfs:label "in gebruik tot"@nl ;
-    rdfs:comment "De niet-functionele datum waarop een entiteit buiten gebruik is gesteld."@nl ;
+    rdfs:comment "De optionele datum waarop het gebruik voor dit proces is gestopt, niet de buitengebruikstellingsdatum van het implementerende systeem."@nl ;
+    rdfs:domain :Proces ;
     rdfs:range xsd:date .
 
 # Expliciete restricties op adms:Identifier voor notatie en schema-agentschap (M5)
@@ -1990,6 +1992,45 @@ rdfs:subClassOf [ a owl:Restriction ;
 # --------------------------------------- #
 # Axioms
 # --------------------------------------- #
+ssn:System rdfs:subClassOf [ a owl:Restriction ;
+    rdfs:comment "Een systeem implementeert maximaal één proces met proceduretype hoofdactiviteit; andere processen blijven onbeperkt mogelijk."@nl ;
+    owl:onProperty [ owl:inverseOf ssn:implementedBy ] ;
+    owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass [ a owl:Class ;
+        owl:intersectionOf ( :Proces [ a owl:Restriction ;
+            owl:onProperty dct:type ;
+            owl:hasValue <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit>
+        ] )
+    ]
+] .
+
+[ a owl:Class ;
+    rdfs:comment "Een hoofd- of nevenactiviteit van een GPBV-installatie heeft precies één rubriek."@nl ;
+    owl:intersectionOf ( :Proces
+        [ a owl:Restriction ;
+            owl:onProperty dct:type ;
+            owl:someValuesFrom [ a owl:Class ;
+                owl:oneOf (
+                    <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit>
+                    <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/nevenactiviteit>
+                )
+            ]
+        ]
+        [ a owl:Restriction ;
+            owl:onProperty ssn:implementedBy ;
+            owl:someValuesFrom [ a owl:Class ;
+                owl:intersectionOf ( :Installatie [ a owl:Restriction ;
+                    owl:onProperty dct:type ;
+                    owl:hasValue <https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv>
+                ] )
+            ]
+        ]
+    )
+] rdfs:subClassOf [ a owl:Restriction ;
+    owl:onProperty :rubriek ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger
+] .
+
 [ a owl:Class ;
     rdfs:comment "Een proces met een emissie procedure type als dct:type moet stoffen uitstoten of lozen aan een emissiepunt"@nl ;
     owl:intersectionOf ( :Proces [ a owl:Restriction ;

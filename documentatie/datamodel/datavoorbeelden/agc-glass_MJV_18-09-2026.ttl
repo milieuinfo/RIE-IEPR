@@ -1,7 +1,21 @@
 #################################
 ##   AGC Glass Europe
 ##   Datavoorbeeld - DIT IS GEEN ECHTE DATA
-##   Versie: 01/07/2026
+##   Versie: 07/12/2026
+#################################
+##
+##   CHANGELOG
+##
+##   2026-12-07
+##     - Gebruiksdatums staan optioneel op het proces, niet op het systeem.
+##       Onbekende, gekopieerde en verplichte mockdatums zijn weggelaten.
+##     - De GPBV-installatie implementeert een hoofdactiviteit en een nevenactiviteit,
+##       elk met precies één rubriek en een eigen fictieve gebruiksperiode.
+##       Dit vervangt de vroegere verwerking met twee rubrieken.
+##     - OWL-axioma: maximaal één hoofdactiviteitproces per systeem, zonder
+##       beperking op het aantal nevenactiviteiten.
+##     - Elke hoofd- en nevenactiviteit van een GPBV-installatie heeft precies
+##       één rubriek. inGebruikVanaf en inGebruikTot zijn elk optioneel (0..1).
 #################################
 
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -185,7 +199,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1970-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 699 (technieken starten in 1970)
 # Elke installatie, emissiepunt, ... (systeem) is verbonden met de locatie. Onrechtstreeks lijkt dit overbodig mits je ook de exploitatie -> exploitatielocatie verbinding hebt,
 # maar op deze manier kunnen we een vestiging/locatie later makkelijker verkopen/linken aan een nieuwe exploitatie.
     sosa:isHostedBy
@@ -215,7 +228,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1989-01-01"^^xsd:date ; # afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 700 (1989, 1998)
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -236,7 +248,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2000-01-01"^^xsd:date ; # afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 703 (2000, 2002)
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -258,7 +269,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2002-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 704 (techniek start in 2002)
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -278,7 +288,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2017-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 4876 (techniek start in 2017)
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -300,7 +309,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145b-75f5-83d9-fe9b0b7e9540
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -428,7 +436,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145c-7c92-9099-59b4286bc121
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     rdfs:label "LP01 Industrieel glasfabriek"@nl .
@@ -441,7 +448,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145d-7a81-bc94-32c5eae624ad
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     rdfs:label "LP02 Industrieel Kempenglas"@nl .
@@ -454,7 +460,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld onttrekkingspunt 019e9271-145e-7f05-8a58-f670d6672c99
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     rdfs:label "LP07 Industrieel Coater"@nl .
@@ -468,7 +473,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2020-03-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -497,7 +501,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -554,7 +557,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2003-01-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -583,7 +585,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -612,7 +613,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -641,7 +641,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -670,7 +669,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -699,7 +697,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2022-07-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -731,7 +728,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     rdfs:label "Opgenomen oppervlaktewater"@nl .
@@ -745,7 +741,6 @@
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/pompput> ;
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -815,7 +810,6 @@
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/pompput> ;
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -885,7 +879,6 @@
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/pompput> ;
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -955,7 +948,6 @@
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/pompput> ;
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1025,7 +1017,6 @@
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/pompput> ;
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1255,7 +1246,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145b-75f5-83d9-fe9b0b7e9540
     adms:identifier
         [
             a adms:Identifier ;
@@ -1274,7 +1264,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145c-7c92-9099-59b4286bc121
     adms:identifier
         [
             a adms:Identifier ;
@@ -1291,7 +1280,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld lozingspunt 019e9271-145d-7a81-bc94-32c5eae624ad
     adms:identifier
         [
             a adms:Identifier ;
@@ -1308,7 +1296,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld onttrekkingspunt 019e9271-145e-7f05-8a58-f670d6672c99
     adms:identifier
         [
             a adms:Identifier ;
@@ -1324,7 +1311,6 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/meetpunt/019e9271-1469-7d16-975e-2b00841913e6> ;
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # verzonnen mockdatum: geen ondubbelzinnige ingebruiknamedatum gevonden in brondata
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1398,7 +1384,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1463-719b-948f-22a102653d02
     adms:identifier
         [
             a adms:Identifier ;
@@ -1416,7 +1401,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1464-79bc-843b-87ccd701edea
     adms:identifier
         [
             a adms:Identifier ;
@@ -1433,7 +1417,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1465-72f2-8291-c289676c3ded
     adms:identifier
         [
             a adms:Identifier ;
@@ -1450,7 +1433,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1466-7240-ac66-b7831d1b3623
     adms:identifier
         [
             a adms:Identifier ;
@@ -1467,7 +1449,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2026-01-01"^^xsd:date ; # afgeleid: gelijkgezet aan gekoppeld uitwisselpunt 019e9271-1467-70da-9ee3-84dd0066573f
     adms:identifier
         [
             a adms:Identifier ;
@@ -1485,7 +1466,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1567,7 +1547,6 @@
     dct:issued "2001-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1587,7 +1566,6 @@
     dct:issued "2019-05-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1608,7 +1586,6 @@
     dct:issued "2020-03-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2020-03-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1630,7 +1607,6 @@
     dct:issued "2019-12-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1651,7 +1627,6 @@
     dct:issued "2019-12-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1672,7 +1647,6 @@
     dct:issued "2022-07-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2022-07-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1694,7 +1668,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1715,7 +1688,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2013-04-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1735,7 +1707,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "1999-01-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1754,7 +1725,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2003-01-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1773,7 +1743,6 @@
     dct:issued "2026-01-01"^^xsd:date ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     sosa:isHostedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/exploitatielocatie/019e9271-1453-7810-92ea-ccac2e6932b1/2026-01-01/2026-01-01T10:00:00Z> ;
     adms:identifier
@@ -1796,18 +1765,20 @@
 # Rubrieken hangen op de processen omdat deze afhangen van de installatie voor bepaalde doeleinde (activiteit)
 # m.a.w. eenzelfde installatie kan onder verschillende rubrieken vallen afhankelijk van de activiteit die ermee wordt uitgevoerd.
 
-# Proces voor de GPBV installatie
+# Hoofdactiviteit van de GPBV-installatie; deelprocessen blijven hieronder hangen.
 <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc/2026-01-01/2026-01-01T10:00:00Z> a
         riepr:Proces ;
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-146f-7bcc-a28a-c12c48a610fc> ;
-    rdfs:label "Proces GPBV installatie AGC Glass Mol"@nl ;
+    rdfs:label "Hoofdactiviteit GPBV installatie AGC Glass Mol"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
-    dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
+    dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/hoofdactiviteit> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/BE_VL_000000002_INSTALLATION/2026-01-01/2026-01-01T10:00:00Z> ;
     pplan:isStepOfPlan
         <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-1455-78f7-94b6-becb88019f89/2026-01-01/2026-01-01T10:00:00Z> ;
+    # Fictieve gebruiksperiode ter illustratie, niet afgeleid uit brondata.
+    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     riepr:rubriek
         [
             a riepr:Rubriek ;
@@ -1817,8 +1788,21 @@
             dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/rubriektype/vlarem> ;
         # De primaire bron is VITO
             prov:hadPrimarySource <https://URI_TE_BEPALEN_VITO>
-        ],
-        [
+        ] .
+
+# Nevenactiviteit op dezelfde GPBV-installatie, met een eigen rubriek en gebruiksperiode.
+<https://data.mjv.omgeving.vlaanderen.be/id/proces/019f04c0-7a00-7000-8000-000000000001/2026-01-01/2026-01-01T10:00:00Z> a riepr:Proces ;
+    dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019f04c0-7a00-7000-8000-000000000001> ;
+    rdfs:label "Nevenactiviteit stoken GPBV installatie AGC Glass Mol"@nl ;
+    dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/nevenactiviteit> ;
+    ssn:implementedBy <https://data.mjv.omgeving.vlaanderen.be/id/installatie/BE_VL_000000002_INSTALLATION/2026-01-01/2026-01-01T10:00:00Z> ;
+    pplan:isStepOfPlan <https://data.mjv.omgeving.vlaanderen.be/id/proces/019e9271-1455-78f7-94b6-becb88019f89/2026-01-01/2026-01-01T10:00:00Z> ;
+    # Fictieve gebruiksperiode ter illustratie, onafhankelijk van de hoofdactiviteit.
+    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
+    riepr:inGebruikTot "2025-12-31"^^xsd:date ;
+    riepr:rubriek [
             a riepr:Rubriek ;
             skos:notation "43.3.2°" ;
             skos:definition
@@ -1836,6 +1820,7 @@
     rdfs:label "Proces waterzuiveringsinstallatie"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1970-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 699 (technieken starten in 1970)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1456-7a2f-ac4e-8904bab88f37/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1854,6 +1839,7 @@
     rdfs:label "Proces demi-installatie glasfabriek"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1989-01-01"^^xsd:date ; # afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 700 (1989, 1998)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1457-7564-86c0-e28e802b8fa2/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1868,6 +1854,7 @@
     rdfs:label "Proces demi-installatie coater"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2000-01-01"^^xsd:date ; # afgeleid: minimum JaarIngebruikname in bron water XML voor apparaatID 703 (2000, 2002)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1458-7b1f-bc81-76e221cdb630/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1882,6 +1869,7 @@
     rdfs:label "Proces centrifuge"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2017-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 4876 (techniek start in 2017)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-145a-7a7e-b483-954bb6b31bb9/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1899,6 +1887,7 @@
     rdfs:label "Proces ultrafiltratie"@nl ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2002-01-01"^^xsd:date ; # afgeleid: JaarIngebruikname in bron water XML voor apparaatID 704 (techniek start in 2002)
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019e9271-1459-714c-a5bc-ed1889914c81/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1963,6 +1952,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eaca0-b8c6-7096-886c-103c3e21466c-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2020-03-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-b8c6-7096-886c-103c3e21466c/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -1974,6 +1964,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eaca0-ba55-72ab-979c-843563bcb58e-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-ba55-72ab-979c-843563bcb58e/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2000,6 +1991,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eaca0-bd81-7695-9a2b-2ded5be22aa0-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2003-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-bd81-7695-9a2b-2ded5be22aa0/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2013,6 +2005,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eaca0-bf2c-7592-bd64-f5bb8ce8376e-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-bf2c-7592-bd64-f5bb8ce8376e/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2026,6 +2019,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eaca0-c0d0-7099-9a43-76e69454dc63-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c0d0-7099-9a43-76e69454dc63/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2039,6 +2033,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eaca0-c262-75cb-8019-85ebb5792237-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c262-75cb-8019-85ebb5792237/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2052,6 +2047,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eaca0-c3fe-77db-b321-7d13bfb958de-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c3fe-77db-b321-7d13bfb958de/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2065,6 +2061,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eaca0-c589-72bc-a42c-b7140527c79f-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2022-07-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/emissie> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/emissiepunt/019eaca0-c589-72bc-a42c-b7140527c79f/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2079,6 +2076,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eac20-56eb-770d-bbb4-a099f0a90061-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1980-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac20-56eb-770d-bbb4-a099f0a90061/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2125,6 +2123,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eac98-13eb-716d-a64e-daccacb9eaee-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-13eb-716d-a64e-daccacb9eaee/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2138,6 +2137,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eac98-1581-763d-b48b-262afdcf970b-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1581-763d-b48b-262afdcf970b/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2149,6 +2149,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eac98-1702-73bb-81a3-61f3c446dfae-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2020-03-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1702-73bb-81a3-61f3c446dfae/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2160,6 +2161,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eac98-189b-735e-b875-c17c55aa0f04-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-189b-735e-b875-c17c55aa0f04/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2173,6 +2175,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eac98-1a2d-714b-9951-c87409bbc77e-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-12-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1a2d-714b-9951-c87409bbc77e/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2186,6 +2189,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eac98-1bc8-70ed-a287-c035b8c37909-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2022-07-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eac98-1bc8-70ed-a287-c035b8c37909/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2200,6 +2204,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eb679-42b9-77df-bdc8-47ea9b612a9d-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2001-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb679-42b9-77df-bdc8-47ea9b612a9d/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2213,6 +2218,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eb685-adf1-735c-8bdb-bdf806a3ab25-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2013-04-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-adf1-735c-8bdb-bdf806a3ab25/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2226,6 +2232,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eb685-af83-728f-99cc-fd2689c6f6a6-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "1999-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-af83-728f-99cc-fd2689c6f6a6/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2239,6 +2246,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eb685-b109-76bd-824f-5373fd2495e3-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2003-01-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-b109-76bd-824f-5373fd2495e3/2026-01-01/2026-01-01T10:00:00Z> ;
@@ -2252,6 +2260,7 @@
     dct:isVersionOf <https://data.mjv.omgeving.vlaanderen.be/id/proces/019eb685-b296-7358-966d-7a491c9fb7db-lucht> ;
     dct:created "2026-01-01T10:00:00Z"^^xsd:dateTime ;
     dct:modified "2026-01-01T10:00:00Z"^^xsd:dateTime ;
+    riepr:inGebruikVanaf "2019-05-01"^^xsd:date ;
     dct:type <https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/verwerking> ;
     ssn:implementedBy
         <https://data.mjv.omgeving.vlaanderen.be/id/installatie/019eb685-b296-7358-966d-7a491c9fb7db/2026-01-01/2026-01-01T10:00:00Z> ;

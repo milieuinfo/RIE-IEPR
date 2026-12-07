@@ -205,7 +205,6 @@ installatie:crematieoven-1
     rdfs:label "Crematieoven 1"@nl ;
     dct:type riepr-installatie-type:directe_stookinstallatie ;
     adms:status riepr-status:in_dienst ;
-    riepr:inGebruikVanaf "2021-08-01"^^xsd:date ;
     ssn:hasProperty eig:crematieoven-1-vermogen ;
     sosa:isHostedBy locatie:crematoria-1 .
 
@@ -219,6 +218,7 @@ eig:crematieoven-1-vermogen
 proces:stookproces-crematieoven-1
     a riepr:Proces ;
     rdfs:label "Stookproces Crematieoven 1"@nl ;
+    riepr:inGebruikVanaf "2021-08-01"^^xsd:date ;
     dct:type riepr-procedure-type:verwerking ;
     ssn:implementedBy installatie:crematieoven-1 ;
     pplan:isStepOfPlan proces:crematorium-hoofdproces ;
@@ -235,7 +235,6 @@ emissiepunt:schoorsteen-1
     rdfs:label "Schoorsteen 1"@nl ;
     dct:type riepr-emissiepunt-type:schoorsteen_verticale_uitstroom ;
     adms:status riepr-status:in_dienst ;
-    riepr:inGebruikVanaf "2002-01-01"^^xsd:date ;
     ssn:hasProperty eig:schoorsteen-1-hoogte, eig:schoorsteen-1-diameter ;
     sosa:isHostedBy locatie:crematoria-1 .
 
@@ -255,6 +254,7 @@ eig:schoorsteen-1-diameter
 proces:emissie-schoorsteen-1
     a riepr:Proces ;
     rdfs:label "Emissieproces Schoorsteen 1"@nl ;
+    riepr:inGebruikVanaf "2002-01-01"^^xsd:date ;
     dct:type riepr-procedure-type:emissie ;
     ssn:implementedBy emissiepunt:schoorsteen-1 ;
     pplan:isStepOfPlan proces:crematorium-hoofdproces .

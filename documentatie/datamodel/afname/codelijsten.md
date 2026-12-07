@@ -101,6 +101,12 @@ riepr-procedure-type:transport,skos:Concept,conceptscheme:procedure_type,concept
 * `onttrekking` – proces geïmplementeerd door een onttrekkingspunt
 * `uitwissel` – proces geïmplementeerd door een uitwisselpunt
 * `meting` – proces geïmplementeerd door een meetpunt
+* `hoofdactiviteit` – hoofdproces van een exploitatie of hoofdactiviteit van een GPBV-installatie
+* `nevenactiviteit` – afzonderlijke nevenactiviteit van een GPBV-installatie; per installatie zijn meerdere van deze processen mogelijk
+
+Per systeem is maximaal één hoofdactiviteitproces toegestaan. Elke hoofd- of
+nevenactiviteit van een GPBV-installatie draagt precies één rubriek en eigen
+optionele gebruiksdatums op het proces, niet op de installatie.
 
 Transportprocessen worden gebruikt om de keten tussen bron en sink expliciet te maken. In het datamodel is een proces tegelijk een `pplan:Plan`, `pplan:Step` en `sosa:Procedure`. De typering komt uit de codelijst `procedure_type` via `dct:type`.
 
@@ -108,7 +114,7 @@ In het datamodel geldt:
 
 * Elk proces is een stap in een hoger plan: `pplan:isStepOfPlan`
 * De volgorde van stappen wordt vastgelegd met `pplan:isPrecededBy`: *stap X wordt voorafgegaan door stap Y*
-* Een proces kan een systeem implementeren: `ssn:implementedBy` / `ssn:implements`
+* Een systeem kan een of meer processen implementeren: het proces verwijst naar het systeem via `ssn:implementedBy`, het systeem naar het proces via `ssn:implements`
 
 Voor transport geldt het volgende. `pplan:isPrecededBy` wijst **tegen de stroomrichting in**: `X isPrecededBy Y` betekent dat Y vóór X komt (zie ook [Migratie §6.2](./migratie.md#62-hoe-u-pplanisprecededby-leest)).
 

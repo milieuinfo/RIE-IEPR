@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Modelversie | **1.0.1** |
-| Documentatie bijgewerkt | 2026-11-24 |
-| Ontologie (`riepr.ttl`) | 2026-08-26 |
+| Documentatie bijgewerkt | 2026-12-07 |
+| Ontologie (`riepr.ttl`) | 2026-12-07 |
 
 
 Deze documentatie beschrijft het RIE-IEPR-datamodel vanuit het perspectief van een data-afnemer die de gegevens raadpleegt via Linked Open Data (LOD). De documentatie behandelt **wat er beschikbaar is** en **hoe u het kunt gebruiken**. Er wordt geen informatie gegeven over databanken, transformatieprocessen of applicatielogica.
@@ -98,7 +98,7 @@ De codelijsten zijn gepubliceerd als Linked Data op [data.omgeving.vlaanderen.be
 | **uitwisselpunt_type** | `…/concept/riepr/uitwisselpunttype/` | Typen uitwisselpunten (`uitwisselpunt`) |
 | **meetpunt_type** | `…/concept/riepr/meetpunttype/` | Typen meetpunten (`peilput`, `debietmeter`, `controleinrichting`) |
 | **filter_type** | `…/concept/riepr/filtertype/` | Typen filters (`peil`, `pomp`, `injectie`, `omkeerbaar`) |
-| **procedure_type** | `…/concept/riepr/proceduretype/` | Procesprocedures (`verwerking`, `emissie`, `onttrekking`, `uitwissel`, `meting`, `transport`, `hoofdactiviteit`) |
+| **procedure_type** | `…/concept/riepr/proceduretype/` | Procesprocedures (`verwerking`, `emissie`, `onttrekking`, `uitwissel`, `meting`, `transport`, `hoofdactiviteit`, `nevenactiviteit`) |
 | **status_type** | `…/concept/riepr/status/` | Statussen (`in_dienst`, `tijdelijk_uit_dienst`, `definitief_uit_dienst`, `ontmanteld`, `voorgesteld`, `verkeerde_registratie`) |
 | **rubriek_type** | `…/concept/riepr/rubriektype/` | Classificaties (`vlarem`, …) |
 | **aangifte_type** | `…/concept/riepr/aangiftetype/` | Typen aangiften (`structuur`, `operationeel`) |
@@ -110,7 +110,7 @@ De codelijsten zijn gepubliceerd als Linked Data op [data.omgeving.vlaanderen.be
 | **uitwisselpunt_eigenschappen** | `…/concept/riepr/uitwisselpunteigenschappen/` | Eigenschappen van uitwisselpunten |
 | **eenheden** | `…/concept/riepr/eenheden/` | Eenheden (verwijzingen naar QUDT) |
 
-> De typering van het **hoofdproces** is geen aparte codelijst: `hoofdactiviteit` is een concept binnen `procedure_type` (`…/concept/riepr/proceduretype/hoofdactiviteit`).
+> De typering van het **hoofdproces** is geen aparte codelijst: `hoofdactiviteit` is een concept binnen `procedure_type` (`…/concept/riepr/proceduretype/hoofdactiviteit`). Ook een GPBV-installatie kan een hoofdactiviteit en meerdere nevenactiviteiten implementeren, elk als afzonderlijk proces met één rubriek en eigen optionele gebruiksdatums.
 
 Daarnaast bestaan er operationele codelijsten (`operationeel_lucht`, `operationeel_water`, `operationeel_grondwater`, `operationeel_grondstoffen`, `operationeel_zelfcontrole_lucht`, `operationeel_zelfcontrole_water`, `operationeel_misc`, `thema_type`) voor de rapportagestroom. Zie [Codelijsten beheer](./codelijsten.md).
 
