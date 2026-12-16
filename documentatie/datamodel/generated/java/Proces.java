@@ -63,7 +63,7 @@ public class Proces implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -95,7 +95,7 @@ public class Proces implements IriReferentie {
 	 * <a href="http://purl.org/dc/terms/modified">modified</a>
 	 * Een proces moet een modificatie datum hebben
 	 */
-	@Column(name = "aangepast_op", nullable = true)
+	@Column(name = "aangepast_op", nullable = false)
 	@JsonProperty("modified")
 	private OffsetDateTime aangepastOp;
 	/**
@@ -113,8 +113,8 @@ public class Proces implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "proces_procesvariabele",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "proces_id", referencedColumnName = "id"),
+		inverseJoinColumns = @JoinColumn(name = "procesvariabele_id", referencedColumnName = "uuid")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("hasInputVar")
@@ -127,8 +127,8 @@ public class Proces implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "proces_procesvariabele",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "proces_id", referencedColumnName = "id"),
+		inverseJoinColumns = @JoinColumn(name = "procesvariabele_id", referencedColumnName = "uuid")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("hasOutputVar")
@@ -140,8 +140,8 @@ public class Proces implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "proces_proces_has_step",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "proces_id", referencedColumnName = "id"),
+		inverseJoinColumns = @JoinColumn(name = "has_step_proces_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("hasStep")
@@ -154,8 +154,8 @@ public class Proces implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "proces_proces_volgt_op",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "proces_id", referencedColumnName = "id"),
+		inverseJoinColumns = @JoinColumn(name = "volgt_op_proces_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("isPrecededBy")
@@ -165,7 +165,8 @@ public class Proces implements IriReferentie {
 	 * <a href="http://purl.org/net/p-plan#isStepOfPlan">isStepOfPlan</a>
 	 * Een proces kan deel uitmaken van een ander proces
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "onderdeel_van", referencedColumnName = "id", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("isStepOfPlan")
 	private Proces onderdeelVan;
@@ -193,8 +194,8 @@ public class Proces implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "proces_externe_identificator",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "proces_id", referencedColumnName = "id"),
+		inverseJoinColumns = @JoinColumn(name = "externe_identificator_id", referencedColumnName = "uuid")
 	)
 	@JsonProperty("identifier")
 	private List<ExterneIdentificator> identifier;
@@ -203,7 +204,8 @@ public class Proces implements IriReferentie {
 	 * <a href="http://www.w3.org/ns/ssn/implementedBy">implementedBy</a>
 	 * Een proces kan het gebruik van een systeem of van een uitrol (exploitatie) representeren
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "systeem", referencedColumnName = "id", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("implementedBy")
 	private ISysteem systeem;
@@ -212,24 +214,35 @@ public class Proces implements IriReferentie {
 	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte">aangifte</a>
 	 * De aangifte die gerelateerd is aan een exploitatielocatie of observatie.
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "aangifte", referencedColumnName = "id", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("aangifte")
 	private Aangifte aangifte;
+	/**
+	 * inGebruikTot
+	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot">inGebruikTot</a>
+	 * De optionele datum waarop het gebruik voor dit proces is gestopt, niet de buitengebruikstellingsdatum van het implementerende systeem.
+	 */
+	@Column(name = "in_gebruik_tot", nullable = true)
+	@JsonProperty("inGebruikTot")
+	private LocalDate inGebruikTot;
+	/**
+	 * inGebruikVanaf
+	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf">inGebruikVanaf</a>
+	 * De optionele datum waarop het gebruik voor dit proces is gestart, niet de ingebruiknamedatum van het implementerende systeem.
+	 */
+	@Column(name = "in_gebruik_vanaf", nullable = true)
+	@JsonProperty("inGebruikVanaf")
+	private LocalDate inGebruikVanaf;
 	/**
 	 * rubriek
 	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#rubriek">rubriek</a>
 	 * De rubriek die van toepassing is op een proces of installatie.
 	 */
-	@ManyToMany
-	@JoinTable(
-		name = "proces_rubriek",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
-	)
-	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
+	@Column(name = "rubriek", nullable = true)
 	@JsonProperty("rubriek")
-	private List<Rubriek> rubriek;
+	private List<String> rubriek;
 
 	@jakarta.persistence.Transient
 	@JsonProperty(value = "@type", access = JsonProperty.Access.READ_ONLY)

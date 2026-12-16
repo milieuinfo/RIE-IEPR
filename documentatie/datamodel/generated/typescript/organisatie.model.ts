@@ -20,6 +20,6 @@ export class Organisatie {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 }

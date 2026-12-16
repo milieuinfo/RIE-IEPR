@@ -61,7 +61,7 @@ public class Verbruik implements IGebeurtenis, IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -86,8 +86,8 @@ public class Verbruik implements IGebeurtenis, IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "verbruik_proces",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "verbruik_id", referencedColumnName = "gebeurtenis_uuid"),
+		inverseJoinColumns = @JoinColumn(name = "proces_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("wasDerivedFrom")
@@ -99,8 +99,8 @@ public class Verbruik implements IGebeurtenis, IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "verbruik_observatie",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "verbruik_id", referencedColumnName = "gebeurtenis_uuid"),
+		inverseJoinColumns = @JoinColumn(name = "observatie_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("isFeatureOfInterestOf_observatie")
@@ -108,8 +108,8 @@ public class Verbruik implements IGebeurtenis, IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "verbruik_observatie_verzameling",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "verbruik_id", referencedColumnName = "gebeurtenis_uuid"),
+		inverseJoinColumns = @JoinColumn(name = "observatie_verzameling_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("isFeatureOfInterestOf_observatie_verzameling")

@@ -62,14 +62,14 @@ public class Contactpersoon implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
 	 * created
 	 * <a href="http://purl.org/dc/terms/created">created</a>
 	 */
-	@Column(name = "aangemaakt_op", nullable = true)
+	@Column(name = "aangemaakt_op", nullable = false)
 	@JsonProperty("created")
 	private OffsetDateTime aangemaaktOp;
 	/**
@@ -92,7 +92,7 @@ public class Contactpersoon implements IriReferentie {
 	 * <a href="http://purl.org/dc/terms/type">type</a>
 	 * Contactpersonen moeten een functie hebben
 	 */
-	@Column(name = "type", nullable = true)
+	@Column(name = "type", nullable = false)
 	@JsonProperty("type")
 	private String type;
 	/**
@@ -108,7 +108,8 @@ public class Contactpersoon implements IriReferentie {
 	 * <a href="http://www.w3.org/ns/oa#hasTarget">hasTarget</a>
 	 * Contactpersonen moeten gekoppeld zijn aan exact één exploitant
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "has_target", referencedColumnName = "id", nullable = false)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("hasTarget")
 	private Exploitatie hasTarget;
@@ -125,7 +126,7 @@ public class Contactpersoon implements IriReferentie {
 	 * <a href="http://xmlns.com/foaf/0.1/name">name</a>
 	 * Contactpersonen moeten een naam hebben
 	 */
-	@Column(name = "naam", nullable = true)
+	@Column(name = "naam", nullable = false)
 	@JsonProperty("name")
 	private List<String> naam;
 	/**

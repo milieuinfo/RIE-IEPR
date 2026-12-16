@@ -26,7 +26,7 @@ export class Observatie {
 	 * UUID
 	 */
 	@jsonMember({ name: 'uuid' })
-	uuid?: string;
+	uuid: string;
 
 	/**
 	 * uri
@@ -34,7 +34,7 @@ export class Observatie {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * created
@@ -42,14 +42,14 @@ export class Observatie {
 	 * Een observatie moet een creatie datum hebben
 	 */
 	@jsonMember(() => Date, { name: 'created' })
-	aangemaaktOp?: Date;
+	aangemaaktOp: Date;
 
 	/**
 	 * issued
 	 * @see {@link http://purl.org/dc/terms/issued}
 	 */
 	@jsonMember({ name: 'issued' })
-	geldigVan?: string;
+	geldigVan: string;
 
 	/**
 	 * wasAssociatedWith
@@ -65,7 +65,7 @@ export class Observatie {
 	 * Een observatie is gekoppeld aan een Emissie of Onttrekking
 	 */
 	@jsonMember(() => Gebeurtenis, { name: 'hasFeatureOfInterest' })
-	betrekkingTot?: Gebeurtenis;
+	betrekkingTot: Gebeurtenis;
 
 	/**
 	 * hasResult
@@ -73,7 +73,7 @@ export class Observatie {
 	 * Een observatie heeft één resultaat.
 	 */
 	@jsonMember(() => Resultaat, { name: 'hasResult' })
-	heeftResultaat?: Resultaat;
+	heeftResultaat: Resultaat;
 
 	/**
 	 * isMemberOf
@@ -97,7 +97,7 @@ export class Observatie {
 	 * Een observatie moet precies één geobserveerde eigenschap hebben
 	 */
 	@jsonMember({ name: 'observedProperty' })
-	eigenschap?: string;
+	eigenschap: string;
 
 	/**
 	 * phenomenonTime

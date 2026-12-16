@@ -124,8 +124,6 @@ classDiagram
 	  Systeemeigenschap[] heeftEigenschap
 	  Systeem[] heeftSubSysteem
 	  Aangifte aangifte
-	  Date inGebruikTot
-	  Date inGebruikVanaf
 	}
 	%% http://www.opengis.net/ont/geosparql#hasGeometry
 	Emissiepunt --> Geometry : geometrie
@@ -239,7 +237,8 @@ classDiagram
 	Exploitatietoestandstuk --> Status : status
 	%% https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Filter
 	class Filter:::system {
-	  +String uuid
+	  +String id
+	  String uuid
 	  String uri
 	  DateTime aangemaaktOp
 	  Date geldigVan
@@ -253,8 +252,6 @@ classDiagram
 	  Exploitatie[] hasDeployment
 	  Systeemeigenschap[] heeftEigenschap
 	  Aangifte aangifte
-	  Date inGebruikTot
-	  Date inGebruikVanaf
 	}
 	%% http://www.opengis.net/ont/geosparql#hasGeometry
 	Filter --> Geometry : geometrie
@@ -288,8 +285,6 @@ classDiagram
 	  Systeemeigenschap[] heeftEigenschap
 	  Systeem[] heeftSubSysteem
 	  Aangifte aangifte
-	  Date inGebruikTot
-	  Date inGebruikVanaf
 	  String[] ingediend
 	}
 	%% http://www.opengis.net/ont/geosparql#hasGeometry
@@ -325,8 +320,6 @@ classDiagram
 	  Systeemeigenschap[] heeftEigenschap
 	  Filter[] heeftSubSysteem
 	  Aangifte aangifte
-	  Date inGebruikTot
-	  Date inGebruikVanaf
 	}
 	%% http://www.opengis.net/ont/geosparql#hasGeometry
 	Meetpunt --> Geometry : geometrie
@@ -432,8 +425,6 @@ classDiagram
 	  Systeemeigenschap[] heeftEigenschap
 	  Filter[] heeftSubSysteem
 	  Aangifte aangifte
-	  Date inGebruikTot
-	  Date inGebruikVanaf
 	}
 	%% http://www.opengis.net/ont/geosparql#hasGeometry
 	Onttrekkingspunt --> Geometry : geometrie
@@ -470,7 +461,9 @@ classDiagram
 	  ExterneIdentificator[] identifier
 	  Systeem systeem
 	  Aangifte aangifte
-	  Rubriek[] rubriek
+	  Date inGebruikTot
+	  Date inGebruikVanaf
+	  String[] rubriek
 	}
 	%% http://purl.org/dc/terms/type
 	Proces --> Procedure : type
@@ -490,8 +483,6 @@ classDiagram
 	Proces --> Systeem : systeem
 	%% https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte
 	Proces --> Aangifte : aangifte
-	%% https://data.riepr.omgeving.vlaanderen.be/ns/riepr#rubriek
-	Proces --> Rubriek : rubriek
 	%% https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele
 	class Procesvariabele:::procedure {
 	  +String uuid
@@ -511,9 +502,35 @@ classDiagram
 	  String uri
 	  String aangemaaktOp
 	  String geldigVan
+	  ResultaatDataset dataSet
 	  String eenheid
 	  Decimal waarde
 	  String beschrijving
+	}
+	%% http://purl.org/linked-data/cube#dataSet
+	Resultaat --> ResultaatDataset : dataSet
+	%% https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat/Eigenschap
+	class ResultaatEigenschap {
+	  +String id
+	  String objectwaarde
+	  String predicaat
+	  String datatype
+	  String taal
+	  String objectsoort
+	  Resultaat resultaat
+	}
+	%% https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat/metadata-reference
+	ResultaatEigenschap --> Resultaat : resultaat
+	%% https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset
+	class ResultaatDataset {
+	  +String id
+	  String uuid
+	  String uri
+	  String aangemaaktOp
+	  String geldigVan
+	  String source
+	  String structure
+	  String productiejaar
 	}
 	%% https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek
 	class Rubriek {
@@ -562,8 +579,6 @@ classDiagram
 	  Systeemeigenschap[] heeftEigenschap
 	  Filter[] heeftSubSysteem
 	  Aangifte aangifte
-	  Date inGebruikTot
-	  Date inGebruikVanaf
 	}
 	%% http://www.opengis.net/ont/geosparql#hasGeometry
 	Uitwisselpunt --> Geometry : geometrie
@@ -622,6 +637,7 @@ classDiagram
 	  EMISSIE
 	  HOOFDACTIVITEIT
 	  MEET
+	  NEVENACTIVITEIT
 	  ONTTREKKING
 	  TRANSPORT
 	  UITWISSEL

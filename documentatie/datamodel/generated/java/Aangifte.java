@@ -62,7 +62,7 @@ public class Aangifte implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -70,7 +70,7 @@ public class Aangifte implements IriReferentie {
 	 * <a href="http://purl.org/dc/terms/created">created</a>
 	 * Een aangifte heeft een datum van indiening.
 	 */
-	@Column(name = "aangemaakt_op", nullable = true)
+	@Column(name = "aangemaakt_op", nullable = false)
 	@JsonProperty("created")
 	private LocalDate aangemaaktOp;
 	/**
@@ -78,7 +78,8 @@ public class Aangifte implements IriReferentie {
 	 * <a href="http://purl.org/dc/terms/isPartOf">isPartOf</a>
 	 * Een aangifte kan deel zijn van een andere bundel.
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "onderdeel_van", referencedColumnName = "id", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("isPartOf")
 	private Aangiftebundel onderdeelVan;
@@ -98,8 +99,8 @@ public class Aangifte implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "aangifte_exploitatie",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "aangifte_id", referencedColumnName = "id"),
+		inverseJoinColumns = @JoinColumn(name = "exploitatie_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("subject")

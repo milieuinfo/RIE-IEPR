@@ -63,7 +63,7 @@ public class Observatie implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -89,8 +89,8 @@ public class Observatie implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "observatie_uitvoerder",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "observatie_id", referencedColumnName = "id"),
+		inverseJoinColumns = @JoinColumn(name = "uitvoerder_id", referencedColumnName = "uuid")
 	)
 	@JsonProperty("wasAssociatedWith")
 	private List<Uitvoerder> verantwoordelijke;
@@ -99,7 +99,8 @@ public class Observatie implements IriReferentie {
 	 * <a href="http://www.w3.org/ns/sosa/hasFeatureOfInterest">hasFeatureOfInterest</a>
 	 * Een observatie is gekoppeld aan een Emissie of Onttrekking
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "betrekking_tot", referencedColumnName = "uuid", nullable = false)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("hasFeatureOfInterest")
 	private IGebeurtenis betrekkingTot;
@@ -108,7 +109,8 @@ public class Observatie implements IriReferentie {
 	 * <a href="http://www.w3.org/ns/sosa/hasResult">hasResult</a>
 	 * Een observatie heeft één resultaat.
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "heeft_resultaat", referencedColumnName = "id", nullable = false)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("hasResult")
 	private Resultaat heeftResultaat;
@@ -117,7 +119,8 @@ public class Observatie implements IriReferentie {
 	 * <a href="http://www.w3.org/ns/sosa/isMemberOf">isMemberOf</a>
 	 * Een observatie kan deel uitmaken van een observatieverzameling
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "is_lid_van", referencedColumnName = "id", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("isMemberOf")
 	private ObservatieVerzameling isLidVan;
@@ -126,7 +129,8 @@ public class Observatie implements IriReferentie {
 	 * <a href="http://www.w3.org/ns/sosa/madeBySensor">madeBySensor</a>
 	 * Een observatie kan zijn gemaakt door een meetpunt of ander systeem (sosa:madeBySensor)
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "waargenomen_met", referencedColumnName = "uuid", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("madeBySensor")
 	private ISysteem waargenomenMet;
@@ -135,7 +139,7 @@ public class Observatie implements IriReferentie {
 	 * <a href="http://www.w3.org/ns/sosa/observedProperty">observedProperty</a>
 	 * Een observatie moet precies één geobserveerde eigenschap hebben
 	 */
-	@Column(name = "eigenschap", nullable = true)
+	@Column(name = "eigenschap", nullable = false)
 	@JsonProperty("observedProperty")
 	private String eigenschap;
 	/**
@@ -167,7 +171,8 @@ public class Observatie implements IriReferentie {
 	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte">aangifte</a>
 	 * De aangifte die gerelateerd is aan een exploitatielocatie of observatie.
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "aangifte", referencedColumnName = "id", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("aangifte")
 	private Aangifte aangifte;

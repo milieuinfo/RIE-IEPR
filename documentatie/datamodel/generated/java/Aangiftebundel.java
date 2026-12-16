@@ -62,7 +62,7 @@ public class Aangiftebundel implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -70,7 +70,7 @@ public class Aangiftebundel implements IriReferentie {
 	 * <a href="http://purl.org/dc/terms/created">created</a>
 	 * Een aangifte bundel heeft een datum van indiening.
 	 */
-	@Column(name = "aangemaakt_op", nullable = true)
+	@Column(name = "aangemaakt_op", nullable = false)
 	@JsonProperty("created")
 	private LocalDate aangemaaktOp;
 	/**
@@ -78,7 +78,8 @@ public class Aangiftebundel implements IriReferentie {
 	 * <a href="http://purl.org/dc/terms/creator">creator</a>
 	 * Een aangiftebundel is gelinkt aan de exploitant
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "creator", referencedColumnName = "uuid", nullable = false)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("creator")
 	private Exploitant creator;
@@ -95,7 +96,7 @@ public class Aangiftebundel implements IriReferentie {
 	 * <a href="http://purl.org/dc/terms/type">type</a>
 	 * Een aangifte bundel heeft een typering.
 	 */
-	@Column(name = "type", nullable = true)
+	@Column(name = "type", nullable = false)
 	@JsonProperty("type")
 	private String type;
 	/**

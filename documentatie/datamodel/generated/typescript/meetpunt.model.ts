@@ -28,7 +28,7 @@ export class Meetpunt implements Systeem {
 	 * UUID
 	 */
 	@jsonMember({ name: 'uuid' })
-	uuid?: string;
+	uuid: string;
 
 	/**
 	 * uri
@@ -36,7 +36,7 @@ export class Meetpunt implements Systeem {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * created
@@ -44,7 +44,7 @@ export class Meetpunt implements Systeem {
 	 * Een meetpunt moet een creatie datum hebben
 	 */
 	@jsonMember(() => Date, { name: 'created' })
-	aangemaaktOp?: Date;
+	aangemaaktOp: Date;
 
 	/**
 	 * issued
@@ -52,7 +52,7 @@ export class Meetpunt implements Systeem {
 	 * Een meetpunt moet een geldigheid start hebben
 	 */
 	@jsonMember(() => Date, { name: 'issued' })
-	geldigVan?: Date;
+	geldigVan: Date;
 
 	/**
 	 * valid
@@ -108,7 +108,7 @@ export class Meetpunt implements Systeem {
 	 * Een meetpunt moet een enkele status hebben
 	 */
 	@jsonMember(() => String, { name: 'status' })
-	status?: Status;
+	status: Status;
 
 	/**
 	 * hasDeployment
@@ -140,21 +140,5 @@ export class Meetpunt implements Systeem {
 	 */
 	@jsonMember(() => Aangifte, { name: 'aangifte' })
 	aangifte?: Aangifte;
-
-	/**
-	 * inGebruikTot
-	 * @see {@link https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot}
-	 * De niet-functionele datum waarop een entiteit buiten gebruik is gesteld.
-	 */
-	@jsonMember(() => Date, { name: 'inGebruikTot' })
-	inGebruikTot?: Date;
-
-	/**
-	 * inGebruikVanaf
-	 * @see {@link https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf}
-	 * De niet-functionele datum waarop een entiteit in gebruik is genomen.
-	 */
-	@jsonMember(() => Date, { name: 'inGebruikVanaf' })
-	inGebruikVanaf?: Date;
 
 }

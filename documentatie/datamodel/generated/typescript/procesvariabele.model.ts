@@ -22,7 +22,7 @@ export class Procesvariabele {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * type

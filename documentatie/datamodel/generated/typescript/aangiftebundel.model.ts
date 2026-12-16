@@ -22,7 +22,7 @@ export class Aangiftebundel {
 	 * UUID
 	 */
 	@jsonMember({ name: 'uuid' })
-	uuid?: string;
+	uuid: string;
 
 	/**
 	 * uri
@@ -30,7 +30,7 @@ export class Aangiftebundel {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * created
@@ -38,7 +38,7 @@ export class Aangiftebundel {
 	 * Een aangifte bundel heeft een datum van indiening.
 	 */
 	@jsonMember(() => Date, { name: 'created' })
-	aangemaaktOp?: Date;
+	aangemaaktOp: Date;
 
 	/**
 	 * creator
@@ -46,7 +46,7 @@ export class Aangiftebundel {
 	 * Een aangiftebundel is gelinkt aan de exploitant
 	 */
 	@jsonMember(() => Exploitant, { name: 'creator' })
-	creator?: Exploitant;
+	creator: Exploitant;
 
 	/**
 	 * modified
@@ -62,7 +62,7 @@ export class Aangiftebundel {
 	 * Een aangifte bundel heeft een typering.
 	 */
 	@jsonMember({ name: 'type' })
-	type?: string;
+	type: string;
 
 	/**
 	 * status
@@ -70,7 +70,7 @@ export class Aangiftebundel {
 	 * Een aangifte heeft een status.
 	 */
 	@jsonMember(() => String, { name: 'status' })
-	status?: Status;
+	status: Status;
 
 	/**
 	 * vlaanderenId
@@ -78,6 +78,6 @@ export class Aangiftebundel {
 	 * Een unieke identificatie binnen de context van Vlaanderen, gebruikt voor het identificeren van entiteiten zoals aangiften.
 	 */
 	@jsonMember({ name: 'vlaanderenId' })
-	vlaanderenId?: string;
+	vlaanderenId: string;
 
 }

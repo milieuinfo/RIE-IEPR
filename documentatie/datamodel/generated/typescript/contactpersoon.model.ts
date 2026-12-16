@@ -21,7 +21,7 @@ export class Contactpersoon {
 	 * UUID
 	 */
 	@jsonMember({ name: 'uuid' })
-	uuid?: string;
+	uuid: string;
 
 	/**
 	 * uri
@@ -29,21 +29,21 @@ export class Contactpersoon {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * created
 	 * @see {@link http://purl.org/dc/terms/created}
 	 */
 	@jsonMember(() => Date, { name: 'created' })
-	aangemaaktOp?: Date;
+	aangemaaktOp: Date;
 
 	/**
 	 * issued
 	 * @see {@link http://purl.org/dc/terms/issued}
 	 */
 	@jsonMember({ name: 'issued' })
-	geldigVan?: string;
+	geldigVan: string;
 
 	/**
 	 * modified
@@ -59,7 +59,7 @@ export class Contactpersoon {
 	 * Contactpersonen moeten een functie hebben
 	 */
 	@jsonMember({ name: 'type' })
-	type?: string;
+	type: string;
 
 	/**
 	 * comment
@@ -75,7 +75,7 @@ export class Contactpersoon {
 	 * Contactpersonen moeten gekoppeld zijn aan exact één exploitant
 	 */
 	@jsonMember(() => Exploitatie, { name: 'hasTarget' })
-	hasTarget?: Exploitatie;
+	hasTarget: Exploitatie;
 
 	/**
 	 * mbox
@@ -91,7 +91,7 @@ export class Contactpersoon {
 	 * Contactpersonen moeten een naam hebben
 	 */
 	@jsonArrayMember(() => string, { name: 'name' })
-	naam?: string[];
+	naam: string[];
 
 	/**
 	 * phone

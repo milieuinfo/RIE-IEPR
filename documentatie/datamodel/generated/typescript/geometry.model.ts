@@ -20,7 +20,7 @@ export class Geometry {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * asWKT
@@ -28,6 +28,6 @@ export class Geometry {
 	 * Een geometrie heeft exact 1 WKT-serialisatie
 	 */
 	@jsonMember({ name: 'asWKT' })
-	asWKT?: string;
+	asWKT: string;
 
 }

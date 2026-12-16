@@ -54,7 +54,7 @@ public class Rubriek implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -62,7 +62,7 @@ public class Rubriek implements IriReferentie {
 	 * <a href="http://purl.org/dc/terms/type">type</a>
 	 * Een rubriek kan een typering hebben via dct:type
 	 */
-	@Column(name = "type", nullable = true)
+	@Column(name = "type", nullable = false)
 	@JsonProperty("type")
 	private String type;
 	/**
@@ -78,7 +78,7 @@ public class Rubriek implements IriReferentie {
 	 * <a href="http://www.w3.org/2004/02/skos/core#notation">notation</a>
 	 * Een rubriek moet een code hebben
 	 */
-	@Column(name = "notatie", nullable = true)
+	@Column(name = "notatie", nullable = false)
 	@JsonIgnore
 	private String notatie;
 	/**
@@ -86,7 +86,7 @@ public class Rubriek implements IriReferentie {
 	 * <a href="http://www.w3.org/2004/02/skos/core#notation">notation</a>
 	 * Een rubriek moet een code hebben
 	 */
-	@Column(name = "notatie", nullable = true)
+	@Column(name = "notatie", nullable = false)
 	@JsonIgnore
 	private String notatie_datatype;
 	/**

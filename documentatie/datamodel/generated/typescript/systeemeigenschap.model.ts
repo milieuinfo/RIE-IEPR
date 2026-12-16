@@ -22,7 +22,7 @@ export class Systeemeigenschap {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * type
@@ -30,7 +30,7 @@ export class Systeemeigenschap {
 	 * Een systeem eigenschap moet een typering hebben
 	 */
 	@jsonMember({ name: 'type' })
-	type?: string;
+	type: string;
 
 	/**
 	 * hasUnit

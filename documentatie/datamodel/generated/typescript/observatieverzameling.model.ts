@@ -23,7 +23,7 @@ export class ObservatieVerzameling {
 	 * UUID
 	 */
 	@jsonMember({ name: 'uuid' })
-	uuid?: string;
+	uuid: string;
 
 	/**
 	 * uri
@@ -31,7 +31,7 @@ export class ObservatieVerzameling {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * created
@@ -39,14 +39,14 @@ export class ObservatieVerzameling {
 	 * Een observatieverzameling moet een creatie datum hebben
 	 */
 	@jsonMember(() => Date, { name: 'created' })
-	aangemaaktOp?: Date;
+	aangemaaktOp: Date;
 
 	/**
 	 * issued
 	 * @see {@link http://purl.org/dc/terms/issued}
 	 */
 	@jsonMember({ name: 'issued' })
-	geldigVan?: string;
+	geldigVan: string;
 
 	/**
 	 * hasFeatureOfInterest
@@ -54,7 +54,7 @@ export class ObservatieVerzameling {
 	 * Een observatieverzameling is gekoppeld aan een Emissie of Onttrekking
 	 */
 	@jsonMember(() => Gebeurtenis, { name: 'hasFeatureOfInterest' })
-	betrekkingTot?: Gebeurtenis;
+	betrekkingTot: Gebeurtenis;
 
 	/**
 	 * hasMember
@@ -62,7 +62,7 @@ export class ObservatieVerzameling {
 	 * Een observatieverzameling bestaat uit ten minste één observatie (of geneste observatieverzameling)
 	 */
 	@jsonArrayMember(() => Observatie, { name: 'hasMember' })
-	heeftLid?: (Observatie | ObservatieVerzameling)[];
+	heeftLid: (Observatie | ObservatieVerzameling)[];
 
 	/**
 	 * aangifte

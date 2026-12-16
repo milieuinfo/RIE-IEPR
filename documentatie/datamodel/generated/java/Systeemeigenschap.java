@@ -54,7 +54,7 @@ public class Systeemeigenschap implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -62,7 +62,7 @@ public class Systeemeigenschap implements IriReferentie {
 	 * <a href="http://purl.org/dc/terms/type">type</a>
 	 * Een systeem eigenschap moet een typering hebben
 	 */
-	@Column(name = "type", nullable = true)
+	@Column(name = "type", nullable = false)
 	@JsonProperty("type")
 	private String type;
 	/**
@@ -110,7 +110,8 @@ public class Systeemeigenschap implements IriReferentie {
 	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#parameter">parameter</a>
 	 * De parameter die wordt gebruikt bij een eigenschap of meting.
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "parameter", referencedColumnName = "uuid", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("parameter")
 	private Rubriek parameter;

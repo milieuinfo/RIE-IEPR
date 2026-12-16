@@ -24,7 +24,7 @@ export class Verbruik implements Gebeurtenis {
 	 * UUID
 	 */
 	@jsonMember({ name: 'uuid' })
-	uuid?: string;
+	uuid: string;
 
 	/**
 	 * uri
@@ -32,21 +32,21 @@ export class Verbruik implements Gebeurtenis {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * created
 	 * @see {@link http://purl.org/dc/terms/created}
 	 */
 	@jsonMember({ name: 'created' })
-	aangemaaktOp?: string;
+	aangemaaktOp: string;
 
 	/**
 	 * issued
 	 * @see {@link http://purl.org/dc/terms/issued}
 	 */
 	@jsonMember({ name: 'issued' })
-	geldigVan?: string;
+	geldigVan: string;
 
 	/**
 	 * wasDerivedFrom
@@ -54,7 +54,7 @@ export class Verbruik implements Gebeurtenis {
 	 * Een verbruik moet gekoppeld zijn aan een proces
 	 */
 	@jsonArrayMember(() => Proces, { name: 'wasDerivedFrom' })
-	wasDerivedFrom?: Proces[];
+	wasDerivedFrom: Proces[];
 
 	/**
 	 * isFeatureOfInterestOf
@@ -69,6 +69,6 @@ export class Verbruik implements Gebeurtenis {
 	 * Het jaar waarop een gerapporteerde emissie, onttrekking of verbruik betrekking heeft.
 	 */
 	@jsonMember({ name: 'productiejaar' })
-	productiejaar?: string;
+	productiejaar: string;
 
 }

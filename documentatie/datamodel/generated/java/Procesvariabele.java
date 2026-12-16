@@ -54,7 +54,7 @@ public class Procesvariabele implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -72,8 +72,8 @@ public class Procesvariabele implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "procesvariabele_proces",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "procesvariabele_id", referencedColumnName = "uuid"),
+		inverseJoinColumns = @JoinColumn(name = "proces_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("isInputVarOf")

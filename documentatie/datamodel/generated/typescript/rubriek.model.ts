@@ -21,7 +21,7 @@ export class Rubriek {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * type
@@ -29,7 +29,7 @@ export class Rubriek {
 	 * Een rubriek kan een typering hebben via dct:type
 	 */
 	@jsonMember({ name: 'type' })
-	type?: string;
+	type: string;
 
 	/**
 	 * definition
@@ -45,7 +45,7 @@ export class Rubriek {
 	 * Een rubriek moet een code hebben
 	 */
 	@jsonMember({ name: 'notation' })
-	notatie?: string;
+	notatie: string;
 
 	/**
 	 * notation

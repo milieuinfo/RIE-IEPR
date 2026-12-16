@@ -20,7 +20,7 @@ export class Adres {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * fullAddress

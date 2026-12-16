@@ -3,7 +3,6 @@ import { Exploitatie } from './exploitatie.model';
 import { ExterneIdentificator } from './externeidentificator.model';
 import { Procedure } from './procedure.enum';
 import { Procesvariabele } from './procesvariabele.model';
-import { Rubriek } from './rubriek.model';
 import { Systeem } from './systeem.interface';
 import { jsonObject, jsonMember, jsonArrayMember } from 'typedjson';
 
@@ -27,7 +26,7 @@ export class Proces {
 	 * UUID
 	 */
 	@jsonMember({ name: 'uuid' })
-	uuid?: string;
+	uuid: string;
 
 	/**
 	 * uri
@@ -35,7 +34,7 @@ export class Proces {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * created
@@ -43,7 +42,7 @@ export class Proces {
 	 * Een proces moet een datum hebben waarop het is ingegeven
 	 */
 	@jsonMember(() => Date, { name: 'created' })
-	aangemaaktOp?: Date;
+	aangemaaktOp: Date;
 
 	/**
 	 * issued
@@ -51,7 +50,7 @@ export class Proces {
 	 * Een proces kan een geldigheid start hebben
 	 */
 	@jsonMember(() => Date, { name: 'issued' })
-	geldigVan?: Date;
+	geldigVan: Date;
 
 	/**
 	 * valid
@@ -67,7 +66,7 @@ export class Proces {
 	 * Een proces moet een modificatie datum hebben
 	 */
 	@jsonMember(() => Date, { name: 'modified' })
-	aangepastOp?: Date;
+	aangepastOp: Date;
 
 	/**
 	 * type
@@ -157,11 +156,27 @@ export class Proces {
 	aangifte?: Aangifte;
 
 	/**
+	 * inGebruikTot
+	 * @see {@link https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot}
+	 * De optionele datum waarop het gebruik voor dit proces is gestopt, niet de buitengebruikstellingsdatum van het implementerende systeem.
+	 */
+	@jsonMember(() => Date, { name: 'inGebruikTot' })
+	inGebruikTot?: Date;
+
+	/**
+	 * inGebruikVanaf
+	 * @see {@link https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf}
+	 * De optionele datum waarop het gebruik voor dit proces is gestart, niet de ingebruiknamedatum van het implementerende systeem.
+	 */
+	@jsonMember(() => Date, { name: 'inGebruikVanaf' })
+	inGebruikVanaf?: Date;
+
+	/**
 	 * rubriek
 	 * @see {@link https://data.riepr.omgeving.vlaanderen.be/ns/riepr#rubriek}
 	 * De rubriek die van toepassing is op een proces of installatie.
 	 */
-	@jsonArrayMember(() => Rubriek, { name: 'rubriek' })
-	rubriek?: Rubriek[];
+	@jsonArrayMember(() => string, { name: 'rubriek' })
+	rubriek?: string[];
 
 }

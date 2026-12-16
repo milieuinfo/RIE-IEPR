@@ -53,7 +53,7 @@ public class Geometry implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -61,7 +61,7 @@ public class Geometry implements IriReferentie {
 	 * <a href="http://www.opengis.net/ont/geosparql#asWKT">asWKT</a>
 	 * Een geometrie heeft exact 1 WKT-serialisatie
 	 */
-	@Column(name = "as_wkt", nullable = true)
+	@Column(name = "as_wkt", nullable = false)
 	@JsonProperty("asWKT")
 	private String asWKT;
 

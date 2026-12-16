@@ -20,7 +20,7 @@ export class ExterneIdentificator {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * notation

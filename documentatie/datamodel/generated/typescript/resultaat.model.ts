@@ -1,3 +1,5 @@
+import { ResultaatDataset } from './resultaatdataset.model';
+import { ResultaatEigenschap } from './resultaateigenschap.model';
 import { jsonObject, jsonMember, jsonArrayMember } from 'typedjson';
 
 /**
@@ -20,7 +22,7 @@ export class Resultaat {
 	 * UUID
 	 */
 	@jsonMember({ name: 'uuid' })
-	uuid?: string;
+	uuid: string;
 
 	/**
 	 * uri
@@ -28,21 +30,29 @@ export class Resultaat {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * created
 	 * @see {@link http://purl.org/dc/terms/created}
 	 */
 	@jsonMember({ name: 'created' })
-	aangemaaktOp?: string;
+	aangemaaktOp: string;
 
 	/**
 	 * issued
 	 * @see {@link http://purl.org/dc/terms/issued}
 	 */
 	@jsonMember({ name: 'issued' })
-	geldigVan?: string;
+	geldigVan: string;
+
+	/**
+	 * dataSet
+	 * @see {@link http://purl.org/linked-data/cube#dataSet}
+	 * Een resultaat behoort tot precies een resultatendataset.
+	 */
+	@jsonMember(() => ResultaatDataset, { name: 'dataSet' })
+	dataSet: ResultaatDataset;
 
 	/**
 	 * hasUnit
@@ -55,7 +65,7 @@ export class Resultaat {
 	/**
 	 * numericValue
 	 * @see {@link http://qudt.org/schema/qudt/numericValue}
-	 * Een resultaat kan een numerieke waarde hebben
+	 * Een Cube-resultaat heeft precies een numerieke waarde.
 	 */
 	@jsonMember({ name: 'numericValue' })
 	waarde?: number;
@@ -68,4 +78,6 @@ export class Resultaat {
 	@jsonMember({ name: 'comment' })
 	beschrijving?: string;
 
+	@jsonArrayMember(() => ResultaatEigenschap, { name: 'resultaatEigenschappen' })
+	resultaatEigenschappen?: ResultaatEigenschap[];
 }

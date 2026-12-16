@@ -63,7 +63,7 @@ public class Installatie implements ISysteem, IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -95,7 +95,7 @@ public class Installatie implements ISysteem, IriReferentie {
 	 * <a href="http://purl.org/dc/terms/modified">modified</a>
 	 * Een installatie moet een modificatie datum hebben
 	 */
-	@Column(name = "aangepast_op", nullable = true)
+	@Column(name = "aangepast_op", nullable = false)
 	@JsonProperty("modified")
 	private OffsetDateTime aangepastOp;
 	/**
@@ -111,7 +111,8 @@ public class Installatie implements ISysteem, IriReferentie {
 	 * <a href="http://www.opengis.net/ont/geosparql#hasGeometry">hasGeometry</a>
 	 * Een installatie mag max 1 geometrie hebben
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "geometrie", referencedColumnName = "uuid", nullable = true)
 	@JsonProperty("hasGeometry")
 	private Geometry geometrie;
 	/**
@@ -138,8 +139,8 @@ public class Installatie implements ISysteem, IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "installatie_externe_identificator",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "installatie_id", referencedColumnName = "systeem_uuid"),
+		inverseJoinColumns = @JoinColumn(name = "externe_identificator_id", referencedColumnName = "uuid")
 	)
 	@JsonProperty("identifier")
 	private List<ExterneIdentificator> identifier;
@@ -157,8 +158,8 @@ public class Installatie implements ISysteem, IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "installatie_exploitatie",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "installatie_id", referencedColumnName = "systeem_uuid"),
+		inverseJoinColumns = @JoinColumn(name = "exploitatie_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("hasDeployment")
@@ -171,8 +172,8 @@ public class Installatie implements ISysteem, IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "installatie_systeemeigenschap",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "installatie_id", referencedColumnName = "systeem_uuid"),
+		inverseJoinColumns = @JoinColumn(name = "systeemeigenschap_id", referencedColumnName = "uuid")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("hasProperty")
@@ -185,8 +186,8 @@ public class Installatie implements ISysteem, IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "installatie_systeem",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "installatie_id", referencedColumnName = "systeem_uuid"),
+		inverseJoinColumns = @JoinColumn(name = "systeem_id", referencedColumnName = "uuid")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("hasSubSystem")
@@ -196,26 +197,11 @@ public class Installatie implements ISysteem, IriReferentie {
 	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte">aangifte</a>
 	 * De aangifte die gerelateerd is aan een exploitatielocatie of observatie.
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "aangifte", referencedColumnName = "id", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("aangifte")
 	private Aangifte aangifte;
-	/**
-	 * inGebruikTot
-	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot">inGebruikTot</a>
-	 * De niet-functionele datum waarop een entiteit buiten gebruik is gesteld.
-	 */
-	@Column(name = "in_gebruik_tot", nullable = true)
-	@JsonProperty("inGebruikTot")
-	private LocalDate inGebruikTot;
-	/**
-	 * inGebruikVanaf
-	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf">inGebruikVanaf</a>
-	 * De niet-functionele datum waarop een entiteit in gebruik is genomen.
-	 */
-	@Column(name = "in_gebruik_vanaf", nullable = true)
-	@JsonProperty("inGebruikVanaf")
-	private LocalDate inGebruikVanaf;
 	/**
 	 * ingediend
 	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ingediend">ingediend</a>

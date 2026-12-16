@@ -22,7 +22,7 @@ export class Aangifte {
 	 * UUID
 	 */
 	@jsonMember({ name: 'uuid' })
-	uuid?: string;
+	uuid: string;
 
 	/**
 	 * uri
@@ -30,7 +30,7 @@ export class Aangifte {
 	 * URI
 	 */
 	@jsonMember({ name: 'uri' })
-	uri?: string;
+	uri: string;
 
 	/**
 	 * created
@@ -38,7 +38,7 @@ export class Aangifte {
 	 * Een aangifte heeft een datum van indiening.
 	 */
 	@jsonMember(() => Date, { name: 'created' })
-	aangemaaktOp?: Date;
+	aangemaaktOp: Date;
 
 	/**
 	 * isPartOf
@@ -62,7 +62,7 @@ export class Aangifte {
 	 * Een aangifte heeft betrekking tot een enkele exploitatie.
 	 */
 	@jsonArrayMember(() => Exploitatie, { name: 'subject' })
-	onderwerp?: Exploitatie[];
+	onderwerp: Exploitatie[];
 
 	/**
 	 * vlaanderenId
@@ -70,7 +70,7 @@ export class Aangifte {
 	 * Een unieke identificatie binnen de context van Vlaanderen, gebruikt voor het identificeren van entiteiten zoals aangiften.
 	 */
 	@jsonMember({ name: 'vlaanderenId' })
-	vlaanderenId?: string;
+	vlaanderenId: string;
 
 	/**
 	 * informatieclassificatie

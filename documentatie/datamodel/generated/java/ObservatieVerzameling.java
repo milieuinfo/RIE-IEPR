@@ -62,7 +62,7 @@ public class ObservatieVerzameling implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -85,7 +85,8 @@ public class ObservatieVerzameling implements IriReferentie {
 	 * <a href="http://www.w3.org/ns/sosa/hasFeatureOfInterest">hasFeatureOfInterest</a>
 	 * Een observatieverzameling is gekoppeld aan een Emissie of Onttrekking
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "betrekking_tot", referencedColumnName = "uuid", nullable = false)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("hasFeatureOfInterest")
 	private IGebeurtenis betrekkingTot;
@@ -97,8 +98,8 @@ public class ObservatieVerzameling implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "observatie_verzameling_observatie",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "observatie_verzameling_id", referencedColumnName = "id"),
+		inverseJoinColumns = @JoinColumn(name = "observatie_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("hasMember_observatie")
@@ -106,8 +107,8 @@ public class ObservatieVerzameling implements IriReferentie {
 	@ManyToMany
 	@JoinTable(
 		name = "observatie_verzameling_observatie_verzameling",
-		joinColumns = @JoinColumn(name = "source_uuid"),
-		inverseJoinColumns = @JoinColumn(name = "target_uuid")
+		joinColumns = @JoinColumn(name = "observatie_verzameling_id", referencedColumnName = "id"),
+		inverseJoinColumns = @JoinColumn(name = "heeft_lid_observatie_verzameling_id", referencedColumnName = "id")
 	)
 	@JsonSerialize(contentUsing = IriReferentieSerializer.class)
 	@JsonProperty("hasMember_observatie_verzameling")
@@ -117,7 +118,8 @@ public class ObservatieVerzameling implements IriReferentie {
 	 * <a href="https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte">aangifte</a>
 	 * De aangifte die gerelateerd is aan een exploitatielocatie of observatie.
 	 */
-	@JoinColumn(name = "uuid", nullable = true)
+	@ManyToOne
+	@JoinColumn(name = "aangifte", referencedColumnName = "id", nullable = true)
 	@JsonSerialize(using = IriReferentieSerializer.class)
 	@JsonProperty("aangifte")
 	private Aangifte aangifte;

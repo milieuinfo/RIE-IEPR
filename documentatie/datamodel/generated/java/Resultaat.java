@@ -61,7 +61,7 @@ public class Resultaat implements IriReferentie {
 	 * <a href="http://example.org/vocab/uri">uri</a>
 	 * URI
 	 */
-	@Column(name = "uri", nullable = true)
+	@Column(name = "uri", nullable = false)
 	@JsonProperty("uri")
 	private String uri;
 	/**
@@ -79,6 +79,16 @@ public class Resultaat implements IriReferentie {
 	@JsonProperty("issued")
 	private String geldigVan;
 	/**
+	 * dataSet
+	 * <a href="http://purl.org/linked-data/cube#dataSet">dataSet</a>
+	 * Een resultaat behoort tot precies een resultatendataset.
+	 */
+	@ManyToOne
+	@JoinColumn(name = "data_set", referencedColumnName = "id", nullable = false)
+	@JsonSerialize(using = IriReferentieSerializer.class)
+	@JsonProperty("dataSet")
+	private ResultaatDataset dataSet;
+	/**
 	 * hasUnit
 	 * <a href="http://qudt.org/schema/qudt/hasUnit">hasUnit</a>
 	 * Een resultaat kan een eenheid hebben
@@ -89,7 +99,7 @@ public class Resultaat implements IriReferentie {
 	/**
 	 * numericValue
 	 * <a href="http://qudt.org/schema/qudt/numericValue">numericValue</a>
-	 * Een resultaat kan een numerieke waarde hebben
+	 * Een Cube-resultaat heeft precies een numerieke waarde.
 	 */
 	@Column(name = "waarde", nullable = true)
 	@JsonProperty("numericValue")
@@ -102,6 +112,9 @@ public class Resultaat implements IriReferentie {
 	@Column(name = "beschrijving", nullable = true)
 	@JsonProperty("comment")
 	private String beschrijving;
+	@OneToMany(mappedBy = "resultaat")
+	@JsonProperty("resultaatEigenschappen")
+	private List<ResultaatEigenschap> resultaatEigenschappen;
 
 	@jakarta.persistence.Transient
 	@JsonProperty(value = "@type", access = JsonProperty.Access.READ_ONLY)

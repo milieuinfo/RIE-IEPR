@@ -15,6 +15,6 @@ export interface Systeem {
 	 * @see {@link http://example.org/vocab/uri}
 	 * URI
 	 */
-	uri?: string;
+	uri: string;
 
 }

@@ -1,12 +1,13 @@
 -- Auto-generated SQL schema from ODDToolkit
 -- Ontology: null
--- Generated: 2026-11-24T14:49:14.202606214Z[GMT]
+-- Generated: 2026-12-16T10:30:06.661012699Z[GMT]
 
 -- http://www.w3.org/ns/sosa/Procedure
 CREATE TYPE procedure AS ENUM (
   'EMISSIE',
   'HOOFDACTIVITEIT',
   'MEET',
+  'NEVENACTIVITEIT',
   'ONTTREKKING',
   'TRANSPORT',
   'UITWISSEL',
@@ -32,7 +33,7 @@ CREATE TABLE aangifte (
   uuid VARCHAR,
   uri VARCHAR,
   aangemaakt_op DATE,
-  -- Foreign key referencing aangiftebundel(uuid)
+  -- Foreign key referencing aangiftebundel(id)
   onderdeel_van VARCHAR,
   aangepast_op DATE,
   vlaanderen_id VARCHAR,
@@ -56,17 +57,17 @@ COMMENT ON COLUMN aangifte.informatieclassificatie IS 'https://data.vlaanderen.b
 -- Table type: JOIN
 -- Original relation: onderwerp_exploitatie
 CREATE TABLE aangifte_exploitatie (
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte_id VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   aangemaakt_op DATE,
   PRIMARY KEY (aangifte_id, exploitatie_id)
 );
 
 COMMENT ON TABLE aangifte_exploitatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Aangifte';
-COMMENT ON COLUMN aangifte_exploitatie.aangifte_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN aangifte_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN aangifte_exploitatie.aangifte_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
+COMMENT ON COLUMN aangifte_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN aangifte_exploitatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 
 ----------------------------------------------------------------------
@@ -126,7 +127,7 @@ CREATE TABLE contactpersoon (
   aangepast_op TIMESTAMP,
   type VARCHAR,
   beschrijving VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   has_target VARCHAR,
   email VARCHAR,
   naam VARCHAR,
@@ -191,7 +192,7 @@ COMMENT ON COLUMN emissie_identity.gebeurtenis_uuid IS 'https://data.riepr.omgev
 CREATE TABLE emissie_observatie (
   -- Foreign key referencing emissie_identity(gebeurtenis_uuid)
   emissie_id VARCHAR,
-  -- Foreign key referencing observatie(uuid)
+  -- Foreign key referencing observatie(id)
   observatie_id VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
@@ -200,7 +201,7 @@ CREATE TABLE emissie_observatie (
 
 COMMENT ON TABLE emissie_observatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie';
 COMMENT ON COLUMN emissie_observatie.emissie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN emissie_observatie.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN emissie_observatie.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN emissie_observatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN emissie_observatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -212,7 +213,7 @@ COMMENT ON COLUMN emissie_observatie.geldig_van IS 'http://purl.org/dc/terms/iss
 CREATE TABLE emissie_observatie_verzameling (
   -- Foreign key referencing emissie_identity(gebeurtenis_uuid)
   emissie_id VARCHAR,
-  -- Foreign key referencing observatie_verzameling(uuid)
+  -- Foreign key referencing observatie_verzameling(id)
   observatie_verzameling_id VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
@@ -221,7 +222,7 @@ CREATE TABLE emissie_observatie_verzameling (
 
 COMMENT ON TABLE emissie_observatie_verzameling IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie';
 COMMENT ON COLUMN emissie_observatie_verzameling.emissie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN emissie_observatie_verzameling.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN emissie_observatie_verzameling.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN emissie_observatie_verzameling.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN emissie_observatie_verzameling.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -233,7 +234,7 @@ COMMENT ON COLUMN emissie_observatie_verzameling.geldig_van IS 'http://purl.org/
 CREATE TABLE emissie_proces (
   -- Foreign key referencing emissie_identity(gebeurtenis_uuid)
   emissie_id VARCHAR,
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   proces_id VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
@@ -242,7 +243,7 @@ CREATE TABLE emissie_proces (
 
 COMMENT ON TABLE emissie_proces IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie';
 COMMENT ON COLUMN emissie_proces.emissie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN emissie_proces.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN emissie_proces.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN emissie_proces.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN emissie_proces.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -263,10 +264,8 @@ CREATE TABLE emissiepunt (
   geometrie VARCHAR,
   benaming VARCHAR,
   status VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
-  in_gebruik_tot DATE,
-  in_gebruik_vanaf DATE,
   PRIMARY KEY (id, systeem_uuid)
 );
 
@@ -283,8 +282,6 @@ COMMENT ON COLUMN emissiepunt.geometrie IS 'http://www.opengis.net/ont/geosparql
 COMMENT ON COLUMN emissiepunt.benaming IS 'http://www.w3.org/2000/01/rdf-schema#label';
 COMMENT ON COLUMN emissiepunt.status IS 'http://www.w3.org/ns/adms#status';
 COMMENT ON COLUMN emissiepunt.aangifte IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte';
-COMMENT ON COLUMN emissiepunt.in_gebruik_tot IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot';
-COMMENT ON COLUMN emissiepunt.in_gebruik_vanaf IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf';
 
 ----------------------------------------------------------------------
 
@@ -294,7 +291,7 @@ COMMENT ON COLUMN emissiepunt.in_gebruik_vanaf IS 'https://data.riepr.omgeving.v
 CREATE TABLE emissiepunt_exploitatie (
   -- Foreign key referencing emissiepunt_identity(systeem_uuid)
   emissiepunt_id VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van DATE,
@@ -304,7 +301,7 @@ CREATE TABLE emissiepunt_exploitatie (
 
 COMMENT ON TABLE emissiepunt_exploitatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissiepunt';
 COMMENT ON COLUMN emissiepunt_exploitatie.emissiepunt_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN emissiepunt_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN emissiepunt_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN emissiepunt_exploitatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN emissiepunt_exploitatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN emissiepunt_exploitatie.geldig_tot IS 'http://purl.org/dc/terms/valid';
@@ -430,11 +427,11 @@ CREATE TABLE exploitatie (
   benaming VARCHAR,
   status VARCHAR,
   classification VARCHAR,
-  -- Foreign key referencing exploitatielocatie(uuid)
+  -- Foreign key referencing exploitatielocatie(id)
   locatie VARCHAR,
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   implementeert_proces VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
   PRIMARY KEY (id)
 );
@@ -460,7 +457,7 @@ COMMENT ON COLUMN exploitatie.aangifte IS 'https://data.riepr.omgeving.vlaandere
 -- Table type: JOIN
 -- Original relation: identifier_externe_identificator
 CREATE TABLE exploitatie_externe_identificator (
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   -- Foreign key referencing externe_identificator(uuid)
   externe_identificator_id VARCHAR,
@@ -471,7 +468,7 @@ CREATE TABLE exploitatie_externe_identificator (
 );
 
 COMMENT ON TABLE exploitatie_externe_identificator IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatie';
-COMMENT ON COLUMN exploitatie_externe_identificator.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN exploitatie_externe_identificator.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN exploitatie_externe_identificator.externe_identificator_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
 COMMENT ON COLUMN exploitatie_externe_identificator.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN exploitatie_externe_identificator.geldig_van IS 'http://purl.org/dc/terms/issued';
@@ -483,7 +480,7 @@ COMMENT ON COLUMN exploitatie_externe_identificator.geldig_tot IS 'http://purl.o
 -- Table type: JOIN
 -- Original relation: systemen_systeem
 CREATE TABLE exploitatie_systeem (
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   -- Foreign key referencing systeem(uuid)
   systeem_id VARCHAR,
@@ -494,7 +491,7 @@ CREATE TABLE exploitatie_systeem (
 );
 
 COMMENT ON TABLE exploitatie_systeem IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatie';
-COMMENT ON COLUMN exploitatie_systeem.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN exploitatie_systeem.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN exploitatie_systeem.systeem_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
 COMMENT ON COLUMN exploitatie_systeem.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN exploitatie_systeem.geldig_van IS 'http://purl.org/dc/terms/issued';
@@ -521,7 +518,7 @@ CREATE TABLE exploitatielocatie (
   primaire_bron VARCHAR,
   -- Foreign key referencing exploitant(uuid)
   toegewezen_aan VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
   PRIMARY KEY (id)
 );
@@ -548,9 +545,9 @@ COMMENT ON COLUMN exploitatielocatie.aangifte IS 'https://data.riepr.omgeving.vl
 -- Table type: JOIN
 -- Original relation: in_deployment_exploitatie
 CREATE TABLE exploitatielocatie_exploitatie (
-  -- Foreign key referencing exploitatielocatie(uuid)
+  -- Foreign key referencing exploitatielocatie(id)
   exploitatielocatie_id VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van DATE,
@@ -559,8 +556,8 @@ CREATE TABLE exploitatielocatie_exploitatie (
 );
 
 COMMENT ON TABLE exploitatielocatie_exploitatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie';
-COMMENT ON COLUMN exploitatielocatie_exploitatie.exploitatielocatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN exploitatielocatie_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN exploitatielocatie_exploitatie.exploitatielocatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
+COMMENT ON COLUMN exploitatielocatie_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN exploitatielocatie_exploitatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN exploitatielocatie_exploitatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN exploitatielocatie_exploitatie.geldig_tot IS 'http://purl.org/dc/terms/valid';
@@ -571,7 +568,7 @@ COMMENT ON COLUMN exploitatielocatie_exploitatie.geldig_tot IS 'http://purl.org/
 -- Table type: JOIN
 -- Original relation: identifier_externe_identificator
 CREATE TABLE exploitatielocatie_externe_identificator (
-  -- Foreign key referencing exploitatielocatie(uuid)
+  -- Foreign key referencing exploitatielocatie(id)
   exploitatielocatie_id VARCHAR,
   -- Foreign key referencing externe_identificator(uuid)
   externe_identificator_id VARCHAR,
@@ -582,7 +579,7 @@ CREATE TABLE exploitatielocatie_externe_identificator (
 );
 
 COMMENT ON TABLE exploitatielocatie_externe_identificator IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Exploitatielocatie';
-COMMENT ON COLUMN exploitatielocatie_externe_identificator.exploitatielocatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN exploitatielocatie_externe_identificator.exploitatielocatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN exploitatielocatie_externe_identificator.externe_identificator_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
 COMMENT ON COLUMN exploitatielocatie_externe_identificator.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN exploitatielocatie_externe_identificator.geldig_van IS 'http://purl.org/dc/terms/issued';
@@ -596,10 +593,10 @@ CREATE TABLE exploitatietoestandstuk (
   uri VARCHAR,
   aangemaakt_op TIMESTAMP,
   formaat VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   onderdeel_van VARCHAR,
   aangepast_op TIMESTAMP,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   onderwerp VARCHAR,
   type VARCHAR,
   status VARCHAR,
@@ -656,10 +653,8 @@ CREATE TABLE filter (
   geometrie VARCHAR,
   benaming VARCHAR,
   status VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
-  in_gebruik_tot DATE,
-  in_gebruik_vanaf DATE,
   PRIMARY KEY (systeem_uuid)
 );
 
@@ -675,8 +670,6 @@ COMMENT ON COLUMN filter.geometrie IS 'http://www.opengis.net/ont/geosparql#hasG
 COMMENT ON COLUMN filter.benaming IS 'http://www.w3.org/2000/01/rdf-schema#label';
 COMMENT ON COLUMN filter.status IS 'http://www.w3.org/ns/adms#status';
 COMMENT ON COLUMN filter.aangifte IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte';
-COMMENT ON COLUMN filter.in_gebruik_tot IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot';
-COMMENT ON COLUMN filter.in_gebruik_vanaf IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf';
 
 ----------------------------------------------------------------------
 
@@ -686,7 +679,7 @@ COMMENT ON COLUMN filter.in_gebruik_vanaf IS 'https://data.riepr.omgeving.vlaand
 CREATE TABLE filter_exploitatie (
   -- Foreign key referencing filter(systeem_uuid)
   filter_id VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van DATE,
@@ -696,7 +689,7 @@ CREATE TABLE filter_exploitatie (
 
 COMMENT ON TABLE filter_exploitatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Filter';
 COMMENT ON COLUMN filter_exploitatie.filter_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN filter_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN filter_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN filter_exploitatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN filter_exploitatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN filter_exploitatie.geldig_tot IS 'http://purl.org/dc/terms/valid';
@@ -793,10 +786,8 @@ CREATE TABLE installatie (
   beschrijving VARCHAR,
   benaming VARCHAR,
   status VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
-  in_gebruik_tot DATE,
-  in_gebruik_vanaf DATE,
   ingediend VARCHAR,
   PRIMARY KEY (id, systeem_uuid)
 );
@@ -815,8 +806,6 @@ COMMENT ON COLUMN installatie.beschrijving IS 'http://www.w3.org/2000/01/rdf-sch
 COMMENT ON COLUMN installatie.benaming IS 'http://www.w3.org/2000/01/rdf-schema#label';
 COMMENT ON COLUMN installatie.status IS 'http://www.w3.org/ns/adms#status';
 COMMENT ON COLUMN installatie.aangifte IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte';
-COMMENT ON COLUMN installatie.in_gebruik_tot IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot';
-COMMENT ON COLUMN installatie.in_gebruik_vanaf IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf';
 COMMENT ON COLUMN installatie.ingediend IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ingediend';
 
 ----------------------------------------------------------------------
@@ -827,7 +816,7 @@ COMMENT ON COLUMN installatie.ingediend IS 'https://data.riepr.omgeving.vlaander
 CREATE TABLE installatie_exploitatie (
   -- Foreign key referencing installatie_identity(systeem_uuid)
   installatie_id VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van DATE,
@@ -837,7 +826,7 @@ CREATE TABLE installatie_exploitatie (
 
 COMMENT ON TABLE installatie_exploitatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie';
 COMMENT ON COLUMN installatie_exploitatie.installatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN installatie_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN installatie_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN installatie_exploitatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN installatie_exploitatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN installatie_exploitatie.geldig_tot IS 'http://purl.org/dc/terms/valid';
@@ -941,10 +930,8 @@ CREATE TABLE meetpunt (
   geometrie VARCHAR,
   benaming VARCHAR,
   status VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
-  in_gebruik_tot DATE,
-  in_gebruik_vanaf DATE,
   PRIMARY KEY (id, systeem_uuid)
 );
 
@@ -961,8 +948,6 @@ COMMENT ON COLUMN meetpunt.geometrie IS 'http://www.opengis.net/ont/geosparql#ha
 COMMENT ON COLUMN meetpunt.benaming IS 'http://www.w3.org/2000/01/rdf-schema#label';
 COMMENT ON COLUMN meetpunt.status IS 'http://www.w3.org/ns/adms#status';
 COMMENT ON COLUMN meetpunt.aangifte IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte';
-COMMENT ON COLUMN meetpunt.in_gebruik_tot IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot';
-COMMENT ON COLUMN meetpunt.in_gebruik_vanaf IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf';
 
 ----------------------------------------------------------------------
 
@@ -972,7 +957,7 @@ COMMENT ON COLUMN meetpunt.in_gebruik_vanaf IS 'https://data.riepr.omgeving.vlaa
 CREATE TABLE meetpunt_exploitatie (
   -- Foreign key referencing meetpunt_identity(systeem_uuid)
   meetpunt_id VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van DATE,
@@ -982,7 +967,7 @@ CREATE TABLE meetpunt_exploitatie (
 
 COMMENT ON TABLE meetpunt_exploitatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Meetpunt';
 COMMENT ON COLUMN meetpunt_exploitatie.meetpunt_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN meetpunt_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN meetpunt_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN meetpunt_exploitatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN meetpunt_exploitatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN meetpunt_exploitatie.geldig_tot IS 'http://purl.org/dc/terms/valid';
@@ -1099,9 +1084,9 @@ CREATE TABLE observatie (
   geldig_van VARCHAR,
   -- Foreign key referencing gebeurtenis(uuid)
   betrekking_tot VARCHAR,
-  -- Foreign key referencing resultaat(uuid)
+  -- Foreign key referencing resultaat(id)
   heeft_resultaat VARCHAR,
-  -- Foreign key referencing observatie_verzameling(uuid)
+  -- Foreign key referencing observatie_verzameling(id)
   is_lid_van VARCHAR,
   -- Foreign key referencing systeem(uuid)
   waargenomen_met VARCHAR,
@@ -1109,7 +1094,7 @@ CREATE TABLE observatie (
   verschijnseltijd VARCHAR,
   resultaattijd DATE,
   gebruikte_procedure VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
   PRIMARY KEY (id)
 );
@@ -1136,7 +1121,7 @@ COMMENT ON COLUMN observatie.aangifte IS 'https://data.riepr.omgeving.vlaanderen
 -- Table type: JOIN
 -- Original relation: verantwoordelijke_uitvoerder
 CREATE TABLE observatie_uitvoerder (
-  -- Foreign key referencing observatie(uuid)
+  -- Foreign key referencing observatie(id)
   observatie_id VARCHAR,
   -- Foreign key referencing uitvoerder(uuid)
   uitvoerder_id VARCHAR,
@@ -1146,7 +1131,7 @@ CREATE TABLE observatie_uitvoerder (
 );
 
 COMMENT ON TABLE observatie_uitvoerder IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie';
-COMMENT ON COLUMN observatie_uitvoerder.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN observatie_uitvoerder.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN observatie_uitvoerder.uitvoerder_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
 COMMENT ON COLUMN observatie_uitvoerder.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN observatie_uitvoerder.geldig_van IS 'http://purl.org/dc/terms/issued';
@@ -1162,7 +1147,7 @@ CREATE TABLE observatie_verzameling (
   geldig_van VARCHAR,
   -- Foreign key referencing gebeurtenis(uuid)
   betrekking_tot VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
   PRIMARY KEY (id)
 );
@@ -1182,9 +1167,9 @@ COMMENT ON COLUMN observatie_verzameling.aangifte IS 'https://data.riepr.omgevin
 -- Table type: JOIN
 -- Original relation: heeft_lid_observatie
 CREATE TABLE observatie_verzameling_observatie (
-  -- Foreign key referencing observatie_verzameling(uuid)
+  -- Foreign key referencing observatie_verzameling(id)
   observatie_verzameling_id VARCHAR,
-  -- Foreign key referencing observatie(uuid)
+  -- Foreign key referencing observatie(id)
   observatie_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van VARCHAR,
@@ -1192,8 +1177,8 @@ CREATE TABLE observatie_verzameling_observatie (
 );
 
 COMMENT ON TABLE observatie_verzameling_observatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling';
-COMMENT ON COLUMN observatie_verzameling_observatie.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN observatie_verzameling_observatie.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN observatie_verzameling_observatie.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
+COMMENT ON COLUMN observatie_verzameling_observatie.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN observatie_verzameling_observatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN observatie_verzameling_observatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -1203,9 +1188,9 @@ COMMENT ON COLUMN observatie_verzameling_observatie.geldig_van IS 'http://purl.o
 -- Table type: JOIN
 -- Original relation: heeft_lid_observatie_verzameling
 CREATE TABLE observatie_verzameling_observatie_verzameling (
-  -- Foreign key referencing observatie_verzameling(uuid)
+  -- Foreign key referencing observatie_verzameling(id)
   observatie_verzameling_id VARCHAR,
-  -- Foreign key referencing observatie_verzameling(uuid)
+  -- Foreign key referencing observatie_verzameling(id)
   heeft_lid_observatie_verzameling_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van VARCHAR,
@@ -1213,8 +1198,8 @@ CREATE TABLE observatie_verzameling_observatie_verzameling (
 );
 
 COMMENT ON TABLE observatie_verzameling_observatie_verzameling IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling';
-COMMENT ON COLUMN observatie_verzameling_observatie_verzameling.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN observatie_verzameling_observatie_verzameling.heeft_lid_observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN observatie_verzameling_observatie_verzameling.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
+COMMENT ON COLUMN observatie_verzameling_observatie_verzameling.heeft_lid_observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN observatie_verzameling_observatie_verzameling.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN observatie_verzameling_observatie_verzameling.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -1261,7 +1246,7 @@ COMMENT ON COLUMN onttrekking_identity.gebeurtenis_uuid IS 'https://data.riepr.o
 CREATE TABLE onttrekking_observatie (
   -- Foreign key referencing onttrekking_identity(gebeurtenis_uuid)
   onttrekking_id VARCHAR,
-  -- Foreign key referencing observatie(uuid)
+  -- Foreign key referencing observatie(id)
   observatie_id VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
@@ -1270,7 +1255,7 @@ CREATE TABLE onttrekking_observatie (
 
 COMMENT ON TABLE onttrekking_observatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekking';
 COMMENT ON COLUMN onttrekking_observatie.onttrekking_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN onttrekking_observatie.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN onttrekking_observatie.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN onttrekking_observatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN onttrekking_observatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -1282,7 +1267,7 @@ COMMENT ON COLUMN onttrekking_observatie.geldig_van IS 'http://purl.org/dc/terms
 CREATE TABLE onttrekking_observatie_verzameling (
   -- Foreign key referencing onttrekking_identity(gebeurtenis_uuid)
   onttrekking_id VARCHAR,
-  -- Foreign key referencing observatie_verzameling(uuid)
+  -- Foreign key referencing observatie_verzameling(id)
   observatie_verzameling_id VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
@@ -1291,7 +1276,7 @@ CREATE TABLE onttrekking_observatie_verzameling (
 
 COMMENT ON TABLE onttrekking_observatie_verzameling IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekking';
 COMMENT ON COLUMN onttrekking_observatie_verzameling.onttrekking_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN onttrekking_observatie_verzameling.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN onttrekking_observatie_verzameling.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN onttrekking_observatie_verzameling.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN onttrekking_observatie_verzameling.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -1303,7 +1288,7 @@ COMMENT ON COLUMN onttrekking_observatie_verzameling.geldig_van IS 'http://purl.
 CREATE TABLE onttrekking_proces (
   -- Foreign key referencing onttrekking_identity(gebeurtenis_uuid)
   onttrekking_id VARCHAR,
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   proces_id VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
@@ -1312,7 +1297,7 @@ CREATE TABLE onttrekking_proces (
 
 COMMENT ON TABLE onttrekking_proces IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekking';
 COMMENT ON COLUMN onttrekking_proces.onttrekking_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN onttrekking_proces.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN onttrekking_proces.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN onttrekking_proces.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN onttrekking_proces.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -1333,10 +1318,8 @@ CREATE TABLE onttrekkingspunt (
   geometrie VARCHAR,
   benaming VARCHAR,
   status VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
-  in_gebruik_tot DATE,
-  in_gebruik_vanaf DATE,
   PRIMARY KEY (id, systeem_uuid)
 );
 
@@ -1353,8 +1336,6 @@ COMMENT ON COLUMN onttrekkingspunt.geometrie IS 'http://www.opengis.net/ont/geos
 COMMENT ON COLUMN onttrekkingspunt.benaming IS 'http://www.w3.org/2000/01/rdf-schema#label';
 COMMENT ON COLUMN onttrekkingspunt.status IS 'http://www.w3.org/ns/adms#status';
 COMMENT ON COLUMN onttrekkingspunt.aangifte IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte';
-COMMENT ON COLUMN onttrekkingspunt.in_gebruik_tot IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot';
-COMMENT ON COLUMN onttrekkingspunt.in_gebruik_vanaf IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf';
 
 ----------------------------------------------------------------------
 
@@ -1364,7 +1345,7 @@ COMMENT ON COLUMN onttrekkingspunt.in_gebruik_vanaf IS 'https://data.riepr.omgev
 CREATE TABLE onttrekkingspunt_exploitatie (
   -- Foreign key referencing onttrekkingspunt_identity(systeem_uuid)
   onttrekkingspunt_id VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van DATE,
@@ -1374,7 +1355,7 @@ CREATE TABLE onttrekkingspunt_exploitatie (
 
 COMMENT ON TABLE onttrekkingspunt_exploitatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Onttrekkingspunt';
 COMMENT ON COLUMN onttrekkingspunt_exploitatie.onttrekkingspunt_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN onttrekkingspunt_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN onttrekkingspunt_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN onttrekkingspunt_exploitatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN onttrekkingspunt_exploitatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN onttrekkingspunt_exploitatie.geldig_tot IS 'http://purl.org/dc/terms/valid';
@@ -1486,14 +1467,17 @@ CREATE TABLE proces (
   geldig_tot DATE,
   aangepast_op TIMESTAMP,
   type VARCHAR,
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   onderdeel_van VARCHAR,
   beschrijving VARCHAR,
   benaming VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   systeem VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
+  in_gebruik_tot DATE,
+  in_gebruik_vanaf DATE,
+  rubriek VARCHAR,
   PRIMARY KEY (id)
 );
 
@@ -1511,6 +1495,9 @@ COMMENT ON COLUMN proces.beschrijving IS 'http://www.w3.org/2000/01/rdf-schema#c
 COMMENT ON COLUMN proces.benaming IS 'http://www.w3.org/2000/01/rdf-schema#label';
 COMMENT ON COLUMN proces.systeem IS 'http://www.w3.org/ns/ssn/implementedBy';
 COMMENT ON COLUMN proces.aangifte IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte';
+COMMENT ON COLUMN proces.in_gebruik_tot IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot';
+COMMENT ON COLUMN proces.in_gebruik_vanaf IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf';
+COMMENT ON COLUMN proces.rubriek IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#rubriek';
 
 ----------------------------------------------------------------------
 
@@ -1518,7 +1505,7 @@ COMMENT ON COLUMN proces.aangifte IS 'https://data.riepr.omgeving.vlaanderen.be/
 -- Table type: JOIN
 -- Original relation: identifier_externe_identificator
 CREATE TABLE proces_externe_identificator (
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   proces_id VARCHAR,
   -- Foreign key referencing externe_identificator(uuid)
   externe_identificator_id VARCHAR,
@@ -1529,7 +1516,7 @@ CREATE TABLE proces_externe_identificator (
 );
 
 COMMENT ON TABLE proces_externe_identificator IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces';
-COMMENT ON COLUMN proces_externe_identificator.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN proces_externe_identificator.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN proces_externe_identificator.externe_identificator_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
 COMMENT ON COLUMN proces_externe_identificator.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN proces_externe_identificator.geldig_van IS 'http://purl.org/dc/terms/issued';
@@ -1541,9 +1528,9 @@ COMMENT ON COLUMN proces_externe_identificator.geldig_tot IS 'http://purl.org/dc
 -- Table type: JOIN
 -- Original relation: has_step_proces
 CREATE TABLE proces_proces_has_step (
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   proces_id VARCHAR,
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   has_step_proces_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van DATE,
@@ -1552,8 +1539,8 @@ CREATE TABLE proces_proces_has_step (
 );
 
 COMMENT ON TABLE proces_proces_has_step IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces';
-COMMENT ON COLUMN proces_proces_has_step.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN proces_proces_has_step.has_step_proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN proces_proces_has_step.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
+COMMENT ON COLUMN proces_proces_has_step.has_step_proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN proces_proces_has_step.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN proces_proces_has_step.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN proces_proces_has_step.geldig_tot IS 'http://purl.org/dc/terms/valid';
@@ -1564,9 +1551,9 @@ COMMENT ON COLUMN proces_proces_has_step.geldig_tot IS 'http://purl.org/dc/terms
 -- Table type: JOIN
 -- Original relation: volgt_op_proces
 CREATE TABLE proces_proces_volgt_op (
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   proces_id VARCHAR,
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   volgt_op_proces_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van DATE,
@@ -1575,8 +1562,8 @@ CREATE TABLE proces_proces_volgt_op (
 );
 
 COMMENT ON TABLE proces_proces_volgt_op IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces';
-COMMENT ON COLUMN proces_proces_volgt_op.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN proces_proces_volgt_op.volgt_op_proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN proces_proces_volgt_op.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
+COMMENT ON COLUMN proces_proces_volgt_op.volgt_op_proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN proces_proces_volgt_op.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN proces_proces_volgt_op.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN proces_proces_volgt_op.geldig_tot IS 'http://purl.org/dc/terms/valid';
@@ -1587,7 +1574,7 @@ COMMENT ON COLUMN proces_proces_volgt_op.geldig_tot IS 'http://purl.org/dc/terms
 -- Table type: JOIN
 -- Original relation: proces_procesvariabele
 CREATE TABLE proces_procesvariabele (
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   proces_id VARCHAR,
   -- Foreign key referencing procesvariabele(uuid)
   procesvariabele_id VARCHAR,
@@ -1599,34 +1586,11 @@ CREATE TABLE proces_procesvariabele (
 );
 
 COMMENT ON TABLE proces_procesvariabele IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces';
-COMMENT ON COLUMN proces_procesvariabele.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN proces_procesvariabele.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN proces_procesvariabele.procesvariabele_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
 COMMENT ON COLUMN proces_procesvariabele.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN proces_procesvariabele.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN proces_procesvariabele.geldig_tot IS 'http://purl.org/dc/terms/valid';
-
-----------------------------------------------------------------------
-
--- https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces
--- Table type: JOIN
--- Original relation: rubriek_rubriek
-CREATE TABLE proces_rubriek (
-  -- Foreign key referencing proces(uuid)
-  proces_id VARCHAR,
-  -- Foreign key referencing rubriek(uuid)
-  rubriek_id VARCHAR,
-  aangemaakt_op TIMESTAMP,
-  geldig_van DATE,
-  geldig_tot DATE,
-  PRIMARY KEY (proces_id, rubriek_id)
-);
-
-COMMENT ON TABLE proces_rubriek IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces';
-COMMENT ON COLUMN proces_rubriek.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN proces_rubriek.rubriek_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN proces_rubriek.aangemaakt_op IS 'http://purl.org/dc/terms/created';
-COMMENT ON COLUMN proces_rubriek.geldig_van IS 'http://purl.org/dc/terms/issued';
-COMMENT ON COLUMN proces_rubriek.geldig_tot IS 'http://purl.org/dc/terms/valid';
 
 ----------------------------------------------------------------------
 
@@ -1657,14 +1621,14 @@ COMMENT ON COLUMN procesvariabele.benaming IS 'http://www.w3.org/2000/01/rdf-sch
 CREATE TABLE procesvariabele_proces (
   -- Foreign key referencing procesvariabele(uuid)
   procesvariabele_id VARCHAR,
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   proces_id VARCHAR,
   PRIMARY KEY (procesvariabele_id, proces_id)
 );
 
 COMMENT ON TABLE procesvariabele_proces IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Procesvariabele';
 COMMENT ON COLUMN procesvariabele_proces.procesvariabele_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN procesvariabele_proces.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN procesvariabele_proces.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 
 ----------------------------------------------------------------------
 
@@ -1675,6 +1639,8 @@ CREATE TABLE resultaat (
   uri VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
+  -- Foreign key referencing resultaat_dataset(id)
+  data_set VARCHAR,
   eenheid VARCHAR,
   waarde DECIMAL,
   beschrijving VARCHAR,
@@ -1687,9 +1653,63 @@ COMMENT ON COLUMN resultaat.uuid IS 'https://data.riepr.omgeving.vlaanderen.be/n
 COMMENT ON COLUMN resultaat.uri IS 'http://example.org/vocab/uri';
 COMMENT ON COLUMN resultaat.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN resultaat.geldig_van IS 'http://purl.org/dc/terms/issued';
+COMMENT ON COLUMN resultaat.data_set IS 'http://purl.org/linked-data/cube#dataSet';
 COMMENT ON COLUMN resultaat.eenheid IS 'http://qudt.org/schema/qudt/hasUnit';
 COMMENT ON COLUMN resultaat.waarde IS 'http://qudt.org/schema/qudt/numericValue';
 COMMENT ON COLUMN resultaat.beschrijving IS 'http://www.w3.org/2000/01/rdf-schema#comment';
+
+----------------------------------------------------------------------
+
+-- https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset
+CREATE TABLE resultaat_dataset (
+  id VARCHAR,
+  uuid VARCHAR,
+  uri VARCHAR,
+  aangemaakt_op VARCHAR,
+  geldig_van VARCHAR,
+  source VARCHAR,
+  structure VARCHAR,
+  productiejaar VARCHAR,
+  PRIMARY KEY (id)
+);
+
+COMMENT ON TABLE resultaat_dataset IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ResultaatDataset';
+COMMENT ON COLUMN resultaat_dataset.id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
+COMMENT ON COLUMN resultaat_dataset.uuid IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN resultaat_dataset.uri IS 'http://example.org/vocab/uri';
+COMMENT ON COLUMN resultaat_dataset.aangemaakt_op IS 'http://purl.org/dc/terms/created';
+COMMENT ON COLUMN resultaat_dataset.geldig_van IS 'http://purl.org/dc/terms/issued';
+COMMENT ON COLUMN resultaat_dataset.source IS 'http://purl.org/dc/terms/source';
+COMMENT ON COLUMN resultaat_dataset.structure IS 'http://purl.org/linked-data/cube#structure';
+COMMENT ON COLUMN resultaat_dataset.productiejaar IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#productiejaar';
+
+----------------------------------------------------------------------
+
+-- https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat/Eigenschap
+CREATE TABLE resultaat_eigenschap (
+  id VARCHAR NOT NULL,
+  objectwaarde VARCHAR NOT NULL,
+  predicaat VARCHAR NOT NULL,
+  datatype VARCHAR,
+  taal VARCHAR,
+  objectsoort VARCHAR NOT NULL,
+  -- Foreign key referencing resultaat(id)
+  resultaat VARCHAR NOT NULL,
+  PRIMARY KEY (id),
+  CHECK (objectsoort IN ('IRI', 'LITERAL')),
+  CHECK (objectsoort <> 'IRI' OR (datatype IS NULL AND taal IS NULL)),
+  CHECK (taal IS NULL OR (taal <> '' AND (datatype IS NULL OR datatype = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'))),
+  CHECK (datatype IS NULL OR datatype <> 'http://www.w3.org/1999/02/22-rdf-syntax-ns#langString' OR taal IS NOT NULL)
+);
+
+COMMENT ON TABLE resultaat_eigenschap IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat/Eigenschap';
+COMMENT ON COLUMN resultaat_eigenschap.id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat/Eigenschap/id';
+COMMENT ON COLUMN resultaat_eigenschap.objectwaarde IS 'http://www.w3.org/1999/02/22-rdf-syntax-ns#object';
+COMMENT ON COLUMN resultaat_eigenschap.predicaat IS 'http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate';
+COMMENT ON COLUMN resultaat_eigenschap.datatype IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat/Eigenschap/datatype';
+COMMENT ON COLUMN resultaat_eigenschap.taal IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat/Eigenschap/language';
+COMMENT ON COLUMN resultaat_eigenschap.objectsoort IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat/Eigenschap/objectKind';
+COMMENT ON COLUMN resultaat_eigenschap.resultaat IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat/metadata-reference';
 
 ----------------------------------------------------------------------
 
@@ -1785,10 +1805,8 @@ CREATE TABLE uitwisselpunt (
   geometrie VARCHAR,
   benaming VARCHAR,
   status VARCHAR,
-  -- Foreign key referencing aangifte(uuid)
+  -- Foreign key referencing aangifte(id)
   aangifte VARCHAR,
-  in_gebruik_tot DATE,
-  in_gebruik_vanaf DATE,
   PRIMARY KEY (id, systeem_uuid)
 );
 
@@ -1805,8 +1823,6 @@ COMMENT ON COLUMN uitwisselpunt.geometrie IS 'http://www.opengis.net/ont/geospar
 COMMENT ON COLUMN uitwisselpunt.benaming IS 'http://www.w3.org/2000/01/rdf-schema#label';
 COMMENT ON COLUMN uitwisselpunt.status IS 'http://www.w3.org/ns/adms#status';
 COMMENT ON COLUMN uitwisselpunt.aangifte IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#aangifte';
-COMMENT ON COLUMN uitwisselpunt.in_gebruik_tot IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikTot';
-COMMENT ON COLUMN uitwisselpunt.in_gebruik_vanaf IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf';
 
 ----------------------------------------------------------------------
 
@@ -1816,7 +1832,7 @@ COMMENT ON COLUMN uitwisselpunt.in_gebruik_vanaf IS 'https://data.riepr.omgeving
 CREATE TABLE uitwisselpunt_exploitatie (
   -- Foreign key referencing uitwisselpunt_identity(systeem_uuid)
   uitwisselpunt_id VARCHAR,
-  -- Foreign key referencing exploitatie(uuid)
+  -- Foreign key referencing exploitatie(id)
   exploitatie_id VARCHAR,
   aangemaakt_op TIMESTAMP,
   geldig_van DATE,
@@ -1826,7 +1842,7 @@ CREATE TABLE uitwisselpunt_exploitatie (
 
 COMMENT ON TABLE uitwisselpunt_exploitatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Uitwisselpunt';
 COMMENT ON COLUMN uitwisselpunt_exploitatie.uitwisselpunt_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN uitwisselpunt_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN uitwisselpunt_exploitatie.exploitatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN uitwisselpunt_exploitatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN uitwisselpunt_exploitatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 COMMENT ON COLUMN uitwisselpunt_exploitatie.geldig_tot IS 'http://purl.org/dc/terms/valid';
@@ -1956,7 +1972,7 @@ COMMENT ON COLUMN verbruik_identity.gebeurtenis_uuid IS 'https://data.riepr.omge
 CREATE TABLE verbruik_observatie (
   -- Foreign key referencing verbruik_identity(gebeurtenis_uuid)
   verbruik_id VARCHAR,
-  -- Foreign key referencing observatie(uuid)
+  -- Foreign key referencing observatie(id)
   observatie_id VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
@@ -1965,7 +1981,7 @@ CREATE TABLE verbruik_observatie (
 
 COMMENT ON TABLE verbruik_observatie IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik';
 COMMENT ON COLUMN verbruik_observatie.verbruik_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN verbruik_observatie.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN verbruik_observatie.observatie_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN verbruik_observatie.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN verbruik_observatie.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -1977,7 +1993,7 @@ COMMENT ON COLUMN verbruik_observatie.geldig_van IS 'http://purl.org/dc/terms/is
 CREATE TABLE verbruik_observatie_verzameling (
   -- Foreign key referencing verbruik_identity(gebeurtenis_uuid)
   verbruik_id VARCHAR,
-  -- Foreign key referencing observatie_verzameling(uuid)
+  -- Foreign key referencing observatie_verzameling(id)
   observatie_verzameling_id VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
@@ -1986,7 +2002,7 @@ CREATE TABLE verbruik_observatie_verzameling (
 
 COMMENT ON TABLE verbruik_observatie_verzameling IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik';
 COMMENT ON COLUMN verbruik_observatie_verzameling.verbruik_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN verbruik_observatie_verzameling.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN verbruik_observatie_verzameling.observatie_verzameling_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN verbruik_observatie_verzameling.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN verbruik_observatie_verzameling.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -1998,7 +2014,7 @@ COMMENT ON COLUMN verbruik_observatie_verzameling.geldig_van IS 'http://purl.org
 CREATE TABLE verbruik_proces (
   -- Foreign key referencing verbruik_identity(gebeurtenis_uuid)
   verbruik_id VARCHAR,
-  -- Foreign key referencing proces(uuid)
+  -- Foreign key referencing proces(id)
   proces_id VARCHAR,
   aangemaakt_op VARCHAR,
   geldig_van VARCHAR,
@@ -2007,7 +2023,7 @@ CREATE TABLE verbruik_proces (
 
 COMMENT ON TABLE verbruik_proces IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Verbruik';
 COMMENT ON COLUMN verbruik_proces.verbruik_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
-COMMENT ON COLUMN verbruik_proces.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#localId';
+COMMENT ON COLUMN verbruik_proces.proces_id IS 'https://data.riepr.omgeving.vlaanderen.be/ns/riepr#id';
 COMMENT ON COLUMN verbruik_proces.aangemaakt_op IS 'http://purl.org/dc/terms/created';
 COMMENT ON COLUMN verbruik_proces.geldig_van IS 'http://purl.org/dc/terms/issued';
 
@@ -2028,87 +2044,159 @@ COMMENT ON COLUMN vestiging.uri IS 'http://example.org/vocab/uri';
 
 -- Foreign key constraints
 
-ALTER TABLE aangifte ADD FOREIGN KEY (onderdeel_van) REFERENCES aangiftebundel(uuid);
+ALTER TABLE aangifte ADD FOREIGN KEY (onderdeel_van) REFERENCES aangiftebundel(id);
+ALTER TABLE aangifte_exploitatie ADD FOREIGN KEY (aangifte_id) REFERENCES aangifte(id);
+ALTER TABLE aangifte_exploitatie ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
 ALTER TABLE aangiftebundel ADD FOREIGN KEY (creator) REFERENCES exploitant(uuid);
-ALTER TABLE contactpersoon ADD FOREIGN KEY (has_target) REFERENCES exploitatie(uuid);
+ALTER TABLE contactpersoon ADD FOREIGN KEY (has_target) REFERENCES exploitatie(id);
 ALTER TABLE emissie ADD FOREIGN KEY (gebeurtenis_uuid) REFERENCES emissie_identity(gebeurtenis_uuid);
 ALTER TABLE emissie ADD FOREIGN KEY (gebeurtenis_uuid) REFERENCES emissie_identity(gebeurtenis_uuid);
+ALTER TABLE emissie_identity ADD FOREIGN KEY (gebeurtenis_uuid) REFERENCES gebeurtenis(uuid);
 ALTER TABLE emissie_observatie ADD FOREIGN KEY (emissie_id) REFERENCES emissie_identity(gebeurtenis_uuid);
+ALTER TABLE emissie_observatie ADD FOREIGN KEY (observatie_id) REFERENCES observatie(id);
 ALTER TABLE emissie_observatie_verzameling ADD FOREIGN KEY (emissie_id) REFERENCES emissie_identity(gebeurtenis_uuid);
+ALTER TABLE emissie_observatie_verzameling ADD FOREIGN KEY (observatie_verzameling_id) REFERENCES observatie_verzameling(id);
 ALTER TABLE emissie_proces ADD FOREIGN KEY (emissie_id) REFERENCES emissie_identity(gebeurtenis_uuid);
+ALTER TABLE emissie_proces ADD FOREIGN KEY (proces_id) REFERENCES proces(id);
 ALTER TABLE emissiepunt ADD FOREIGN KEY (systeem_uuid) REFERENCES emissiepunt_identity(systeem_uuid);
 ALTER TABLE emissiepunt ADD FOREIGN KEY (systeem_uuid) REFERENCES emissiepunt_identity(systeem_uuid);
 ALTER TABLE emissiepunt ADD FOREIGN KEY (geometrie) REFERENCES geometry(uuid);
-ALTER TABLE emissiepunt ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE emissiepunt ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
 ALTER TABLE emissiepunt_exploitatie ADD FOREIGN KEY (emissiepunt_id) REFERENCES emissiepunt_identity(systeem_uuid);
+ALTER TABLE emissiepunt_exploitatie ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
 ALTER TABLE emissiepunt_externe_identificator ADD FOREIGN KEY (emissiepunt_id) REFERENCES emissiepunt_identity(systeem_uuid);
+ALTER TABLE emissiepunt_externe_identificator ADD FOREIGN KEY (externe_identificator_id) REFERENCES externe_identificator(uuid);
+ALTER TABLE emissiepunt_identity ADD FOREIGN KEY (systeem_uuid) REFERENCES systeem(uuid);
 ALTER TABLE emissiepunt_systeem ADD FOREIGN KEY (emissiepunt_id) REFERENCES emissiepunt_identity(systeem_uuid);
+ALTER TABLE emissiepunt_systeem ADD FOREIGN KEY (systeem_id) REFERENCES systeem(uuid);
 ALTER TABLE emissiepunt_systeemeigenschap ADD FOREIGN KEY (emissiepunt_id) REFERENCES emissiepunt_identity(systeem_uuid);
+ALTER TABLE emissiepunt_systeemeigenschap ADD FOREIGN KEY (systeemeigenschap_id) REFERENCES systeemeigenschap(uuid);
 ALTER TABLE exploitant ADD FOREIGN KEY (adres) REFERENCES adres(uuid);
 ALTER TABLE exploitant ADD FOREIGN KEY (primaire_bron) REFERENCES organisatie(uuid);
-ALTER TABLE exploitatie ADD FOREIGN KEY (locatie) REFERENCES exploitatielocatie(uuid);
-ALTER TABLE exploitatie ADD FOREIGN KEY (implementeert_proces) REFERENCES proces(uuid);
-ALTER TABLE exploitatie ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE exploitatie ADD FOREIGN KEY (locatie) REFERENCES exploitatielocatie(id);
+ALTER TABLE exploitatie ADD FOREIGN KEY (implementeert_proces) REFERENCES proces(id);
+ALTER TABLE exploitatie ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
+ALTER TABLE exploitatie_externe_identificator ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
+ALTER TABLE exploitatie_externe_identificator ADD FOREIGN KEY (externe_identificator_id) REFERENCES externe_identificator(uuid);
+ALTER TABLE exploitatie_systeem ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
+ALTER TABLE exploitatie_systeem ADD FOREIGN KEY (systeem_id) REFERENCES systeem(uuid);
 ALTER TABLE exploitatielocatie ADD FOREIGN KEY (geometrie) REFERENCES geometry(uuid);
 ALTER TABLE exploitatielocatie ADD FOREIGN KEY (adres) REFERENCES adres(uuid);
 ALTER TABLE exploitatielocatie ADD FOREIGN KEY (primaire_bron) REFERENCES vestiging(uuid);
 ALTER TABLE exploitatielocatie ADD FOREIGN KEY (toegewezen_aan) REFERENCES exploitant(uuid);
-ALTER TABLE exploitatielocatie ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
-ALTER TABLE exploitatietoestandstuk ADD FOREIGN KEY (onderdeel_van) REFERENCES aangifte(uuid);
-ALTER TABLE exploitatietoestandstuk ADD FOREIGN KEY (onderwerp) REFERENCES exploitatie(uuid);
+ALTER TABLE exploitatielocatie ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
+ALTER TABLE exploitatielocatie_exploitatie ADD FOREIGN KEY (exploitatielocatie_id) REFERENCES exploitatielocatie(id);
+ALTER TABLE exploitatielocatie_exploitatie ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
+ALTER TABLE exploitatielocatie_externe_identificator ADD FOREIGN KEY (exploitatielocatie_id) REFERENCES exploitatielocatie(id);
+ALTER TABLE exploitatielocatie_externe_identificator ADD FOREIGN KEY (externe_identificator_id) REFERENCES externe_identificator(uuid);
+ALTER TABLE exploitatietoestandstuk ADD FOREIGN KEY (onderdeel_van) REFERENCES aangifte(id);
+ALTER TABLE exploitatietoestandstuk ADD FOREIGN KEY (onderwerp) REFERENCES exploitatie(id);
+ALTER TABLE filter ADD FOREIGN KEY (systeem_uuid) REFERENCES systeem(uuid);
 ALTER TABLE filter ADD FOREIGN KEY (geometrie) REFERENCES geometry(uuid);
-ALTER TABLE filter ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE filter ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
+ALTER TABLE filter_exploitatie ADD FOREIGN KEY (filter_id) REFERENCES filter(systeem_uuid);
+ALTER TABLE filter_exploitatie ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
+ALTER TABLE filter_externe_identificator ADD FOREIGN KEY (filter_id) REFERENCES filter(systeem_uuid);
+ALTER TABLE filter_externe_identificator ADD FOREIGN KEY (externe_identificator_id) REFERENCES externe_identificator(uuid);
+ALTER TABLE filter_systeemeigenschap ADD FOREIGN KEY (filter_id) REFERENCES filter(systeem_uuid);
+ALTER TABLE filter_systeemeigenschap ADD FOREIGN KEY (systeemeigenschap_id) REFERENCES systeemeigenschap(uuid);
 ALTER TABLE installatie ADD FOREIGN KEY (systeem_uuid) REFERENCES installatie_identity(systeem_uuid);
 ALTER TABLE installatie ADD FOREIGN KEY (systeem_uuid) REFERENCES installatie_identity(systeem_uuid);
 ALTER TABLE installatie ADD FOREIGN KEY (geometrie) REFERENCES geometry(uuid);
-ALTER TABLE installatie ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE installatie ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
 ALTER TABLE installatie_exploitatie ADD FOREIGN KEY (installatie_id) REFERENCES installatie_identity(systeem_uuid);
+ALTER TABLE installatie_exploitatie ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
 ALTER TABLE installatie_externe_identificator ADD FOREIGN KEY (installatie_id) REFERENCES installatie_identity(systeem_uuid);
+ALTER TABLE installatie_externe_identificator ADD FOREIGN KEY (externe_identificator_id) REFERENCES externe_identificator(uuid);
+ALTER TABLE installatie_identity ADD FOREIGN KEY (systeem_uuid) REFERENCES systeem(uuid);
 ALTER TABLE installatie_systeem ADD FOREIGN KEY (installatie_id) REFERENCES installatie_identity(systeem_uuid);
+ALTER TABLE installatie_systeem ADD FOREIGN KEY (systeem_id) REFERENCES systeem(uuid);
 ALTER TABLE installatie_systeemeigenschap ADD FOREIGN KEY (installatie_id) REFERENCES installatie_identity(systeem_uuid);
+ALTER TABLE installatie_systeemeigenschap ADD FOREIGN KEY (systeemeigenschap_id) REFERENCES systeemeigenschap(uuid);
 ALTER TABLE meetpunt ADD FOREIGN KEY (systeem_uuid) REFERENCES meetpunt_identity(systeem_uuid);
 ALTER TABLE meetpunt ADD FOREIGN KEY (systeem_uuid) REFERENCES meetpunt_identity(systeem_uuid);
 ALTER TABLE meetpunt ADD FOREIGN KEY (geometrie) REFERENCES geometry(uuid);
-ALTER TABLE meetpunt ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE meetpunt ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
 ALTER TABLE meetpunt_exploitatie ADD FOREIGN KEY (meetpunt_id) REFERENCES meetpunt_identity(systeem_uuid);
+ALTER TABLE meetpunt_exploitatie ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
 ALTER TABLE meetpunt_externe_identificator ADD FOREIGN KEY (meetpunt_id) REFERENCES meetpunt_identity(systeem_uuid);
+ALTER TABLE meetpunt_externe_identificator ADD FOREIGN KEY (externe_identificator_id) REFERENCES externe_identificator(uuid);
 ALTER TABLE meetpunt_filter ADD FOREIGN KEY (meetpunt_id) REFERENCES meetpunt_identity(systeem_uuid);
+ALTER TABLE meetpunt_filter ADD FOREIGN KEY (filter_id) REFERENCES filter(systeem_uuid);
+ALTER TABLE meetpunt_identity ADD FOREIGN KEY (systeem_uuid) REFERENCES systeem(uuid);
 ALTER TABLE meetpunt_systeemeigenschap ADD FOREIGN KEY (meetpunt_id) REFERENCES meetpunt_identity(systeem_uuid);
+ALTER TABLE meetpunt_systeemeigenschap ADD FOREIGN KEY (systeemeigenschap_id) REFERENCES systeemeigenschap(uuid);
 ALTER TABLE observatie ADD FOREIGN KEY (betrekking_tot) REFERENCES gebeurtenis(uuid);
-ALTER TABLE observatie ADD FOREIGN KEY (heeft_resultaat) REFERENCES resultaat(uuid);
-ALTER TABLE observatie ADD FOREIGN KEY (is_lid_van) REFERENCES observatie_verzameling(uuid);
+ALTER TABLE observatie ADD FOREIGN KEY (heeft_resultaat) REFERENCES resultaat(id);
+ALTER TABLE observatie ADD FOREIGN KEY (is_lid_van) REFERENCES observatie_verzameling(id);
 ALTER TABLE observatie ADD FOREIGN KEY (waargenomen_met) REFERENCES systeem(uuid);
-ALTER TABLE observatie ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE observatie ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
+ALTER TABLE observatie_uitvoerder ADD FOREIGN KEY (observatie_id) REFERENCES observatie(id);
+ALTER TABLE observatie_uitvoerder ADD FOREIGN KEY (uitvoerder_id) REFERENCES uitvoerder(uuid);
 ALTER TABLE observatie_verzameling ADD FOREIGN KEY (betrekking_tot) REFERENCES gebeurtenis(uuid);
-ALTER TABLE observatie_verzameling ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE observatie_verzameling ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
+ALTER TABLE observatie_verzameling_observatie ADD FOREIGN KEY (observatie_verzameling_id) REFERENCES observatie_verzameling(id);
+ALTER TABLE observatie_verzameling_observatie ADD FOREIGN KEY (observatie_id) REFERENCES observatie(id);
+ALTER TABLE observatie_verzameling_observatie_verzameling ADD FOREIGN KEY (observatie_verzameling_id) REFERENCES observatie_verzameling(id);
+ALTER TABLE observatie_verzameling_observatie_verzameling ADD FOREIGN KEY (heeft_lid_observatie_verzameling_id) REFERENCES observatie_verzameling(id);
 ALTER TABLE onttrekking ADD FOREIGN KEY (gebeurtenis_uuid) REFERENCES onttrekking_identity(gebeurtenis_uuid);
 ALTER TABLE onttrekking ADD FOREIGN KEY (gebeurtenis_uuid) REFERENCES onttrekking_identity(gebeurtenis_uuid);
+ALTER TABLE onttrekking_identity ADD FOREIGN KEY (gebeurtenis_uuid) REFERENCES gebeurtenis(uuid);
 ALTER TABLE onttrekking_observatie ADD FOREIGN KEY (onttrekking_id) REFERENCES onttrekking_identity(gebeurtenis_uuid);
+ALTER TABLE onttrekking_observatie ADD FOREIGN KEY (observatie_id) REFERENCES observatie(id);
 ALTER TABLE onttrekking_observatie_verzameling ADD FOREIGN KEY (onttrekking_id) REFERENCES onttrekking_identity(gebeurtenis_uuid);
+ALTER TABLE onttrekking_observatie_verzameling ADD FOREIGN KEY (observatie_verzameling_id) REFERENCES observatie_verzameling(id);
 ALTER TABLE onttrekking_proces ADD FOREIGN KEY (onttrekking_id) REFERENCES onttrekking_identity(gebeurtenis_uuid);
+ALTER TABLE onttrekking_proces ADD FOREIGN KEY (proces_id) REFERENCES proces(id);
 ALTER TABLE onttrekkingspunt ADD FOREIGN KEY (systeem_uuid) REFERENCES onttrekkingspunt_identity(systeem_uuid);
 ALTER TABLE onttrekkingspunt ADD FOREIGN KEY (systeem_uuid) REFERENCES onttrekkingspunt_identity(systeem_uuid);
 ALTER TABLE onttrekkingspunt ADD FOREIGN KEY (geometrie) REFERENCES geometry(uuid);
-ALTER TABLE onttrekkingspunt ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE onttrekkingspunt ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
 ALTER TABLE onttrekkingspunt_exploitatie ADD FOREIGN KEY (onttrekkingspunt_id) REFERENCES onttrekkingspunt_identity(systeem_uuid);
+ALTER TABLE onttrekkingspunt_exploitatie ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
 ALTER TABLE onttrekkingspunt_externe_identificator ADD FOREIGN KEY (onttrekkingspunt_id) REFERENCES onttrekkingspunt_identity(systeem_uuid);
+ALTER TABLE onttrekkingspunt_externe_identificator ADD FOREIGN KEY (externe_identificator_id) REFERENCES externe_identificator(uuid);
 ALTER TABLE onttrekkingspunt_filter ADD FOREIGN KEY (onttrekkingspunt_id) REFERENCES onttrekkingspunt_identity(systeem_uuid);
+ALTER TABLE onttrekkingspunt_filter ADD FOREIGN KEY (filter_id) REFERENCES filter(systeem_uuid);
+ALTER TABLE onttrekkingspunt_identity ADD FOREIGN KEY (systeem_uuid) REFERENCES systeem(uuid);
 ALTER TABLE onttrekkingspunt_systeemeigenschap ADD FOREIGN KEY (onttrekkingspunt_id) REFERENCES onttrekkingspunt_identity(systeem_uuid);
-ALTER TABLE proces ADD FOREIGN KEY (onderdeel_van) REFERENCES proces(uuid);
-ALTER TABLE proces ADD FOREIGN KEY (systeem) REFERENCES exploitatie(uuid);
+ALTER TABLE onttrekkingspunt_systeemeigenschap ADD FOREIGN KEY (systeemeigenschap_id) REFERENCES systeemeigenschap(uuid);
+ALTER TABLE proces ADD FOREIGN KEY (onderdeel_van) REFERENCES proces(id);
+ALTER TABLE proces ADD FOREIGN KEY (systeem) REFERENCES exploitatie(id);
 ALTER TABLE proces ADD FOREIGN KEY (systeem) REFERENCES systeem(uuid);
-ALTER TABLE proces ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE proces ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
+ALTER TABLE proces_externe_identificator ADD FOREIGN KEY (proces_id) REFERENCES proces(id);
+ALTER TABLE proces_externe_identificator ADD FOREIGN KEY (externe_identificator_id) REFERENCES externe_identificator(uuid);
+ALTER TABLE proces_proces_has_step ADD FOREIGN KEY (proces_id) REFERENCES proces(id);
+ALTER TABLE proces_proces_has_step ADD FOREIGN KEY (has_step_proces_id) REFERENCES proces(id);
+ALTER TABLE proces_proces_volgt_op ADD FOREIGN KEY (proces_id) REFERENCES proces(id);
+ALTER TABLE proces_proces_volgt_op ADD FOREIGN KEY (volgt_op_proces_id) REFERENCES proces(id);
+ALTER TABLE proces_procesvariabele ADD FOREIGN KEY (proces_id) REFERENCES proces(id);
+ALTER TABLE proces_procesvariabele ADD FOREIGN KEY (procesvariabele_id) REFERENCES procesvariabele(uuid);
+ALTER TABLE procesvariabele_proces ADD FOREIGN KEY (procesvariabele_id) REFERENCES procesvariabele(uuid);
+ALTER TABLE procesvariabele_proces ADD FOREIGN KEY (proces_id) REFERENCES proces(id);
+ALTER TABLE resultaat ADD FOREIGN KEY (data_set) REFERENCES resultaat_dataset(id);
+ALTER TABLE resultaat_eigenschap ADD FOREIGN KEY (resultaat) REFERENCES resultaat(id);
 ALTER TABLE systeemeigenschap ADD FOREIGN KEY (parameter) REFERENCES rubriek(uuid);
 ALTER TABLE uitwisselpunt ADD FOREIGN KEY (systeem_uuid) REFERENCES uitwisselpunt_identity(systeem_uuid);
 ALTER TABLE uitwisselpunt ADD FOREIGN KEY (systeem_uuid) REFERENCES uitwisselpunt_identity(systeem_uuid);
 ALTER TABLE uitwisselpunt ADD FOREIGN KEY (geometrie) REFERENCES geometry(uuid);
-ALTER TABLE uitwisselpunt ADD FOREIGN KEY (aangifte) REFERENCES aangifte(uuid);
+ALTER TABLE uitwisselpunt ADD FOREIGN KEY (aangifte) REFERENCES aangifte(id);
 ALTER TABLE uitwisselpunt_exploitatie ADD FOREIGN KEY (uitwisselpunt_id) REFERENCES uitwisselpunt_identity(systeem_uuid);
+ALTER TABLE uitwisselpunt_exploitatie ADD FOREIGN KEY (exploitatie_id) REFERENCES exploitatie(id);
 ALTER TABLE uitwisselpunt_externe_identificator ADD FOREIGN KEY (uitwisselpunt_id) REFERENCES uitwisselpunt_identity(systeem_uuid);
+ALTER TABLE uitwisselpunt_externe_identificator ADD FOREIGN KEY (externe_identificator_id) REFERENCES externe_identificator(uuid);
 ALTER TABLE uitwisselpunt_filter ADD FOREIGN KEY (uitwisselpunt_id) REFERENCES uitwisselpunt_identity(systeem_uuid);
+ALTER TABLE uitwisselpunt_filter ADD FOREIGN KEY (filter_id) REFERENCES filter(systeem_uuid);
+ALTER TABLE uitwisselpunt_identity ADD FOREIGN KEY (systeem_uuid) REFERENCES systeem(uuid);
 ALTER TABLE uitwisselpunt_systeemeigenschap ADD FOREIGN KEY (uitwisselpunt_id) REFERENCES uitwisselpunt_identity(systeem_uuid);
+ALTER TABLE uitwisselpunt_systeemeigenschap ADD FOREIGN KEY (systeemeigenschap_id) REFERENCES systeemeigenschap(uuid);
 ALTER TABLE verbruik ADD FOREIGN KEY (gebeurtenis_uuid) REFERENCES verbruik_identity(gebeurtenis_uuid);
 ALTER TABLE verbruik ADD FOREIGN KEY (gebeurtenis_uuid) REFERENCES verbruik_identity(gebeurtenis_uuid);
+ALTER TABLE verbruik_identity ADD FOREIGN KEY (gebeurtenis_uuid) REFERENCES gebeurtenis(uuid);
 ALTER TABLE verbruik_observatie ADD FOREIGN KEY (verbruik_id) REFERENCES verbruik_identity(gebeurtenis_uuid);
+ALTER TABLE verbruik_observatie ADD FOREIGN KEY (observatie_id) REFERENCES observatie(id);
 ALTER TABLE verbruik_observatie_verzameling ADD FOREIGN KEY (verbruik_id) REFERENCES verbruik_identity(gebeurtenis_uuid);
+ALTER TABLE verbruik_observatie_verzameling ADD FOREIGN KEY (observatie_verzameling_id) REFERENCES observatie_verzameling(id);
 ALTER TABLE verbruik_proces ADD FOREIGN KEY (verbruik_id) REFERENCES verbruik_identity(gebeurtenis_uuid);
+ALTER TABLE verbruik_proces ADD FOREIGN KEY (proces_id) REFERENCES proces(id);
