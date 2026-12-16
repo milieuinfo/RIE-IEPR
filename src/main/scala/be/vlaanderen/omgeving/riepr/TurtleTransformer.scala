@@ -1,6 +1,6 @@
 package be.vlaanderen.omgeving.riepr
 
-import be.vlaanderen.omgeving.rdfvalidator.{OwlToShaclGenerator, ShaclValidator, ValidationResult}
+import be.vlaanderen.omgeving.rdfvalidator.{ShaclValidator, ValidationResult}
 import be.vlaanderen.omgeving.rdfvalidator.RdfUtils._
 import com.fasterxml.jackson.databind.JsonNode
 import com.github.jsonldjava.utils.JsonUtils
@@ -72,11 +72,8 @@ object TurtleTransformer {
     val inferenceOntology = OntologySorter.structuralSubset
     val reasoningOntology = OntologySorter.disjointSubset
 
-    val shaclModel = OwlToShaclGenerator.generate(completeOntology)
-    shaclModel.write(
-      new FileOutputStream("src/main/resources/generated-shapes.ttl"),
-      "TURTLE"
-    )
+    val shaclModel = GenerateShaclShapes.generate()
+    GenerateShaclShapes.write(shaclModel)
     val shaclShapes = ShaclValidator.loadShapes("src/main/resources/generated-shapes.ttl")
 
     val frame = loadFrame("src/main/resources/be/vlaanderen/omgeving/riepr/data/id/jsonld/frame.json")

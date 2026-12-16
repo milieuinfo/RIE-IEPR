@@ -154,6 +154,12 @@ export PATH=$JAVA_HOME/bin:$PATH
 mvn compile exec:java
 ```
 
+Regenerate only the SHACL shapes after changing the ontology:
+
+```bash
+mvn scala:compile exec:java -Dexec.mainClass=be.vlaanderen.omgeving.riepr.GenerateShaclShapes
+```
+
 **Important Note:** This application requires Java 11 to run due to Spark 3.5.1 compatibility. If you encounter `UnsupportedOperationException: getSubject is not supported` errors, ensure you're using Java 11 instead of Java 17 or 21.
 
 ### Running with Spark

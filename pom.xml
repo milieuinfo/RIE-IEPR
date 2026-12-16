@@ -42,6 +42,7 @@
     <jena.version>4.10.0</jena.version>
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <exec.mainClass>be.vlaanderen.omgeving.riepr.TurtleTransformer</exec.mainClass>
   </properties>
 
   <!-- ========================= -->
@@ -324,7 +325,7 @@
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.6.3</version>
         <configuration>
-          <mainClass>be.vlaanderen.omgeving.riepr.TurtleTransformer</mainClass>
+          <mainClass>${exec.mainClass}</mainClass>
           <cleanupDaemonThreads>false</cleanupDaemonThreads>
         </configuration>
         <!-- ODDToolkit code-generation, bound to generate-resources so the output lands under
@@ -339,15 +340,12 @@
              runtime (NoSuchMethodError in YAMLParser) with riepr's own pinned Jackson 2.15.2 if both
              end up on the same classpath. Isolating it as a plugin dependency keeps ODDToolkit's
              (much newer/heavier: Jackson 2.20.x, Jena 4.9.0, Playwright, flexmark, ...) dependency
-             tree from ever touching riepr's own compile/runtime classpath.
-
-             Requires `oddtoolkit` installed locally first (`mvn install` in its checkout); not yet
-             published to a shared repository. -->
+             tree from ever touching riepr's own compile/runtime classpath. -->
         <dependencies>
           <dependency>
             <groupId>be.vlaanderen.omgeving</groupId>
             <artifactId>oddtoolkit</artifactId>
-            <version>0.1.4</version>
+            <version>0.2.0</version>
           </dependency>
         </dependencies>
         <executions>

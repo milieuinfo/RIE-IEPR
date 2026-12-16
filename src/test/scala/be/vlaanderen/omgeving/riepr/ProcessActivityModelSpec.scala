@@ -5,12 +5,15 @@ import org.apache.jena.query.QueryExecutionFactory
 import org.apache.jena.rdf.model.{Model, ModelFactory}
 import org.apache.jena.riot.{Lang, RDFDataMgr}
 import org.apache.jena.shacl.{ShaclValidator, Shapes}
+import org.apache.jena.sparql.path.P_Link
+import org.apache.jena.vocabulary.RDF
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
 import java.io.ByteArrayInputStream
 import java.nio.charset.StandardCharsets.UTF_8
 import java.nio.file.{Files, Paths}
+import scala.jdk.CollectionConverters._
 
 class ProcessActivityModelSpec extends AnyFunSuite with Matchers {
   private val prefixes = """
@@ -46,6 +49,62 @@ class ProcessActivityModelSpec extends AnyFunSuite with Matchers {
     try RDFDataMgr.read(model, input, Lang.TURTLE)
     finally input.close()
     model
+  }
+
+  test("published shapes match the current complete ontology") {
+    val published = RDFDataMgr.loadModel("src/main/resources/generated-shapes.ttl")
+    published.isIsomorphicWith(GenerateShaclShapes.generate()) shouldBe true
+  }
+
+  test("published shapes accept processes implemented by systems and filters under measurement points") {
+    val systemTypes = Seq("Meetpunt", "Emissiepunt", "Installatie")
+    val ssnSystem = "http://www.w3.org/ns/ssn/System"
+    val implementedBy = "http://www.w3.org/ns/ssn/implementedBy"
+    val hasSubSystem = "http://www.w3.org/ns/ssn/hasSubSystem"
+
+    def violations(shapes: Shapes, model: Model, path: String): Int =
+      ShaclValidator.get().validate(shapes, model.getGraph).getEntries.asScala.count { entry =>
+        entry.resultPath() match {
+          case link: P_Link => link.getNode.isURI && link.getNode.getURI == path
+          case _ => false
+        }
+      }
+
+    Seq("src/main/resources/generated-shapes.ttl", "documentatie/datamodel/generated/shacl/schema.ttl")
+      .foreach { path =>
+        withClue(path) {
+          val shapes = Shapes.parse(RDFDataMgr.loadModel(path).getGraph)
+          systemTypes.foreach { typ =>
+            val data = turtle(s"""
+              <urn:test:proces> a riepr:Proces ; ssn:implementedBy <urn:test:systeem> .
+              <urn:test:systeem> a riepr:$typ, <$ssnSystem> .
+            """)
+            withClue(typ) { violations(shapes, data, implementedBy) shouldBe 0 }
+          }
+          val exploitatie = turtle("""
+            <urn:test:proces> a riepr:Proces ; ssn:implementedBy <urn:test:exploitatie> .
+            <urn:test:exploitatie> a riepr:Exploitatie, ssn:Deployment .
+          """)
+          violations(shapes, exploitatie, implementedBy) shouldBe 0
+          exploitatie.removeAll(exploitatie.createResource("urn:test:exploitatie"), RDF.`type`, null)
+          violations(shapes, exploitatie, implementedBy) should be > 0
+
+          val peilput = turtle("""
+            <urn:test:put> a riepr:Meetpunt ; ssn:hasSubSystem <urn:test:filter> .
+            <urn:test:filter> a riepr:Filter .
+          """)
+          violations(shapes, peilput, hasSubSystem) shouldBe 0
+          peilput.removeAll(peilput.createResource("urn:test:filter"), RDF.`type`, null)
+          violations(shapes, peilput, hasSubSystem) should be > 0
+
+          val datum = "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#inGebruikVanaf"
+          val proces = turtle("""<urn:test:proces> a riepr:Proces ;
+            riepr:inGebruikVanaf "2000-01-01"^^xsd:date .""")
+          violations(shapes, proces, datum) shouldBe 0
+          val installatie = turtle("<urn:test:systeem> a riepr:Installatie .")
+          violations(shapes, installatie, datum) shouldBe 0
+        }
+      }
   }
 
   test("process usage dates are independently optional, single-valued dates") {
